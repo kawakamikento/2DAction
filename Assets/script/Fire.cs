@@ -1,9 +1,22 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Fire : MonoBehaviour
 {
+    private float xMin, xMax, yMin, yMax;
+
+    void Start()
+    {
+        // カメラの境界を取得
+        Camera cam = Camera.main;
+        Vector3 bottomLeft = cam.ViewportToWorldPoint(new Vector3(0, 0, cam.nearClipPlane));
+        Vector3 topRight = cam.ViewportToWorldPoint(new Vector3(1, 1, cam.nearClipPlane));
+
+        xMin = bottomLeft.x;
+        xMax = topRight.x;
+        yMin = bottomLeft.y;
+        yMax = topRight.y;
+    }
+
     private Vector2 direction;
     private float speed;
 
@@ -15,6 +28,15 @@ public class Fire : MonoBehaviour
 
     void Update()
     {
+        Vector3 position = transform.position;
+
+        // オブジェクトが画面外に出たかどうかをチェック
+        if (position.x < xMin || position.x > xMax || position.y < yMin || position.y > yMax)
+        {
+            Destroy(gameObject);
+        }
+        //衝突したオブジェクトが敵かどうかをチェック
+
         MoveBullet();
     }
 
@@ -23,16 +45,13 @@ public class Fire : MonoBehaviour
         transform.Translate(direction * speed * Time.deltaTime);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D collision)
     {
+        // 衝突したオブジェクトが敵かどうかをチェック
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            DestroyBullet();
+            Destroy(gameObject);
+            Debug.Log("crash！");
         }
-    }
-    void DestroyBullet()
-    {
-        Destroy(gameObject);
-        //敵にぶつかったぞ
     }
 }

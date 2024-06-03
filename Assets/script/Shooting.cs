@@ -1,13 +1,13 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Shooting : MonoBehaviour
 {
     [SerializeField] GameObject projectilePrefab; // 発射する物体Bのプレハブ
     [SerializeField] float projectileSpeed = 20f; // 物体Bの速度
-    [SerializeField] float FireRate = 0.07f;
-    private bool isFiring = false;
+    [SerializeField] float fireRate = 0.07f; // 発射の間隔
+    private bool isFiring = false; // 発射中かどうかのフラグ
+
     void Update()
     {
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -18,10 +18,10 @@ public class Shooting : MonoBehaviour
             if (!isFiring)
             {
                 StartFiring();
-                Debug.Log ("start");
+                Debug.Log("Fire");
             }
         }
-        else 
+        else
         {
             if (isFiring)
             {
@@ -36,14 +36,13 @@ public class Shooting : MonoBehaviour
         if (!isFiring)
         {
             isFiring = true;
-            StartCoroutine(FireContinuously());　
+            StartCoroutine(FireContinuously());
         }
     }
 
     void StopFiring()
     {
         isFiring = false;
-        StopCoroutine(FireContinuously());
     }
 
     IEnumerator FireContinuously()
@@ -51,7 +50,7 @@ public class Shooting : MonoBehaviour
         while (isFiring)
         {
             ShootProjectile();
-            yield return new WaitForSeconds(FireRate);　//発射までの間隔はFireRateを参考している
+            yield return new WaitForSeconds(fireRate); // 発射までの間隔は fireRate を参考にする
         }
     }
 
@@ -61,11 +60,6 @@ public class Shooting : MonoBehaviour
         Vector2 direction = (mousePosition - (Vector2)transform.position).normalized; // 発射方向を計算
 
         GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity); // 物体Bを生成
-        //Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>(); // 物体BのRigidbody2Dを取得
-
-        //rb.velocity = direction * projectileSpeed; // 物体Bに速度を与える
-
-        // 物体Bにスクリプトを追加して、マウスカーソルを通過後も進むようにする
-        projectile.GetComponent<Fire>().Initialize(direction, projectileSpeed);
+        projectile.GetComponent<Fire>().Initialize(direction, projectileSpeed); // 物体Bにスクリプトを追加して、発射方向を設定
     }
 }

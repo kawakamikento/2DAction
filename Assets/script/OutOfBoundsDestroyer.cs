@@ -33,8 +33,8 @@ public class OutOfBoundsDestroyer : MonoBehaviour
         // 衝突したオブジェクトが敵かどうかをチェック
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            Debug.Log("衝突！");
             Destroy(gameObject);
+            Debug.Log("衝突！");
         }
     }
 }
