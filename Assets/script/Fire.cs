@@ -53,13 +53,13 @@ public class Fire : MonoBehaviour
         transform.position = newPosition;
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         // 衝突したオブジェクトが敵かどうかをチェック
         if (other.CompareTag("Enemy"))
         {
             Destroy(gameObject);
-            Debug.Log("Enemy hit (trigger)!");
+            Debug.Log("Enemy hit!");
         }
     }
 }
