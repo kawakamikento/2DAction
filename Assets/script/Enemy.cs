@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    public GameManager GameMNG;
     [SerializeField] float moveSpeed = 5f; // エネミーの移動速度
     private Transform player; // プレイヤーの位置
 
