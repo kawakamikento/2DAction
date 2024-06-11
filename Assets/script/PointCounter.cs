@@ -1,19 +1,26 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PointCounter : MonoBehaviour
 {
-    public PointerText;
+    [SerializeField]Text PointerText;
     private float Pointer = 0;
 
-    void Start()
+    private void Start()
     {
-        
+        UpdatePointerText();
     }
 
-    void Update()
+    public void AddPoints(float points)
     {
-        
+        Pointer += points;
+        UpdatePointerText();
+    }
+
+    private void UpdatePointerText()
+    {
+        PointerText.text = "Points:" + Pointer.ToString();
     }
 }

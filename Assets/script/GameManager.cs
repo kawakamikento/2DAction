@@ -1,70 +1,29 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-
-namespace Game
-{
-    
-    public class Player
-    {
-        public string name;
-        public int hp;
-        public int atk;
-        public int spd;
-    }
-
-    public class Enemy
-    {
-        public int name;
-        public int hp;
-        public int atk;
-        public int spd;
-    }
-
-    public class Items
-    {
-        public int HelpItems;
-        public int AttackItems;
-    }
-
-
-    public static class HelpItems
-    {
-
-    }
-
-    public static class AttackItems
-    {
-
-    }
-}
+using Game;
 
 public class GameManager : MonoBehaviour
 {
-    protected float xMin, xMax, yMin, yMax;
+    
+    private bool DSPlayer = false;
 
-    protected virtual void Start()
+    public void OnPlayerDestroyed()
     {
-        // カメラの境界を取得
-        Camera cam = Camera.main;
-        Vector3 bottomLeft = cam.ViewportToWorldPoint(new Vector3(0, 0, cam.nearClipPlane));
-        Vector3 topRight = cam.ViewportToWorldPoint(new Vector3(1, 1, cam.nearClipPlane));
-
-        xMin = bottomLeft.x;
-        xMax = topRight.x;
-        yMin = bottomLeft.y;
-        yMax = topRight.y;
+        Debug.Log("time!");
+        DSPlayer = true;
     }
 
-    protected virtual void Update()
+    private void Update()
     {
-        Vector3 position = transform.position;
-
-        // オブジェクトが画面外に出たかどうかをチェック
-        if (position.x < xMin || position.x > xMax || position.y < yMin || position.y > yMax)
+        if(DSPlayer == true)
         {
-            Destroy(gameObject);
+            Time.timeScale = 0f;
         }
+    }
+
+    public bool IsPlayerDestroyed()
+    {
+        return DSPlayer;
     }
 }

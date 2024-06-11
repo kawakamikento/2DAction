@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6345331972773609591}
   - component: {fileID: 3921493162422624159}
-  - component: {fileID: 3914369042096293218}
   - component: {fileID: 8676061431487535443}
   - component: {fileID: 6536642824729761957}
   - component: {fileID: 8305536043046153404}
@@ -90,18 +89,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3914369042096293218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7365464596906846243}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3414d5a341e8492090b2cc76e9956e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &8676061431487535443
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6abf804abd8f3440bad82d629141148c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  points: 1
 --- !u!50 &6536642824729761957
 Rigidbody2D:
   serializedVersion: 4

@@ -1,33 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Game;
 
-public class PlayerController : GameManager
+public class PlayerController : MonoBehaviour
 {
-    public GameManager GameMNG;
-
-    [SerializeField]
-    private float moveSpeed = 5.0f;
-
-    [SerializeField]
-    private float jumpPower = 5.0f;
-
+    [SerializeField]private float moveSpeed = 5.0f;
+    [SerializeField]private float jumpPower = 5.0f;
+    private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
     private bool isGrounded;
+    private Character characterInfo;
 
     // Start is called before the first frame update
-    protected override void Start()
+    void Start()
     {
-        base.Start();
-
         rigidbody2d = GetComponent<Rigidbody2D>();
+        gameManager = FindFirstObjectByType<GameManager>();
+        characterInfo.name = "kinoko";
+        characterInfo.hp = 10;
+        characterInfo.atk = 5;
+        characterInfo.spd = 5;
     }
 
     // Update is called once per frame
-    protected override void Update()
+    void Update()
     {
-        base.Update();
-
         if (rigidbody2d == null)
         {
             return;
@@ -42,6 +40,13 @@ public class PlayerController : GameManager
         {
             rigidbody2d.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
             Debug.Log("Jumping!");
+        }
+
+        // プレイヤーの位置が画面外に行ったら消滅させる
+        if (!IsVisible())
+        {
+            Destroy(gameObject);
+            gameManager.OnPlayerDestroyed();
         }
     }
 
@@ -61,5 +66,12 @@ public class PlayerController : GameManager
             isGrounded = false;
             Debug.Log("Not Grounded!");
         }
+    }
+
+    bool IsVisible()
+    {
+        // プレイヤーの位置が画面内にあるかどうかをチェックする
+        Vector3 playerViewportPosition = Camera.main.WorldToViewportPoint(transform.position);
+        return playerViewportPosition.x > 0 && playerViewportPosition.x < 1 && playerViewportPosition.y > 0 && playerViewportPosition.y < 1;
     }
 }
