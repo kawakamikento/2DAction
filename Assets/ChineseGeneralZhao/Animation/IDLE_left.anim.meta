@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: faa1402de83d9674b99bc8836ace9a43
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 273197
+  packageName: Chinese character ZHAO
+  packageVersion: 1.0.0
+  assetPath: Assets/ChineseGeneralZhao/Animation/IDLE_left.anim
+  uploadId: 634608

@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: d8ae12cc87b303c4ab0da398ee07f91e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 273197
+  packageName: Chinese character ZHAO
+  packageVersion: 1.0.0
+  assetPath: Assets/ChineseGeneralZhao/Demo/Scripts/Player.cs
+  uploadId: 634608
