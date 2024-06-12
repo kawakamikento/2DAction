@@ -5,12 +5,17 @@ using Game;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5.0f;
-    [SerializeField] private float jumpPower = 5.0f;
+    [SerializeField] private float jumpPower = 10.0f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
     private bool isGrounded;
+    public Animator animator;
     public Character characterInfo; // パブリックに変更
+
+    private void Awake()
+    {
+        TryGetComponent(out animator);
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -18,9 +23,9 @@ public class PlayerController : MonoBehaviour
         rigidbody2d = GetComponent<Rigidbody2D>();
         gameManager = FindFirstObjectByType<GameManager>();
         characterInfo = new Character(); // インスタンスを作成
-        characterInfo.name = "kinoko";
+        characterInfo.name = "Player";
         characterInfo.hp = 10;
-        characterInfo.atk = 5;
+        characterInfo.atk = 1;
         characterInfo.spd = 5;
     }
 
@@ -33,8 +38,11 @@ public class PlayerController : MonoBehaviour
         }
 
         // 移動
-        float moveDirection = Input.GetAxis("Horizontal");
-        rigidbody2d.velocity = new Vector2(moveDirection * moveSpeed, rigidbody2d.velocity.y);
+        var horizontal = Input.GetAxis("Horizontal");
+        var velocity = new Vector2(horizontal , 0).normalized;
+        var speed = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A)) ? 1 : 1;
+
+        rigidbody2d.velocity = new Vector2(velocity.x * characterInfo.spd * speed, rigidbody2d.velocity.y);
 
         // ジャンプ
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
@@ -49,7 +57,26 @@ public class PlayerController : MonoBehaviour
             Destroy(gameObject);
             gameManager.OnPlayerDestroyed();
         }
+
+        transform.rotation = Quaternion.Euler(0, Mathf.Atan2(velocity.x, velocity.y) * Mathf.Rad2Deg, 0);
+
+
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", Mathf.Abs(horizontal)* speed);
+        }
+
     }
+
+    void FixedUpdate()
+    {
+        if (!isGrounded)
+        {
+            // 地面に接触していない場合でも速度を保持する
+            rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, rigidbody2d.velocity.y);
+        }
+    }
+
 
     void OnCollisionEnter2D(Collision2D collision)
     {

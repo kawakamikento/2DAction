@@ -24,7 +24,7 @@ public class Enemy : MonoBehaviour
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         EnemyesInfo = new Enemyes();
         EnemyesInfo.Enemyesname = 1;
-        EnemyesInfo.hp = 10;
+        EnemyesInfo.hp = 20;
         EnemyesInfo.atk = 5;
         EnemyesInfo.spd = 5;
     }
