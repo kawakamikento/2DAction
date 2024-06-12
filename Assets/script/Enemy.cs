@@ -8,14 +8,7 @@ public class Enemy : MonoBehaviour
     private Transform player; // プレイヤーの位置
     private Enemyes EnemyesInfo;
     private PlayerController playerController;
-    private Vector2 direction;
     private float speed;
-
-    public void Initialize(Vector2 dir, float spd)
-    {
-        direction = dir;
-        speed = spd;
-    }
 
     void Start()
     {
@@ -31,23 +24,24 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        Vector3 position = transform.position;
-
         if (player != null)
         {
             // プレイヤーの方向を向く
-            Vector2 direction = (player.position - transform.position).normalized;
-            transform.up = direction;
+            Vector3 direction = (player.position - transform.position).normalized;
+            Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
+            float yRotation = targetRotation.eulerAngles.y;
 
-            // プレイヤーに向かって移動
+            // プレイヤーが左側にいる場合、Y軸の回転を180度に修正
+            if (direction.x < 0)
+            {
+                yRotation += 180f;
+            }
+
+            transform.rotation = Quaternion.Euler(0, yRotation, targetRotation.eulerAngles.z);
+
+            // プレイヤーの方向に移動
             transform.position = Vector2.MoveTowards(transform.position, player.position, EnemyesInfo.spd * Time.deltaTime);
         }
-        MoveEnemy();
-    }
-
-    void MoveEnemy()
-    {
-        transform.Translate(direction * speed * Time.deltaTime);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -58,11 +52,11 @@ public class Enemy : MonoBehaviour
             if (playerController != null && playerController.characterInfo != null) // playerControllerとcharacterInfoの存在をチェック
             {
                 EnemyesInfo.hp -= playerController.characterInfo.atk; // プレイヤーの攻撃力を使用する
-                Debug.Log("Enemy HP" + EnemyesInfo.hp);
+                Debug.Log("Enemy HP: " + EnemyesInfo.hp);
                 if (EnemyesInfo.hp <= 0)
                 {
                     Destroy(gameObject);
-                    Debug.Log("OH!");
+                    Debug.Log("Enemy Destroyed!");
                 }
             }
         }

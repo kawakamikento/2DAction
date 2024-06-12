@@ -9,18 +9,8 @@ public class EnemySpawner : MonoBehaviour
 
     void Start()
     {
+        SpawnEnemy();
 
-        // xとzの範囲でランダムな位置にプレハブをインスタンス化
-        for (int i = 0; i < 5; i++) // 例として100個のインスタンスを作成
-        {
-            float x = Random.Range(0f, 50f); // X座標を0から1000の間でランダムに選ぶ
-            float y = Random.Range(0f, 30f); // Z座標を0から1000の間でランダムに選ぶ
-            Vector3 position = new Vector3(x, y, -7f); // Y座標は常に50
-
-            Instantiate(prefab, position, Quaternion.identity); // プレハブのインスタンス化
-
-
-        }
     }
 
     void Update()
@@ -29,8 +19,16 @@ public class EnemySpawner : MonoBehaviour
 
         if (timer >= 5f)
         {
+            SpawnEnemy();
+            timer = 0f;
+        }
+    }
+
+    void SpawnEnemy()
+    {
+
             // xとzの範囲でランダムな位置にプレハブをインスタンス化
-            for (int i = 0; i < 1; i++) // 例として100個のインスタンスを作成
+            for (int i = 0; i < 3; i++) // 例として100個のインスタンスを作成
             {
                 float x = Random.Range(0f, 80f); // X座標を0から1000の間でランダムに選ぶ
                 float y = Random.Range(0f, 30f); // Z座標を0から1000の間でランダムに選ぶ
@@ -39,7 +37,5 @@ public class EnemySpawner : MonoBehaviour
                 Instantiate(prefab, position, Quaternion.identity); // プレハブのインスタンス化
 
             }
-            timer = 0f;
-        }
     }
 }

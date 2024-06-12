@@ -47,9 +47,10 @@ public class PlayerController : MonoBehaviour
         // ジャンプ
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
-            rigidbody2d.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+            rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpPower); // y方向にジャンプパワーを与える
             Debug.Log("Jumping!");
         }
+
 
         // プレイヤーの位置が画面外に行ったら消滅させる
         if (!IsVisible())
@@ -58,7 +59,15 @@ public class PlayerController : MonoBehaviour
             gameManager.OnPlayerDestroyed();
         }
 
-        transform.rotation = Quaternion.Euler(0, Mathf.Atan2(velocity.x, velocity.y) * Mathf.Rad2Deg, 0);
+        if (Input.GetKey(KeyCode.A))
+        {
+            transform.rotation = Quaternion.Euler(0, Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg, 0);
+        }
+
+        if (Input.GetKey(KeyCode.D))
+        {
+            transform.rotation = Quaternion.Euler(0, Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg, 0);
+        }
 
 
         if (animator != null)
@@ -67,16 +76,6 @@ public class PlayerController : MonoBehaviour
         }
 
     }
-
-    void FixedUpdate()
-    {
-        if (!isGrounded)
-        {
-            // 地面に接触していない場合でも速度を保持する
-            rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, rigidbody2d.velocity.y);
-        }
-    }
-
 
     void OnCollisionEnter2D(Collision2D collision)
     {
