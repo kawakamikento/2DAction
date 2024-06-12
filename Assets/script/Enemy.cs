@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
     private PointCounter pointCounter;
     private Transform player; // プレイヤーの位置
     private Enemyes EnemyesInfo;
+    private PlayerController playerController;
     private Vector2 direction;
     private float speed;
 
@@ -20,6 +21,7 @@ public class Enemy : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
         pointCounter = FindFirstObjectByType<PointCounter>();
+        playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         EnemyesInfo = new Enemyes();
         EnemyesInfo.Enemyesname = 1;
         EnemyesInfo.hp = 10;
@@ -53,19 +55,22 @@ public class Enemy : MonoBehaviour
         // 衝突したオブジェクトが弾かどうかをチェック
         if (other.CompareTag("Bullet"))
         {
-            EnemyesInfo.hp -= characterInfo.atk; // プレイヤーの攻撃力を使用する
-            Debug.Log("Enemy HP" + EnemyesInfo.hp);
-            if (EnemyesInfo.hp <= 0)
+            if (playerController != null && playerController.characterInfo != null) // playerControllerとcharacterInfoの存在をチェック
             {
-                Destroy(gameObject);
-                Debug.Log("OH!");
+                EnemyesInfo.hp -= playerController.characterInfo.atk; // プレイヤーの攻撃力を使用する
+                Debug.Log("Enemy HP" + EnemyesInfo.hp);
+                if (EnemyesInfo.hp <= 0)
+                {
+                    Destroy(gameObject);
+                    Debug.Log("OH!");
+                }
             }
         }
     }
 
     private void OnDestroy()
     {
-        if(pointCounter != null)
+        if (pointCounter != null)
         {
             pointCounter.AddPoints(points);
         }

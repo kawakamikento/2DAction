@@ -5,18 +5,19 @@ using Game;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField]private float moveSpeed = 5.0f;
-    [SerializeField]private float jumpPower = 5.0f;
+    [SerializeField] private float moveSpeed = 5.0f;
+    [SerializeField] private float jumpPower = 5.0f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
     private bool isGrounded;
-    private Character characterInfo;
+    public Character characterInfo; // パブリックに変更
 
     // Start is called before the first frame update
     void Start()
     {
         rigidbody2d = GetComponent<Rigidbody2D>();
         gameManager = FindFirstObjectByType<GameManager>();
+        characterInfo = new Character(); // インスタンスを作成
         characterInfo.name = "kinoko";
         characterInfo.hp = 10;
         characterInfo.atk = 5;
