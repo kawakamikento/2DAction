@@ -19,7 +19,7 @@ public class Fire : MonoBehaviour
         yMax = topRight.y;
 
         // 初期位置の Z 座標を 0 に設定
-        transform.position = new Vector3(transform.position.x, transform.position.y, 0f);
+        transform.position = new Vector3(transform.position.x, transform.position.y, -5f);
     }
 
     public void Initialize(Vector3 dir, float spd)

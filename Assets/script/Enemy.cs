@@ -17,7 +17,7 @@ public class Enemy : MonoBehaviour
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         EnemyesInfo = new Enemyes();
         EnemyesInfo.Enemyesname = 1;
-        EnemyesInfo.hp = 20;
+        EnemyesInfo.hp = 10;
         EnemyesInfo.atk = 5;
         EnemyesInfo.spd = 5;
     }
@@ -26,22 +26,24 @@ public class Enemy : MonoBehaviour
     {
         if (player != null)
         {
-            // プレイヤーの方向を向く
+            // プレイヤーの位置からエネミーの位置への方向ベクトルを計算し、Y軸の回転角度を求める
             Vector3 direction = (player.position - transform.position).normalized;
             Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
             float yRotation = targetRotation.eulerAngles.y;
 
-            // プレイヤーが左側にいる場合、Y軸の回転を180度に修正
-            if (direction.x < 0)
+            if(direction.x < 0)
             {
                 yRotation += 180f;
             }
 
-            transform.rotation = Quaternion.Euler(0, yRotation, targetRotation.eulerAngles.z);
+            // Y軸の回転角度を計算する際に、X軸とZ軸の回転角度は固定したままにする
+            Vector3 currentRotation = transform.rotation.eulerAngles;
+            transform.rotation = Quaternion.Euler(currentRotation.x, yRotation, currentRotation.z);
 
             // プレイヤーの方向に移動
             transform.position = Vector2.MoveTowards(transform.position, player.position, EnemyesInfo.spd * Time.deltaTime);
         }
+
     }
 
     void OnTriggerEnter2D(Collider2D other)

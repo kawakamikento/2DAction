@@ -8,9 +8,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpPower = 10.0f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
+    private Transform Enemy;
     private bool isGrounded;
     public Animator animator;
     public Character characterInfo; // パブリックに変更
+    public Enemy enemy;
 
     private void Awake()
     {
@@ -39,7 +41,7 @@ public class PlayerController : MonoBehaviour
 
         // 移動
         var horizontal = Input.GetAxis("Horizontal");
-        var velocity = new Vector2(horizontal , 0).normalized;
+        var velocity = new Vector2(horizontal, 0).normalized;
         var speed = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A)) ? 1 : 1;
 
         rigidbody2d.velocity = new Vector2(velocity.x * characterInfo.spd * speed, rigidbody2d.velocity.y);
@@ -48,12 +50,27 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpPower); // y方向にジャンプパワーを与える
-            Debug.Log("Jumping!");
+            isGrounded = false; // ジャンプ直後は空中にいる状態にする
+            animator.speed = 0.8f;
+            animator.SetTrigger("Jump"); // ジャンプアニメーションをトリガー
+            Debug.Log("Jumping!"); // デバッグログを追加
         }
 
+        if (Enemy != null)
+        {
+            // プレイヤーの位置からエネミーの位置への方向ベクトルを計算し、Y軸の回転角度を求める
+            Vector3 direction = (Enemy.position - transform.position).normalized;
+            Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
+            float yRotation = targetRotation.eulerAngles.y;
 
-        // プレイヤーの位置が画面外に行ったら消滅させる
-        if (!IsVisible())
+            if (direction.x < 0)
+            {
+                yRotation += 180f;
+            }
+        }
+
+            // プレイヤーの位置が画面外に行ったら消滅させる
+            if (!IsVisible())
         {
             Destroy(gameObject);
             gameManager.OnPlayerDestroyed();
@@ -69,12 +86,10 @@ public class PlayerController : MonoBehaviour
             transform.rotation = Quaternion.Euler(0, Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg, 0);
         }
 
-
         if (animator != null)
         {
-            animator.SetFloat("Speed", Mathf.Abs(horizontal)* speed);
+            animator.SetFloat("Speed", Mathf.Abs(horizontal) * speed);
         }
-
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -82,7 +97,29 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
-            Debug.Log("Grounded!");
+            animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
+            Debug.Log("Grounded!"); // デバッグログを追加
+        }
+
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Enemyes enemy = collision.gameObject.GetComponent<Enemyes>();
+            if (enemy != null)
+            {
+                characterInfo.hp -=enemy.atk; // エネミーの攻撃力分、プレイヤーのHPを減少させる
+                Debug.Log("Player HP: " + characterInfo.hp);
+
+                if (characterInfo.hp <= 0)
+                {
+                    Destroy(gameObject); // プレイヤーを破壊
+                    gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
+                    Debug.Log("Player Destroyed!"); // デバッグログを追加
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Enemy component not found on the collided object!");
+            }
         }
     }
 
@@ -91,7 +128,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = false;
-            Debug.Log("Not Grounded!");
+            Debug.Log("Not Grounded!"); // デバッグログを追加
         }
     }
 

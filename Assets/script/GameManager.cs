@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     {
         if(DSPlayer == true)
         {
+            Debug.Log("GameOver");
             Time.timeScale = 0f;
         }
     }
