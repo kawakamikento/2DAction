@@ -6,9 +6,8 @@ public class Enemy : MonoBehaviour
     public float points = 1f; // この敵を破壊したときに得られるポイント
     private PointCounter pointCounter;
     private Transform player; // プレイヤーの位置
-    private Enemyes EnemyesInfo;
+    public Enemyes EnemyesInfo;
     private PlayerController playerController;
-    private float speed;
 
     void Start()
     {
@@ -18,7 +17,7 @@ public class Enemy : MonoBehaviour
         EnemyesInfo = new Enemyes();
         EnemyesInfo.Enemyesname = 1;
         EnemyesInfo.hp = 10;
-        EnemyesInfo.atk = 5;
+        EnemyesInfo.atk = 1;
         EnemyesInfo.spd = 5;
     }
 
@@ -51,9 +50,9 @@ public class Enemy : MonoBehaviour
         // 衝突したオブジェクトが弾かどうかをチェック
         if (other.CompareTag("Bullet"))
         {
-            if (playerController != null && playerController.characterInfo != null) // playerControllerとcharacterInfoの存在をチェック
+            if (playerController != null && playerController.playerInfo != null) // playerControllerとcharacterInfoの存在をチェック
             {
-                EnemyesInfo.hp -= playerController.characterInfo.atk; // プレイヤーの攻撃力を使用する
+                EnemyesInfo.hp -= playerController.playerInfo.atk; // プレイヤーの攻撃力を使用する
                 Debug.Log("Enemy HP: " + EnemyesInfo.hp);
                 if (EnemyesInfo.hp <= 0)
                 {

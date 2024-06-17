@@ -5,13 +5,13 @@ using Game;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float jumpPower = 10.0f;
+    private float jumpPower = 10.0f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
     private Transform Enemy;
     private bool isGrounded;
     public Animator animator;
-    public Character characterInfo; // パブリックに変更
+    public Player playerInfo; // パブリックに変更
     public Enemy enemy;
 
     private void Awake()
@@ -24,11 +24,11 @@ public class PlayerController : MonoBehaviour
     {
         rigidbody2d = GetComponent<Rigidbody2D>();
         gameManager = FindFirstObjectByType<GameManager>();
-        characterInfo = new Character(); // インスタンスを作成
-        characterInfo.name = "Player";
-        characterInfo.hp = 10;
-        characterInfo.atk = 1;
-        characterInfo.spd = 5;
+        playerInfo = new Player(); // インスタンスを作成
+        playerInfo.name = "Player";
+        playerInfo.hp = 30;
+        playerInfo.atk = 1;
+        playerInfo.spd = 10;
     }
 
     // Update is called once per frame
@@ -44,14 +44,14 @@ public class PlayerController : MonoBehaviour
         var velocity = new Vector2(horizontal, 0).normalized;
         var speed = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A)) ? 1 : 1;
 
-        rigidbody2d.velocity = new Vector2(velocity.x * characterInfo.spd * speed, rigidbody2d.velocity.y);
+        rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd * speed, rigidbody2d.velocity.y);
 
         // ジャンプ
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpPower); // y方向にジャンプパワーを与える
             isGrounded = false; // ジャンプ直後は空中にいる状態にする
-            animator.speed = 0.8f;
+            animator.speed = 0.6f;
             animator.SetTrigger("Jump"); // ジャンプアニメーションをトリガー
             Debug.Log("Jumping!"); // デバッグログを追加
         }
@@ -69,8 +69,8 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-            // プレイヤーの位置が画面外に行ったら消滅させる
-            if (!IsVisible())
+        // プレイヤーの位置が画面外に行ったら消滅させる
+        if (!IsVisible())
         {
             Destroy(gameObject);
             gameManager.OnPlayerDestroyed();
@@ -100,27 +100,6 @@ public class PlayerController : MonoBehaviour
             animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
             Debug.Log("Grounded!"); // デバッグログを追加
         }
-
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            Enemyes enemy = collision.gameObject.GetComponent<Enemyes>();
-            if (enemy != null)
-            {
-                characterInfo.hp -=enemy.atk; // エネミーの攻撃力分、プレイヤーのHPを減少させる
-                Debug.Log("Player HP: " + characterInfo.hp);
-
-                if (characterInfo.hp <= 0)
-                {
-                    Destroy(gameObject); // プレイヤーを破壊
-                    gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
-                    Debug.Log("Player Destroyed!"); // デバッグログを追加
-                }
-            }
-            else
-            {
-                Debug.LogWarning("Enemy component not found on the collided object!");
-            }
-        }
     }
 
     void OnCollisionExit2D(Collision2D collision)
@@ -138,4 +117,29 @@ public class PlayerController : MonoBehaviour
         Vector3 playerViewportPosition = Camera.main.WorldToViewportPoint(transform.position);
         return playerViewportPosition.x > 0 && playerViewportPosition.x < 1 && playerViewportPosition.y > 0 && playerViewportPosition.y < 1;
     }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            Enemy enemyComponent = other.GetComponent<Enemy>();
+            if (enemyComponent != null && enemyComponent.EnemyesInfo != null)
+            {
+                playerInfo.hp -= enemyComponent.EnemyesInfo.atk; // エネミーの攻撃力を使用する
+                Debug.Log("Player HP: " + playerInfo.hp);
+
+                if (playerInfo.hp <= 0)
+                {
+                    Destroy(gameObject); // プレイヤーを破壊
+                    gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
+                    Debug.Log("Player Destroyed!"); // デバッグログを追加
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Enemy component or EnemyesInfo not found on the collided object!");
+            }
+        }
+    }
+    
 }

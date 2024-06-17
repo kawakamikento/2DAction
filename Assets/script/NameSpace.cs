@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game
 {
 
-    public class Character
+    public class Player
     {
         public string name;
         public int hp;
