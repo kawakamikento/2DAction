@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     private Transform player; // プレイヤーの位置
     public Enemyes EnemyesInfo;
     private PlayerController playerController;
+    private Collider2D enemyCollider;
 
     void Start()
     {
@@ -16,7 +17,7 @@ public class Enemy : MonoBehaviour
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         EnemyesInfo = new Enemyes();
         EnemyesInfo.Enemyesname = 1;
-        EnemyesInfo.hp = 10;
+        EnemyesInfo.hp = 5;
         EnemyesInfo.atk = 1;
         EnemyesInfo.spd = 5;
     }
@@ -60,6 +61,11 @@ public class Enemy : MonoBehaviour
                     Debug.Log("Enemy Destroyed!");
                 }
             }
+        }
+
+        if (other.CompareTag("Player") && playerController.playerInfo.hp <= 0)
+        {
+            enemyCollider.enabled = false;
         }
     }
 

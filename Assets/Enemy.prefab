@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 6784398315273153957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46.524254, y: 22.821495, z: 0}
+  m_LocalPosition: {x: 46.524254, y: 22.9, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -186,5 +186,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.009973908, y: 0.05236311}
-  m_Radius: 0.23263702
+  m_Offset: {x: 0.012018395, y: 0.05813818}
+  m_Radius: 0.37490264

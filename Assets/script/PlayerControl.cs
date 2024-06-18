@@ -5,7 +5,7 @@ using Game;
 
 public class PlayerController : MonoBehaviour
 {
-    private float jumpPower = 10.0f;
+    private float jumpPower = 27.0f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
     private Transform Enemy;
@@ -26,7 +26,7 @@ public class PlayerController : MonoBehaviour
         gameManager = FindFirstObjectByType<GameManager>();
         playerInfo = new Player(); // インスタンスを作成
         playerInfo.name = "Player";
-        playerInfo.hp = 30;
+        playerInfo.hp = 10;
         playerInfo.atk = 1;
         playerInfo.spd = 10;
     }
@@ -51,7 +51,7 @@ public class PlayerController : MonoBehaviour
         {
             rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpPower); // y方向にジャンプパワーを与える
             isGrounded = false; // ジャンプ直後は空中にいる状態にする
-            animator.speed = 0.6f;
+            animator.speed = 0.8f;
             animator.SetTrigger("Jump"); // ジャンプアニメーションをトリガー
             Debug.Log("Jumping!"); // デバッグログを追加
         }
@@ -130,9 +130,7 @@ public class PlayerController : MonoBehaviour
 
                 if (playerInfo.hp <= 0)
                 {
-                    Destroy(gameObject); // プレイヤーを破壊
-                    gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
-                    Debug.Log("Player Destroyed!"); // デバッグログを追加
+                    StartCoroutine(Death());
                 }
             }
             else
@@ -141,5 +139,16 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
-    
+
+    private IEnumerator Death()
+    {
+        animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
+        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機
+
+        Destroy(gameObject); // プレイヤーを破壊
+        gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
+        Debug.Log("Player Destroyed!"); // デバッグログを追加
+    }
+
+
 }

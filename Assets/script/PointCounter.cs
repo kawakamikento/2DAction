@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class PointCounter : MonoBehaviour
 {
     [SerializeField]Text PointerText;
+    public Text myText;
     private float Pointer = 0;
 
     private void Start()

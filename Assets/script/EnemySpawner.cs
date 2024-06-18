@@ -36,7 +36,7 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        for (int i = 0; i < 3; i++) // 例として3個のインスタンスを作成
+        for (int i = 0; i <　4; i++) // 例として3個のインスタンスを作成
         {
             float x = Random.Range(-80f, 80f); // X座標を0から80の間でランダムに選ぶ
             float y = Random.Range(-10f, 30f); // Y座標を0から30の間でランダムに選ぶ
