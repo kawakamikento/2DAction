@@ -3,7 +3,7 @@ using Game;
 
 public class Enemy : MonoBehaviour
 {
-    public float points = 1f; // この敵を破壊したときに得られるポイント
+    //public float points = 1f; // この敵を破壊したときに得られるポイント
     /*private PointCounter pointCounter;*/
     private Transform player; // プレイヤーの位置
     public Enemyes EnemyesInfo;
@@ -52,6 +52,12 @@ public class Enemy : MonoBehaviour
             Destroy(gameObject);
             Debug.Log("Enemy Destroyed!");
         }
+
+        if(player == null)
+        {
+            return;
+        }
+
     }
 
     void OnTriggerEnter2D(Collider2D other)

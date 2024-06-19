@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     public Animator animator;
     public Player playerInfo; // パブリックに変更
     public Enemy enemy;
+    public BossEnemy boss;
 
     private void Awake()
     {
@@ -98,7 +99,7 @@ public class PlayerController : MonoBehaviour
         {
             isGrounded = true;
             animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
-            Debug.Log("Grounded!"); // デバッグログを追加
+            Debug.Log("ジャンプ!"); // デバッグログを追加
         }
     }
 
@@ -107,7 +108,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = false;
-            Debug.Log("Not Grounded!"); // デバッグログを追加
+            Debug.Log("ジャンプできないよ!"); // デバッグログを追加
         }
     }
 
@@ -128,7 +129,7 @@ public class PlayerController : MonoBehaviour
                 playerInfo.hp -= enemyComponent.EnemyesInfo.atk; // エネミーの攻撃力を使用する
                 Debug.Log("Player HP: " + playerInfo.hp);
 
-                if (playerInfo.hp <= 0)
+                if (playerInfo.hp == 0)
                 {
                     StartCoroutine(Death());
                 }
@@ -138,17 +139,35 @@ public class PlayerController : MonoBehaviour
                 Debug.LogWarning("Enemy component or EnemyesInfo not found on the collided object!");
             }
         }
+
+        if (other.CompareTag("Boss"))
+        {
+            BossEnemy bossComponent = other.GetComponent<BossEnemy>();
+            if (bossComponent != null && bossComponent.BossInfo != null)
+            {
+                playerInfo.hp -= bossComponent.BossInfo.atk; // エネミーの攻撃力を使用する
+                Debug.Log("Player HP: " + playerInfo.hp);
+
+                if (playerInfo.hp <= 0)
+                {
+                    StartCoroutine(Death());
+                }
+            }
+        }
+
+         IEnumerator Death()
+        {
+            animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
+            yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機
+
+            Destroy(gameObject); // プレイヤーを破壊
+            gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
+            Debug.Log("Player Destroyed!"); // デバッグログを追加
+        }
+
+
     }
-
-    private IEnumerator Death()
-    {
-        animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
-        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機
-
-        Destroy(gameObject); // プレイヤーを破壊
-        gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
-        Debug.Log("Player Destroyed!"); // デバッグログを追加
-    }
-
-
 }
+
+
+//

@@ -21,7 +21,7 @@ namespace Game
         public int spd;
     }
 
-    public class BossEnemy
+    public class BossEnemyInfo
     {
         public string name;
         public int hp;

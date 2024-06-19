@@ -3,10 +3,12 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] GameObject prefab;
+    [SerializeField] GameObject Boss;
     [SerializeField] Transform player;
     private float timer = 5f;
-    private float SPEnemyTimer = 60f;
+    private float SpawnEnemyTimer = 60f;
     private bool isEnemyTimer = true;
+    private bool isBossEnemy = false;
 
     private float destroyTimer = 60f; // 追加：エネミー削除タイマー
 
@@ -14,7 +16,13 @@ public class EnemySpawner : MonoBehaviour
     {
         if (prefab == null)
         {
-            Debug.LogError("Prefab is not assigned in the inspector");
+            Debug.LogError("エネミーのプレハブが存在しません");
+            return;
+        }
+
+        if (Boss == null)
+        {
+            Debug.LogError("ボスのプレハブが存在しません");
             return;
         }
     }
@@ -22,7 +30,7 @@ public class EnemySpawner : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        SPEnemyTimer -= Time.deltaTime;
+        SpawnEnemyTimer -= Time.deltaTime;
 
         if (timer <= 1f && isEnemyTimer)
         {
@@ -30,14 +38,16 @@ public class EnemySpawner : MonoBehaviour
             timer = 5f; // タイマーをリセット
         }
 
-        if (SPEnemyTimer <= 0f)
+        if (SpawnEnemyTimer <= 0f && !isBossEnemy)
         {
             isEnemyTimer = false;
+            isBossEnemy = true;
+            SpawnBossEnemy(); // ボスをスポーンする
         }
 
         destroyTimer -= Time.deltaTime; // エネミー削除タイマーを減少させる
 
-        if (destroyTimer <= 0f)
+        if (destroyTimer <= 1f)
         {
             DestroyAllEnemies(); // エネミーをすべて削除する
         }
@@ -64,7 +74,31 @@ public class EnemySpawner : MonoBehaviour
                 Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
 
                 GameObject spawnedEnemy = Instantiate(prefab, position, rotation); // プレハブのインスタンス化
+                spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
             }
+        }
+    }
+
+    void SpawnBossEnemy()
+    {
+        if (Boss == null)
+        {
+            Debug.LogError("ボスのプレハブが存在しません");
+            return;
+        }
+
+        if (isBossEnemy)
+        {
+            float x = 70f;
+            float y = 25f;
+            float z = 0f;
+            Vector3 position = new Vector3(x, y, z);
+
+            Vector3 direction = player.position - position;
+            Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
+
+            GameObject spawnedBoss = Instantiate(Boss, position, rotation); // ボスのインスタンス化
+            spawnedBoss.tag = "Boss"; // ボスにタグを設定
         }
     }
 
@@ -74,7 +108,10 @@ public class EnemySpawner : MonoBehaviour
 
         foreach (GameObject enemy in enemies)
         {
-            Destroy(enemy); // エネミーを削除
+            if (enemy.tag != "Boss") // タグが "Boss" でないオブジェクトのみを削除
+            {
+                Destroy(enemy); // エネミーを削除
+            }
         }
     }
 }

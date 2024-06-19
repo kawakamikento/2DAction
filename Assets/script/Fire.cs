@@ -5,9 +5,12 @@ public class Fire : MonoBehaviour
     protected float xMin, xMax, yMin, yMax;
     private Vector3 direction;
     private float speed;
+    private Collider2D bulletCollider;
 
     void Start()
     {
+        bulletCollider = GetComponent<Collider2D>(); // コライダーの取得
+
         // カメラの境界を取得
         Camera cam = Camera.main;
         Vector3 bottomLeft = cam.ViewportToWorldPoint(new Vector3(0, 0, cam.nearClipPlane));
@@ -62,7 +65,16 @@ public class Fire : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             Destroy(gameObject);
-            Debug.Log("Enemy hit!");
+            Debug.Log("敵に当たったよ!");
+            bulletCollider.enabled = false;
         }
+
+        if (other.CompareTag("Boss"))
+        {
+            Destroy(gameObject);
+            Debug.Log("ボスに当たったよ!");
+            bulletCollider.enabled = false;
+        }
+
     }
 }

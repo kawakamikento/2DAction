@@ -13,7 +13,7 @@ public class Shooting : MonoBehaviour
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Collider2D collider = Physics2D.OverlapPoint(mousePosition);
 
-        if (collider != null && collider.CompareTag("Enemy") && Input.GetMouseButton(0)) // 左クリックを検出
+        if (collider != null && collider.CompareTag("Enemy") && Input.GetMouseButton(0) || collider != null && collider.CompareTag("Boss") && Input.GetMouseButton(0) )// 左クリックを検出
         {
             if (!isFiring)
             {
