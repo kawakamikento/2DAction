@@ -1,15 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class Timer : MonoBehaviour
 {
     public Text timerText; // UI テキストオブジェクト
-    private float timeRemaining = 5f; // 初期時間（1分）
+    private float timeRemaining = 60f; // 初期時間（1分）
     private bool isTimerActive = true;
+    private bool isWarningActive = false;
 
     void Update()
     {
-        if (isTimerActive)
+        if (isTimerActive && !isWarningActive)
         {
             timeRemaining -= Time.deltaTime;
 
@@ -20,11 +22,21 @@ public class Timer : MonoBehaviour
 
             timerText.text = timerString;
 
-            if (timeRemaining <= 1f)
+            if (timeRemaining <= 0f)
             {
-                timerText.text = "Warning!!";
+                timeRemaining = 0f;
                 isTimerActive = false;
+                StartCoroutine(ShowWarning());
             }
         }
+    }
+
+    IEnumerator ShowWarning()
+    {
+        isWarningActive = true;
+        timerText.text = "Warning!!";
+        yield return new WaitForSeconds(3f); // 3秒間待つ
+        timerText.enabled = false;
+        isTimerActive = false;
     }
 }
