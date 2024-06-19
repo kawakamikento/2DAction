@@ -11295,6 +11295,8 @@ GameObject:
   - component: {fileID: 1940720899}
   - component: {fileID: 1940720898}
   - component: {fileID: 1940720897}
+  - component: {fileID: 1940720901}
+  - component: {fileID: 1940720902}
   m_Layer: 0
   m_Name: BOSS_ENEMY
   m_TagString: Boss
@@ -11339,8 +11341,41 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -0.265, y: 0}
-  - {x: -0.11507613, y: -0.025149172}
+  - {x: 0.14498807, y: -0.06502039}
+  - {x: 0.13500223, y: -0.06503046}
+  - {x: 0.1349829, y: -0.08502289}
+  - {x: 0.12495694, y: -0.085025944}
+  - {x: 0.12494065, y: -0.075042024}
+  - {x: 0.11499908, y: -0.075034045}
+  - {x: 0.114981696, y: -0.12502357}
+  - {x: 0.10498562, y: -0.12503004}
+  - {x: 0.104985565, y: -0.13502292}
+  - {x: 0.094988294, y: -0.13503143}
+  - {x: 0.0950066, y: -0.1450363}
+  - {x: 0.0950066, y: -0.1450363}
+  - {x: 0.064975776, y: -0.14502038}
+  - {x: 0.064956136, y: -0.13502635}
+  - {x: -0.0049946383, y: -0.13505329}
+  - {x: -0.005022009, y: -0.1450407}
+  - {x: -0.065042175, y: -0.14507942}
+  - {x: -0.06502848, y: -0.13502252}
+  - {x: -0.075051695, y: -0.13502495}
+  - {x: -0.075021654, y: -0.12502088}
+  - {x: -0.09502226, y: -0.12501983}
+  - {x: -0.09504028, y: -0.11499804}
+  - {x: -0.08502507, y: -0.1150135}
+  - {x: -0.08502537, y: -0.10501422}
+  - {x: -0.0750279, y: -0.10499247}
+  - {x: -0.07502308, y: -0.09501783}
+  - {x: -0.05502897, y: -0.0850412}
+  - {x: -0.05502072, y: -0.07501566}
+  - {x: -0.045023065, y: -0.075015634}
+  - {x: -0.04502374, y: -0.055022143}
+  - {x: -0.08503248, y: -0.05502474}
+  - {x: -0.08502289, y: -0.04502172}
+  - {x: -0.10503078, y: -0.045026865}
+  - {x: -0.10506749, y: -0.03503491}
+  - {x: -0.11489737, y: -0.03502521}
   - {x: -0.11499516, y: -0.0050009433}
   - {x: -0.10501924, y: -0.0050173113}
   - {x: -0.105022445, y: 0.004983478}
@@ -11390,7 +11425,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1940720896}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -11472,8 +11507,8 @@ Transform:
   m_GameObject: {fileID: 1940720896}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.2, y: 3.5, z: 0}
-  m_LocalScale: {x: -20, y: 20, z: 1}
+  m_LocalPosition: {x: 20.9062, y: 3.5, z: 0}
+  m_LocalScale: {x: 20, y: 20, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1008871665}
@@ -11481,6 +11516,41 @@ Transform:
   - {fileID: 1978486242}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1940720901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940720896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6abf804abd8f3440bad82d629141148c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  points: 1
+--- !u!95 &1940720902
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940720896}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e7f36d860ebe37c47b93ddc6dd72b06d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1950783357
 GameObject:
   m_ObjectHideFlags: 0
@@ -11542,7 +11612,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 32.53462
+  orthographic size: 29.271212
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
