@@ -4,13 +4,12 @@ using Game;
 public class Enemy : MonoBehaviour
 {
     public float points = 1f; // この敵を破壊したときに得られるポイント
-    private float DSEnemyTimer = 10f;
     /*private PointCounter pointCounter;*/
     private Transform player; // プレイヤーの位置
     public Enemyes EnemyesInfo;
     private PlayerController playerController;
     private Collider2D enemyCollider;
-    private bool isDestroyed = false; // 敵がすでに破壊されたかどうかを確認するためのフラグ
+    private GameManager gameManager;
 
     void Start()
     {
@@ -29,7 +28,6 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        DSEnemyTimer -= Time.deltaTime;
 
         if (player != null)
         {
@@ -51,10 +49,10 @@ public class Enemy : MonoBehaviour
             transform.position = Vector2.MoveTowards(transform.position, player.position, EnemyesInfo.spd * Time.deltaTime);
         }
 
-        // 敵のHPが0以下またはタイマーが0以下になった場合に敵を破壊する
-        if ((EnemyesInfo.hp <= 0 || DSEnemyTimer <= 0) && !isDestroyed)
+
+
+        if (EnemyesInfo.hp <= 0)
         {
-            isDestroyed = true;
             Destroy(gameObject);
             Debug.Log("Enemy Destroyed!");
         }
@@ -69,9 +67,8 @@ public class Enemy : MonoBehaviour
             {
                 EnemyesInfo.hp -= playerController.playerInfo.atk; // プレイヤーの攻撃力を使用する
                 Debug.Log("Enemy HP: " + EnemyesInfo.hp);
-                if (EnemyesInfo.hp <= 0 && !isDestroyed)
+                if (EnemyesInfo.hp <= 0)
                 {
-                    isDestroyed = true;
                     Destroy(gameObject);
                     Debug.Log("Enemy Destroyed!");
                 }

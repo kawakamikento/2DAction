@@ -5,7 +5,7 @@ using System.Collections;
 public class Timer : MonoBehaviour
 {
     public Text timerText; // UI テキストオブジェクト
-    private float timeRemaining = 60f; // 初期時間（1分）
+    private float timeRemaining = 10f; // 初期時間（1分）
     private bool isTimerActive = true;
     private bool isWarningActive = false;
 
