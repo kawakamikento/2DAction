@@ -6,7 +6,7 @@ public class Fire : MonoBehaviour
     private Vector3 direction;
     private float speed;
 
-     void Start()
+    void Start()
     {
         // カメラの境界を取得
         Camera cam = Camera.main;
@@ -24,14 +24,18 @@ public class Fire : MonoBehaviour
 
     public void Initialize(Vector3 dir, float spd)
     {
-        direction = dir;
+        direction = dir.normalized; // 方向ベクトルを正規化する
         speed = spd;
 
         // 方向ベクトルの Z 座標を 0 に設定（Z 軸方向の移動を防ぐため）
         direction.z = 0;
+
+        // プロジェクタイルの向きを設定
+        transform.up = direction; // プロジェクタイルの正面方向を設定するので、ここではup方向にdirectionを設定します
+        transform.Rotate(0, 0, -90); // 180度回転させて正しい方向を向くようにする
     }
 
-     void Update()
+    void Update()
     {
         Vector3 position = transform.position;
 
@@ -40,7 +44,7 @@ public class Fire : MonoBehaviour
         {
             Destroy(gameObject);
         }
-      
+
         MoveBullet();
     }
 

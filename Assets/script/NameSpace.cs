@@ -15,7 +15,15 @@ namespace Game
 
     public class Enemyes
     {
-        public int Enemyesname;
+        public string name;
+        public int hp;
+        public int atk;
+        public int spd;
+    }
+
+    public class BossEnemy
+    {
+        public string name;
         public int hp;
         public int atk;
         public int spd;
@@ -23,23 +31,21 @@ namespace Game
 
     public class Items
     {
-        public int HelpItems;
-        public int AttackItems;
+        public int HelpItem;
+        public int AttackItem;
     }
-
-    public static class Enemyesname
-    {
-        public const int normalenemy = 1;
-    }
-
 
     public static class HelpItems
     {
-
+        public const int HealItem = 1;
+        public const int Invincible = 2;
+        public const int Auto_shot = 3;
     }
 
     public static class AttackItems
     {
-
+        public const int Bomb = 1;
+        public const int Tornado= 2;
+        public const int Thunder = 3;
     }
 }

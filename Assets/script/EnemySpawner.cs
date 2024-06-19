@@ -5,8 +5,10 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] GameObject prefab;
     [SerializeField] Transform player;
     private float timer = 5f;
-    private float SPEnemyTimer = 10f;
+    private float SPEnemyTimer = 60f;
     private bool isEnemyTimer = true;
+
+    private float destroyTimer = 60f; // 追加：エネミー削除タイマー
 
     void Start()
     {
@@ -22,7 +24,7 @@ public class EnemySpawner : MonoBehaviour
         timer -= Time.deltaTime;
         SPEnemyTimer -= Time.deltaTime;
 
-        if (timer <= 0f && isEnemyTimer)
+        if (timer <= 1f && isEnemyTimer)
         {
             SpawnEnemy();
             timer = 5f; // タイマーをリセット
@@ -31,6 +33,13 @@ public class EnemySpawner : MonoBehaviour
         if (SPEnemyTimer <= 0f)
         {
             isEnemyTimer = false;
+        }
+
+        destroyTimer -= Time.deltaTime; // エネミー削除タイマーを減少させる
+
+        if (destroyTimer <= 0f)
+        {
+            DestroyAllEnemies(); // エネミーをすべて削除する
         }
     }
 
@@ -56,6 +65,16 @@ public class EnemySpawner : MonoBehaviour
 
                 GameObject spawnedEnemy = Instantiate(prefab, position, rotation); // プレハブのインスタンス化
             }
+        }
+    }
+
+    void DestroyAllEnemies()
+    {
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy"); // タグが "Enemy" のすべてのオブジェクトを取得
+
+        foreach (GameObject enemy in enemies)
+        {
+            Destroy(enemy); // エネミーを削除
         }
     }
 }

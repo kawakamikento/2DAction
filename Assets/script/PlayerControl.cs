@@ -24,7 +24,7 @@ public class PlayerController : MonoBehaviour
     {
         rigidbody2d = GetComponent<Rigidbody2D>();
         gameManager = FindFirstObjectByType<GameManager>();
-        playerInfo = new Player(); // インスタンスを作成
+        playerInfo = new Player();// インスタンスを作成
         playerInfo.name = "Player";
         playerInfo.hp = 10;
         playerInfo.atk = 1;

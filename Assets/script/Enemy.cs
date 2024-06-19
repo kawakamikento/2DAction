@@ -9,7 +9,6 @@ public class Enemy : MonoBehaviour
     public Enemyes EnemyesInfo;
     private PlayerController playerController;
     private Collider2D enemyCollider;
-    private GameManager gameManager;
 
     void Start()
     {
@@ -17,13 +16,11 @@ public class Enemy : MonoBehaviour
         /*pointCounter = FindFirstObjectByType<PointCounter>();*/
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         enemyCollider = GetComponent<Collider2D>(); // コライダーの取得
-        EnemyesInfo = new Enemyes
-        {
-            Enemyesname = 1,
-            hp = 5,
-            atk = 1,
-            spd = 5
-        };
+        EnemyesInfo = new Enemyes();
+        EnemyesInfo.name = "Bat";
+        EnemyesInfo.hp = 5;
+        EnemyesInfo.atk = 1;
+        EnemyesInfo.spd = 5;
     }
 
     void Update()
@@ -42,7 +39,6 @@ public class Enemy : MonoBehaviour
             }
 
             // Y軸の回転角度を計算する際に、X軸とZ軸の回転角度は固定したままにする
-            Vector3 currentRotation = transform.rotation.eulerAngles;
             transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
 
             // プレイヤーの方向に移動
