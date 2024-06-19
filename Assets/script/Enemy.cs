@@ -30,7 +30,6 @@ public class Enemy : MonoBehaviour
     void Update()
     {
         DSEnemyTimer -= Time.deltaTime;
-        Debug.Log(DSEnemyTimer + " seconds");
 
         if (player != null)
         {
