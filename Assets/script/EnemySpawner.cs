@@ -10,7 +10,7 @@ public class EnemySpawner : MonoBehaviour
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
 
-    private float destroyTimer = 60f; // 追加：エネミー削除タイマー
+    private float destroyTimer = 10f; // 追加：エネミー削除タイマー
 
     void Start()
     {

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4787167853656084180}
   - component: {fileID: 4105743206716612859}
   - component: {fileID: 5114173633555965559}
-  - component: {fileID: 3994259323697941855}
+  - component: {fileID: 1005477293451263822}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -124,7 +124,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6abf804abd8f3440bad82d629141148c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  points: 1
 --- !u!50 &5114173633555965559
 Rigidbody2D:
   serializedVersion: 4
@@ -152,8 +151,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!58 &3994259323697941855
-CircleCollider2D:
+--- !u!60 &1005477293451263822
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -186,5 +185,30 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.012018395, y: 0.05813818}
-  m_Radius: 0.37490264
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.53, y: 0.57}
+    newSize: {x: 0.53, y: 0.57}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.21039857, y: 0.15949866}
+      - {x: 0.05590027, y: 0.29039818}
+      - {x: 0.015, y: 0.29039854}
+      - {x: 0.015, y: 0.155}
+      - {x: -0.035, y: 0.275}
+      - {x: -0.04409973, y: 0.29039818}
+      - {x: -0.125, y: 0.29039854}
+      - {x: -0.24679899, y: 0.13589989}
+      - {x: -0.24679899, y: 0.045899883}
+      - {x: -0.0941005, y: -0.16949867}
+      - {x: 0.0958995, y: -0.16949867}
+      - {x: 0.15219757, y: -0.13859878}
+      - {x: 0.195, y: -0.015}
+      - {x: 0.21039855, y: 0.03589989}
+  m_UseDelaunayMesh: 0

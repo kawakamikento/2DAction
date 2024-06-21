@@ -8,12 +8,13 @@ public class PlayerController : MonoBehaviour
     private float jumpPower = 27.0f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
-    private Transform Enemy;
     private bool isGrounded;
     public Animator animator;
     public Player playerInfo; // パブリックに変更
     public Enemy enemy;
     public BossEnemy boss;
+    public RectTransform HPUI;
+    private float MaxWidth = 400f; 
 
     private void Awake()
     {
@@ -57,19 +58,6 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Jumping!"); // デバッグログを追加
         }
 
-        if (Enemy != null)
-        {
-            // プレイヤーの位置からエネミーの位置への方向ベクトルを計算し、Y軸の回転角度を求める
-            Vector3 direction = (Enemy.position - transform.position).normalized;
-            Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
-            float yRotation = targetRotation.eulerAngles.y;
-
-            if (direction.x < 0)
-            {
-                yRotation += 180f;
-            }
-        }
-
         // プレイヤーの位置が画面外に行ったら消滅させる
         if (!IsVisible())
         {
@@ -91,6 +79,14 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetFloat("Speed", Mathf.Abs(horizontal) * speed);
         }
+
+        float UI = (float)playerInfo.hp / 10;
+
+        float newWidth = MaxWidth * UI;
+        Vector2 hpsize = HPUI.sizeDelta;
+        hpsize.x = newWidth;
+        HPUI.sizeDelta = hpsize;
+
     }
 
     void OnCollisionEnter2D(Collision2D collision)

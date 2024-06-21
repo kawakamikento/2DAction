@@ -4,7 +4,7 @@ using System.Collections;
 
 public class BossEnemy : MonoBehaviour
 {
-    private Transform player; // プレイヤーの位置
+    private Transform player; // ?v???C???[?????u
     public BossEnemyInfo BossInfo;
     private PlayerController playerController;
     private Collider2D enemyCollider;
@@ -18,13 +18,13 @@ public class BossEnemy : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
-        playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
-        enemyCollider = GetComponent<Collider2D>(); // コライダーの取得
+        player = GameObject.FindGameObjectWithTag("Player").transform; // ?v???C???[?????u??????
+        playerController = player.GetComponent<PlayerController>(); // ?v???C???[??PlayerController??????
+        enemyCollider = GetComponent<Collider2D>(); // ?R???C?_?[??????
         BossInfo = new BossEnemyInfo();
         BossInfo.name = "BossBat";
-        BossInfo.hp = 300;
-        BossInfo.atk = 2;
+        BossInfo.hp = 150;
+        BossInfo.atk = 1;
         BossInfo.spd = 4;
 
         normalSpeed = BossInfo.spd;
@@ -38,7 +38,7 @@ public class BossEnemy : MonoBehaviour
     {
         if (player != null)
         {
-            // プレイヤーの位置からエネミーの位置への方向ベクトルを計算し、Y軸の回転角度を求める
+            // ?v???C???[?????u?????G?l?~?[?????u?????????x?N?g?????v?Z???AY???????]?p?x????????
             Vector3 direction = (player.position - transform.position).normalized;
             Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
             float yRotation = targetRotation.eulerAngles.y;
@@ -48,10 +48,10 @@ public class BossEnemy : MonoBehaviour
                 yRotation += 180f;
             }
 
-            // Y軸の回転角度を計算する際に、X軸とZ軸の回転角度は固定したままにする
+            // Y???????]?p?x???v?Z?????????AX????Z???????]?p?x????????????????????
             transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
 
-            // プレイヤーの方向に移動
+            // ?v???C???[????????????
             float currentSpeed = currentState == BossState.Charging ? chargeSpeed : normalSpeed;
             transform.position = Vector2.MoveTowards(transform.position, player.position, currentSpeed * Time.deltaTime);
         }
@@ -71,12 +71,12 @@ public class BossEnemy : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // 衝突したオブジェクトが弾かどうかをチェック
+        // ?????????I?u?W?F?N?g???e???????????`?F?b?N
         if (other.CompareTag("Bullet"))
         {
-            if (playerController != null && playerController.playerInfo != null) // playerControllerとplayerInfoの存在をチェック
+            if (playerController != null && playerController.playerInfo != null) // playerController??playerInfo?????????`?F?b?N
             {
-                BossInfo.hp -= playerController.playerInfo.atk; // プレイヤーの攻撃力を使用する
+                BossInfo.hp -= playerController.playerInfo.atk; // ?v???C???[???U???????g?p????
                 Debug.Log("BOSS HP: " + BossInfo.hp);
                 if (BossInfo.hp <= 0)
                 {
