@@ -10,7 +10,7 @@ public class EnemySpawner : MonoBehaviour
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
 
-    private float destroyTimer = 10f; // 追加：エネミー削除タイマー
+    private float destroyTimer = 60f; // 追加：エネミー削除タイマー
 
     void Start()
     {
@@ -63,7 +63,7 @@ public class EnemySpawner : MonoBehaviour
 
         if (isEnemyTimer) // isEnemyTimer == true と同じ意味
         {
-            for (int i = 0; i < 4; i++) // 例として4個のインスタンスを作成
+            for (int i = 0; i < 3; i++) // 例として4個のインスタンスを作成
             {
                 float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
                 float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
