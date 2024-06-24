@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Game;
 
@@ -14,11 +13,12 @@ public class PlayerController : MonoBehaviour
     public Enemy enemy;
     public BossEnemy boss;
     public RectTransform HPUI;
-    private float MaxWidth = 400f; 
+    private float MaxWidth = 400f;
 
     private void Awake()
     {
         TryGetComponent(out animator);
+        isGrounded = true; // 初期値を設定
     }
 
     // Start is called before the first frame update
@@ -42,9 +42,9 @@ public class PlayerController : MonoBehaviour
         }
 
         // 移動
-        var horizontal = Input.GetAxis("Horizontal");
+        var horizontal = Input.GetKey(KeyCode.LeftArrow) ? -1 : (Input.GetKey(KeyCode.RightArrow) ? 1 : 0);
         var velocity = new Vector2(horizontal, 0).normalized;
-        var speed = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A)) ? 1 : 1;
+        var speed = (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.LeftArrow)) ? 1 : 1;
 
         rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd * speed, rigidbody2d.velocity.y);
 
@@ -65,14 +65,9 @@ public class PlayerController : MonoBehaviour
             gameManager.OnPlayerDestroyed();
         }
 
-        if (Input.GetKey(KeyCode.A))
+        if (horizontal != 0)
         {
-            transform.rotation = Quaternion.Euler(0, Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg, 0);
-        }
-
-        if (Input.GetKey(KeyCode.D))
-        {
-            transform.rotation = Quaternion.Euler(0, Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg, 0);
+            transform.rotation = Quaternion.Euler(0, horizontal < 0 ? 180 : 0, 0);
         }
 
         if (animator != null)
@@ -86,7 +81,6 @@ public class PlayerController : MonoBehaviour
         Vector2 hpsize = HPUI.sizeDelta;
         hpsize.x = newWidth;
         HPUI.sizeDelta = hpsize;
-
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -125,7 +119,7 @@ public class PlayerController : MonoBehaviour
                 playerInfo.hp -= enemyComponent.EnemyesInfo.atk; // エネミーの攻撃力を使用する
                 Debug.Log("Player HP: " + playerInfo.hp);
 
-                if (playerInfo.hp == 0)
+                if (playerInfo.hp <= 0)
                 {
                     StartCoroutine(Death());
                 }
@@ -150,20 +144,15 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
+    }
 
-         IEnumerator Death()
-        {
-            animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
-            yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機
+    private IEnumerator Death()
+    {
+        animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
+        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機
 
-            Destroy(gameObject); // プレイヤーを破壊
-            gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
-            Debug.Log("Player Destroyed!"); // デバッグログを追加
-        }
-
-
+        Destroy(gameObject); // プレイヤーを破壊
+        gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
+        Debug.Log("Player Destroyed!"); // デバッグログを追加
     }
 }
-
-
-//

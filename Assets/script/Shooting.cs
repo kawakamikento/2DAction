@@ -7,13 +7,12 @@ public class Shooting : MonoBehaviour
     [SerializeField] float projectileSpeed = 20f; // 物体Bの速度
     [SerializeField] float fireRate = 0.07f; // 発射の間隔
     private bool isFiring = false; // 発射中かどうかのフラグ
+    private Vector2 shootingDirection = Vector2.right; // デフォルトの発射方向は右
+    private Vector3 shootingPositionOffset = Vector3.zero; // 射撃位置のオフセット
 
     void Update()
     {
-        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Collider2D collider = Physics2D.OverlapPoint(mousePosition);
-
-        if (collider != null && collider.CompareTag("Enemy") && Input.GetMouseButton(0) || collider != null && collider.CompareTag("Boss") && Input.GetMouseButton(0) )// 左クリックを検出
+        if (Input.GetKeyDown(KeyCode.F))
         {
             if (!isFiring)
             {
@@ -21,12 +20,61 @@ public class Shooting : MonoBehaviour
                 Debug.Log("Fire");
             }
         }
-        else
+
+        if (Input.GetKeyUp(KeyCode.F))
         {
             if (isFiring)
             {
                 StopFiring();
-                Debug.Log("stop");
+                Debug.Log("Stop");
+            }
+        }
+
+        if (isFiring)
+        {
+            if (Input.GetKey(KeyCode.RightArrow) && Input.GetKey(KeyCode.UpArrow))
+            {
+                shootingDirection = new Vector2(1, 1).normalized;
+                shootingPositionOffset = Vector3.zero;
+                Debug.Log("右上に射撃！");
+            }
+            else if (Input.GetKey(KeyCode.LeftArrow) && Input.GetKey(KeyCode.UpArrow))
+            {
+                shootingDirection = new Vector2(-1, 1).normalized; // 左上
+                shootingPositionOffset = Vector3.zero;
+                Debug.Log("左上に射撃！");
+            }
+            else if (Input.GetKey(KeyCode.RightArrow))
+            {
+                shootingDirection = Vector2.right;
+                shootingPositionOffset = Vector3.zero;
+                Debug.Log("右に射撃！");
+            }
+
+            else if (Input.GetKey(KeyCode.LeftArrow))
+            {
+                shootingDirection = Vector2.left;
+                shootingPositionOffset = Vector3.zero;
+                Debug.Log("左に射撃！");
+            }
+
+            else if (Input.GetKey(KeyCode.UpArrow))
+            {
+                shootingDirection = Vector2.up;
+                shootingPositionOffset = Vector3.zero;
+                Debug.Log("上に射撃！");
+            }
+
+            else if (Input.GetKey(KeyCode.DownArrow))
+            {
+                shootingDirection = Vector2.down;
+                shootingPositionOffset = new Vector3(0, -1, 0);
+                Debug.Log("下に射撃");
+            }
+
+            else
+            {
+
             }
         }
     }
@@ -56,10 +104,7 @@ public class Shooting : MonoBehaviour
 
     void ShootProjectile()
     {
-        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition); // マウスカーソルの位置を取得
-        Vector2 direction = (mousePosition - (Vector2)transform.position).normalized; // 発射方向を計算
-
         GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity); // 物体Bを生成
-        projectile.GetComponent<Fire>().Initialize(direction, projectileSpeed); // 物体Bにスクリプトを追加して、発射方向を設定
+        projectile.GetComponent<Fire>().Initialize(shootingDirection, projectileSpeed); // 物体Bにスクリプトを追加して、発射方向を設定
     }
 }
