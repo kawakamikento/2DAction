@@ -2,10 +2,11 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] GameObject prefab;
+    [SerializeField] GameObject enemyprefab_01;
+    [SerializeField] GameObject enemyprefab_02;
     [SerializeField] GameObject Boss;
     [SerializeField] Transform player;
-    private float timer = 5f;
+    private float timer = 1f;
     private float SpawnEnemyTimer = 60f;
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
@@ -14,9 +15,15 @@ public class EnemySpawner : MonoBehaviour
 
     void Start()
     {
-        if (prefab == null)
+        if (enemyprefab_01 == null)
         {
-            Debug.LogError("エネミーのプレハブが存在しません");
+            Debug.LogError("エネミー01のプレハブが存在しません");
+            return;
+        }
+
+        if (enemyprefab_02 == null)
+        {
+            Debug.LogError("エネミー02のプレハブが存在しません");
             return;
         }
 
@@ -34,7 +41,8 @@ public class EnemySpawner : MonoBehaviour
 
         if (timer <= 1f && isEnemyTimer)
         {
-            SpawnEnemy();
+            SpawnEnemy_01();
+            SpawnEnemy_02();
             timer = 5f; // タイマーをリセット
         }
 
@@ -53,40 +61,48 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    void SpawnEnemy()
+    void SpawnEnemy_01()
     {
-        if (prefab == null)
-        {
-            Debug.LogError("Prefab is not assigned in the inspector");
-            return;
-        }
-
         if (isEnemyTimer) // isEnemyTimer == true と同じ意味
         {
-            for (int i = 0; i < 3; i++) // 例として4個のインスタンスを作成
+            for (int i = 0; i < 2; i++) // 例として2個のインスタンスを作成
             {
                 float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
                 float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
-                float z = Random.Range(0f, 50f); // Z座標を0から50の間でランダムに選ぶ
+                float z = 0f; // Z座標を0から50の間でランダムに選ぶ
                 Vector3 position = new Vector3(x, y, z);
 
                 Vector3 direction = player.position - position;
                 Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
 
-                GameObject spawnedEnemy = Instantiate(prefab, position, rotation); // プレハブのインスタンス化
-                spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
+                GameObject spawnedEnemy = Instantiate(enemyprefab_01, position, rotation); // プレハブのインスタンス化
+                //spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
+            }
+        }
+    }
+
+    void SpawnEnemy_02()
+    {
+        if (isEnemyTimer) // isEnemyTimer == true と同じ意味
+        {
+            for (int i = 0; i < 2; i++) // 例として2個のインスタンスを作成
+            {
+                float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
+                float y = -10; // Y座標を-10から30の間でランダムに選ぶ
+                float z = 0f; // Z座標を0から50の間でランダムに選ぶ
+                Vector3 position = new Vector3(x, y, z);
+
+                Vector3 direction = player.position - position;
+                Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
+
+                GameObject spawnedEnemy = Instantiate(enemyprefab_02, position, rotation); // プレハブのインスタンス化
+                //spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
             }
         }
     }
 
     void SpawnBossEnemy()
     {
-        if (Boss == null)
-        {
-            Debug.LogError("ボスのプレハブが存在しません");
-            return;
-        }
-
         if (isBossEnemy)
         {
             float x = 70f;
@@ -104,7 +120,7 @@ public class EnemySpawner : MonoBehaviour
 
     void DestroyAllEnemies()
     {
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy"); // タグが "Enemy" のすべてのオブジェクトを取得
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy_01" + "Enemy_02"); // タグが "Enemy" のすべてのオブジェクトを取得
 
         foreach (GameObject enemy in enemies)
         {

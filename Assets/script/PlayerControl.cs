@@ -10,7 +10,8 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     public Animator animator;
     public Player playerInfo; // パブリックに変更
-    public Enemy enemy;
+    public Enemy_01 enemy_01;
+    public Enemy_02 enemy_02;
     public BossEnemy boss;
     public RectTransform HPUI;
     private float MaxWidth = 400f;
@@ -111,12 +112,12 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy_01"))
         {
-            Enemy enemyComponent = other.GetComponent<Enemy>();
-            if (enemyComponent != null && enemyComponent.EnemyesInfo != null)
+            Enemy_01 enemyComponent = other.GetComponent<Enemy_01>();
+            if (enemyComponent != null && enemyComponent.enemy_01 != null)
             {
-                playerInfo.hp -= enemyComponent.EnemyesInfo.atk; // エネミーの攻撃力を使用する
+                playerInfo.hp -= enemyComponent.enemy_01.atk; // エネミーの攻撃力を使用する
                 Debug.Log("Player HP: " + playerInfo.hp);
 
                 if (playerInfo.hp <= 0)
@@ -127,6 +128,21 @@ public class PlayerController : MonoBehaviour
             else
             {
                 Debug.LogWarning("Enemy component or EnemyesInfo not found on the collided object!");
+            }
+        }
+
+        if (other.CompareTag("Enemy_02"))
+        {
+            Enemy_02 enemyComponent = other.GetComponent<Enemy_02>();
+            if (enemyComponent != null && enemyComponent.enemy_02 != null)
+            {
+                playerInfo.hp -= enemyComponent.enemy_02.atk; // エネミーの攻撃力を使用する
+                Debug.Log("Player HP: " + playerInfo.hp);
+
+                if (playerInfo.hp <= 0)
+                {
+                    StartCoroutine(Death());
+                }
             }
         }
 

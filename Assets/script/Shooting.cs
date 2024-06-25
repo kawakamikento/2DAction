@@ -32,49 +32,48 @@ public class Shooting : MonoBehaviour
 
         if (isFiring)
         {
-            if (Input.GetKey(KeyCode.RightArrow) && Input.GetKey(KeyCode.UpArrow))
+            bool right = Input.GetKey(KeyCode.RightArrow);
+            bool left = Input.GetKey(KeyCode.LeftArrow);
+            bool up = Input.GetKey(KeyCode.UpArrow);
+            bool down = Input.GetKey(KeyCode.DownArrow);
+
+            if (right && up)
             {
                 shootingDirection = new Vector2(1, 1).normalized;
-                shootingPositionOffset = Vector3.zero;
-                Debug.Log("右上に射撃！");
+                shootingPositionOffset = Vector3.zero; //右上
             }
-            else if (Input.GetKey(KeyCode.LeftArrow) && Input.GetKey(KeyCode.UpArrow))
+            else if (left && up) 
             {
-                shootingDirection = new Vector2(-1, 1).normalized; // 左上
-                shootingPositionOffset = Vector3.zero;
+                shootingDirection = new Vector2(-1, 1).normalized;
+                shootingPositionOffset = Vector3.zero; //左上
                 Debug.Log("左上に射撃！");
             }
-            else if (Input.GetKey(KeyCode.RightArrow))
+            else if (right)
             {
                 shootingDirection = Vector2.right;
-                shootingPositionOffset = Vector3.zero;
+                shootingPositionOffset = Vector3.zero; //右
                 Debug.Log("右に射撃！");
             }
 
-            else if (Input.GetKey(KeyCode.LeftArrow))
+            else if (left)
             {
                 shootingDirection = Vector2.left;
-                shootingPositionOffset = Vector3.zero;
+                shootingPositionOffset = Vector3.zero; //左
                 Debug.Log("左に射撃！");
             }
 
-            else if (Input.GetKey(KeyCode.UpArrow))
+            else if (up)
             {
                 shootingDirection = Vector2.up;
-                shootingPositionOffset = Vector3.zero;
+                shootingPositionOffset = Vector3.zero; //上
                 Debug.Log("上に射撃！");
             }
 
-            else if (Input.GetKey(KeyCode.DownArrow))
+            else if (down)
             {
-                shootingDirection = Vector2.down;
-                shootingPositionOffset = new Vector3(0, -1, 0);
-                Debug.Log("下に射撃");
-            }
-
-            else
-            {
-
+                //shootingDirection = Vector2.right;
+                shootingPositionOffset = new Vector3(0, -1, 0); //しゃがみ
+                Debug.Log("しゃがみ射撃！");
             }
         }
     }
@@ -104,7 +103,8 @@ public class Shooting : MonoBehaviour
 
     void ShootProjectile()
     {
-        GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity); // 物体Bを生成
+        Vector3 spawnPosition = transform.position + shootingPositionOffset;
+        GameObject projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity); // 物体Bを生成
         projectile.GetComponent<Fire>().Initialize(shootingDirection, projectileSpeed); // 物体Bにスクリプトを追加して、発射方向を設定
     }
 }

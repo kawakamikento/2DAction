@@ -62,7 +62,14 @@ public class Fire : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         // 衝突したオブジェクトが敵かどうかをチェック
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy_01"))
+        {
+            Destroy(gameObject);
+            Debug.Log("敵に当たったよ!");
+            bulletCollider.enabled = false;
+        }
+
+        if (other.CompareTag("Enemy_02"))
         {
             Destroy(gameObject);
             Debug.Log("敵に当たったよ!");

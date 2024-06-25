@@ -13,7 +13,15 @@ namespace Game
         public int spd;
     }
 
-    public class Enemyes
+    public class Enemies_01
+    {
+        public string name;
+        public int hp;
+        public int atk;
+        public int spd;
+    }
+
+    public class Enemies_02
     {
         public string name;
         public int hp;

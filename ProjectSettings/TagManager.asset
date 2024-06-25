@@ -4,10 +4,11 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - Enemy
   - Bullet
   - Ground
   - Boss
+  - Enemy_02
+  - Enemy_01
   layers:
   - Default
   - TransparentFX

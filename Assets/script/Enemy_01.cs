@@ -1,26 +1,26 @@
 using UnityEngine;
 using Game;
 
-public class Enemy : MonoBehaviour
+public class Enemy_01 : MonoBehaviour
 {
     //public float points = 1f; // この敵を破壊したときに得られるポイント
-    /*private PointCounter pointCounter;*/
+    //private PointCounter pointCounter;
     private Transform player; // プレイヤーの位置
-    public Enemyes EnemyesInfo;
+    public Enemies_01 enemy_01;
     private PlayerController playerController;
     private Collider2D enemyCollider;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
-        /*pointCounter = FindFirstObjectByType<PointCounter>();*/
+        //pointCounter = FindFirstObjectByType<PointCounter>();
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         enemyCollider = GetComponent<Collider2D>(); // コライダーの取得
-        EnemyesInfo = new Enemyes();
-        EnemyesInfo.name = "Bat";
-        EnemyesInfo.hp = 5;
-        EnemyesInfo.atk = 1;
-        EnemyesInfo.spd = 5;
+        enemy_01 = new Enemies_01();
+        enemy_01.name = "Bat";
+        enemy_01.hp = 5;
+        enemy_01.atk = 1;
+        enemy_01.spd = 5;
     }
 
     void Update()
@@ -42,12 +42,12 @@ public class Enemy : MonoBehaviour
             transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
 
             // プレイヤーの方向に移動
-            transform.position = Vector2.MoveTowards(transform.position, player.position, EnemyesInfo.spd * Time.deltaTime);
+            transform.position = Vector2.MoveTowards(transform.position, player.position, enemy_01.spd * Time.deltaTime);
         }
 
 
 
-        if (EnemyesInfo.hp <= 0)
+        if (enemy_01.hp <= 0)
         {
             Destroy(gameObject);
             Debug.Log("Enemy Destroyed!");
@@ -67,9 +67,9 @@ public class Enemy : MonoBehaviour
         {
             if (playerController != null && playerController.playerInfo != null) // playerControllerとplayerInfoの存在をチェック
             {
-                EnemyesInfo.hp -= playerController.playerInfo.atk; // プレイヤーの攻撃力を使用する
-                Debug.Log("Enemy HP: " + EnemyesInfo.hp);
-                if (EnemyesInfo.hp <= 0)
+                enemy_01.hp -= playerController.playerInfo.atk; // プレイヤーの攻撃力を使用する
+                Debug.Log("Enemy HP: " + enemy_01.hp);
+                if (enemy_01.hp <= 0)
                 {
                     Destroy(gameObject);
                     Debug.Log("Enemy Destroyed!");
