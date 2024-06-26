@@ -3,8 +3,6 @@ using Game;
 
 public class Enemy_02 : MonoBehaviour
 {
-    //public float points = 1f; // この敵を破壊したときに得られるポイント
-    /*private PointCounter pointCounter;*/
     private Transform player; // プレイヤーの位置
     public Enemies_02 enemy_02;
     private PlayerController playerController;
@@ -14,22 +12,24 @@ public class Enemy_02 : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
-        /*pointCounter = FindFirstObjectByType<PointCounter>();*/
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         enemyCollider = GetComponent<Collider2D>(); // コライダーの取得
         spriteRenderer = GetComponent<SpriteRenderer>();
-        enemy_02 = new Enemies_02();
-        enemy_02.name = "Dog";
-        enemy_02.hp = 3;
-        enemy_02.atk = 2;
-        enemy_02.spd = 9;
+
+        enemy_02 = new Enemies_02
+        {
+            name = "Dog",
+            hp = 3,
+            atk = 2,
+            spd = 8
+        };
     }
 
     void Update()
     {
         if (player != null)
         {
-            spriteRenderer.flipX = (player.position.x < transform.position.x);
+            spriteRenderer.flipY = (player.position.y < transform.position.y);
 
             // プレイヤーの方向に移動
             transform.position = Vector2.MoveTowards(transform.position, player.position, enemy_02.spd * Time.deltaTime);
@@ -44,6 +44,14 @@ public class Enemy_02 : MonoBehaviour
         if (player == null)
         {
             return;
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            Debug.Log("Enemy_02 landed on the ground!");
         }
     }
 
@@ -70,11 +78,3 @@ public class Enemy_02 : MonoBehaviour
         }
     }
 }
-
-/*private void OnDestroy()
-{
-    if (pointCounter != null)
-    {
-        pointCounter.AddPoints(points);
-    }
-}*/

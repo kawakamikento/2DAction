@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -6,7 +7,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] GameObject enemyprefab_02;
     [SerializeField] GameObject Boss;
     [SerializeField] Transform player;
-    private float timer = 1f;
+    private float timer = 5f;
     private float SpawnEnemyTimer = 60f;
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
@@ -65,7 +66,7 @@ public class EnemySpawner : MonoBehaviour
     {
         if (isEnemyTimer) // isEnemyTimer == true と同じ意味
         {
-            for (int i = 0; i < 2; i++) // 例として2個のインスタンスを作成
+            for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
             {
                 float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
                 float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
@@ -85,21 +86,25 @@ public class EnemySpawner : MonoBehaviour
     {
         if (isEnemyTimer) // isEnemyTimer == true と同じ意味
         {
-            for (int i = 0; i < 2; i++) // 例として2個のインスタンスを作成
+            for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
             {
-                float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
-                float y = -10; // Y座標を-10から30の間でランダムに選ぶ
+                float x = Random.Range(-60f, 60f); // X座標を-80から80の間でランダムに選ぶ
+                float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
                 float z = 0f; // Z座標を0から50の間でランダムに選ぶ
                 Vector3 position = new Vector3(x, y, z);
 
                 Vector3 direction = player.position - position;
                 Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
 
-                GameObject spawnedEnemy = Instantiate(enemyprefab_02, position, rotation); // プレハブのインスタンス化
-                //spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
+                GameObject spawnedEnemy = Instantiate(enemyprefab_01, position, rotation); // プレハブのインスタンス化
+
+                Debug.Log("エネミーをスポーンしました at position: " + position);
             }
         }
     }
+
+
+
 
     void SpawnBossEnemy()
     {
@@ -120,9 +125,15 @@ public class EnemySpawner : MonoBehaviour
 
     void DestroyAllEnemies()
     {
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy_01" + "Enemy_02"); // タグが "Enemy" のすべてのオブジェクトを取得
+        GameObject[] enemies_01 = GameObject.FindGameObjectsWithTag("Enemy_01");
+        GameObject[] enemies_02 = GameObject.FindGameObjectsWithTag("Enemy_02");
 
-        foreach (GameObject enemy in enemies)
+        // リストを作ってその中に消したいキャラクターを追加していく
+        List<GameObject> allEnemies = new List<GameObject>();
+        allEnemies.AddRange(enemies_01);
+        allEnemies.AddRange(enemies_02);
+
+        foreach (GameObject enemy in allEnemies)
         {
             if (enemy.tag != "Boss") // タグが "Boss" でないオブジェクトのみを削除
             {
@@ -130,4 +141,5 @@ public class EnemySpawner : MonoBehaviour
             }
         }
     }
+
 }
