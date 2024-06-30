@@ -5,16 +5,19 @@ using Game;
 public class PlayerController : MonoBehaviour
 {
     private float jumpPower = 27.0f;
+    private float MaxWidth = 400f;
+    private float NomalSpeed = 10f;
+    private float ChangeSpeed = 15f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
+    private Collider2D playerCollider;
     private bool isGrounded;
     public Animator animator;
-    public Player playerInfo; // パブリックに変更
-    public Enemy_01 enemy_01;
-    public Enemy_02 enemy_02;
+    public Player playerInfo; //プレイヤーのステ
+    public Enemy_01 enemy_01; //エネミー1.2.3のステ
+    public Enemy_02 enemy_02; 
     public BossEnemy boss;
     public RectTransform HPUI;
-    private float MaxWidth = 400f;
 
     private void Awake()
     {
@@ -27,11 +30,12 @@ public class PlayerController : MonoBehaviour
     {
         rigidbody2d = GetComponent<Rigidbody2D>();
         gameManager = FindFirstObjectByType<GameManager>();
+        playerCollider = GetComponent<Collider2D>();
         playerInfo = new Player();// インスタンスを作成
         playerInfo.name = "Player";
         playerInfo.hp = 10;
         playerInfo.atk = 1;
-        playerInfo.spd = 10;
+        playerInfo.spd = (int)NomalSpeed;
     }
 
     // Update is called once per frame
@@ -49,8 +53,17 @@ public class PlayerController : MonoBehaviour
 
         rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd * speed, rigidbody2d.velocity.y);
 
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+        {
+            playerInfo.spd = (int)ChangeSpeed;
+        }
+        else
+        {
+            playerInfo.spd = (int)NomalSpeed;
+        }
+
         // ジャンプ
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if (Input.GetKey(KeyCode.Space) && isGrounded)
         {
             rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpPower); // y方向にジャンプパワーを与える
             isGrounded = false; // ジャンプ直後は空中にいる状態にする
@@ -160,9 +173,15 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
+
+        if (playerInfo.hp <= 0)
+        {
+            playerCollider.enabled = false;
+        }
+
     }
 
-    private IEnumerator Death()
+private IEnumerator Death()
     {
         animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
         yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機
