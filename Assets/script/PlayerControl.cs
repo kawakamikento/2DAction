@@ -10,12 +10,11 @@ public class PlayerController : MonoBehaviour
     private float ChangeSpeed = 15f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
-    private Collider2D playerCollider;
     private bool isGrounded;
     public Animator animator;
     public Player playerInfo; //プレイヤーのステ
     public Enemy_01 enemy_01; //エネミー1.2.3のステ
-    public Enemy_02 enemy_02; 
+    public Enemy_02 enemy_02;
     public BossEnemy boss;
     public RectTransform HPUI;
 
@@ -25,20 +24,17 @@ public class PlayerController : MonoBehaviour
         isGrounded = true; // 初期値を設定
     }
 
-    // Start is called before the first frame update
     void Start()
     {
         rigidbody2d = GetComponent<Rigidbody2D>();
         gameManager = FindFirstObjectByType<GameManager>();
-        playerCollider = GetComponent<Collider2D>();
         playerInfo = new Player();// インスタンスを作成
         playerInfo.name = "Player";
         playerInfo.hp = 10;
         playerInfo.atk = 1;
-        playerInfo.spd = (int)NomalSpeed;
+        playerInfo.spd = NomalSpeed;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (rigidbody2d == null)
@@ -46,21 +42,22 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // 移動
-        var horizontal = Input.GetKey(KeyCode.LeftArrow) ? -1 : (Input.GetKey(KeyCode.RightArrow) ? 1 : 0);
-        var velocity = new Vector2(horizontal, 0).normalized;
-        var speed = (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.LeftArrow)) ? 1 : 1;
-
-        rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd * speed, rigidbody2d.velocity.y);
-
-        if (Input.GetKeyDown(KeyCode.LeftShift))
+        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
         {
-            playerInfo.spd = (int)ChangeSpeed;
+            Debug.Log("ダッシュ！");
+            playerInfo.spd = ChangeSpeed;
         }
         else
         {
-            playerInfo.spd = (int)NomalSpeed;
+            playerInfo.spd = NomalSpeed;
         }
+
+        // 移動
+        var horizontal = Input.GetKey(KeyCode.LeftArrow) ? -1 : (Input.GetKey(KeyCode.RightArrow) ? 1 : 0);
+        var velocity = new Vector2(horizontal, 0).normalized;
+
+        rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd, rigidbody2d.velocity.y);
+
 
         // ジャンプ
         if (Input.GetKey(KeyCode.Space) && isGrounded)
@@ -86,7 +83,7 @@ public class PlayerController : MonoBehaviour
 
         if (animator != null)
         {
-            animator.SetFloat("Speed", Mathf.Abs(horizontal) * speed);
+            animator.SetFloat("Speed", Mathf.Abs(horizontal) * playerInfo.spd);
         }
 
         float UI = (float)playerInfo.hp / 10;
@@ -173,12 +170,6 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
-
-        if (playerInfo.hp <= 0)
-        {
-            playerCollider.enabled = false;
-        }
-
     }
 
 private IEnumerator Death()

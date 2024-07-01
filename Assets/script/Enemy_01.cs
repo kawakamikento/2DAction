@@ -8,14 +8,15 @@ public class Enemy_01 : MonoBehaviour
     private Transform player; // プレイヤーの位置
     public Enemies_01 enemy_01;
     private PlayerController playerController;
-    private Collider2D enemyCollider;
+    private BoxCollider2D AtkCollider;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
         //pointCounter = FindFirstObjectByType<PointCounter>();
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
-        enemyCollider = GetComponent<Collider2D>(); // コライダーの取得
+        AtkCollider = GetComponent<BoxCollider2D>();
+        AtkCollider.enabled = false;
         enemy_01 = new Enemies_01();
         enemy_01.name = "Bat";
         enemy_01.hp = 5;
@@ -60,6 +61,22 @@ public class Enemy_01 : MonoBehaviour
 
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            AtkCollider.enabled = true;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            AtkCollider.enabled = false;
+        }
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         // 衝突したオブジェクトが弾かどうかをチェック
@@ -75,11 +92,6 @@ public class Enemy_01 : MonoBehaviour
                     Debug.Log("Enemy Destroyed!");
                 }
             }
-        }
-
-        if (other.CompareTag("Player") && playerController.playerInfo.hp <= 0)
-        {
-            enemyCollider.enabled = false;
         }
     }
 }

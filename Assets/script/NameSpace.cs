@@ -10,7 +10,7 @@ namespace Game
         public string name;
         public int hp;
         public int atk;
-        public int spd;
+        public float spd;
     }
 
     public class Enemies_01

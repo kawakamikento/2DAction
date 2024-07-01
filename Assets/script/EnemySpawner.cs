@@ -8,7 +8,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] GameObject Boss;
     [SerializeField] Transform player;
     private float timer = 5f;
-    private float SpawnEnemyTimer = 60f;
+    private float SpawnEnemyTimer = 5f;
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
 
@@ -118,7 +118,6 @@ public class EnemySpawner : MonoBehaviour
             Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
 
             GameObject spawnedBoss = Instantiate(Boss, position, rotation); // ボスのインスタンス化
-            spawnedBoss.tag = "Boss"; // ボスにタグを設定
         }
     }
 

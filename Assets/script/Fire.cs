@@ -83,5 +83,10 @@ public class Fire : MonoBehaviour
             bulletCollider.enabled = false;
         }
 
+        if (other.CompareTag("Ground"))
+        {
+            Destroy(gameObject);
+        }
+
     }
 }

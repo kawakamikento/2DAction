@@ -6,14 +6,15 @@ public class Enemy_02 : MonoBehaviour
     private Transform player; // プレイヤーの位置
     public Enemies_02 enemy_02;
     private PlayerController playerController;
-    private Collider2D enemyCollider;
+    private BoxCollider2D AtkCollider;
     private SpriteRenderer spriteRenderer;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
-        enemyCollider = GetComponent<Collider2D>(); // コライダーの取得
+        AtkCollider = GetComponent<BoxCollider2D>();
+        AtkCollider.enabled = false;
         spriteRenderer = GetComponent<SpriteRenderer>();
 
         enemy_02 = new Enemies_02
@@ -29,7 +30,18 @@ public class Enemy_02 : MonoBehaviour
     {
         if (player != null)
         {
-            spriteRenderer.flipY = (player.position.y < transform.position.y);
+            // プレイヤーの位置からエネミーの位置への方向ベクトルを計算し、Y軸の回転角度を求める
+            Vector3 direction = (player.position - transform.position).normalized;
+            Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
+            float yRotation = targetRotation.eulerAngles.y;
+
+            if (direction.x < 0)
+            {
+                yRotation += 180f;
+            }
+
+            // Y軸の回転角度を計算する際に、X軸とZ軸の回転角度は固定したままにする
+            transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
 
             // プレイヤーの方向に移動
             transform.position = Vector2.MoveTowards(transform.position, player.position, enemy_02.spd * Time.deltaTime);
@@ -53,6 +65,19 @@ public class Enemy_02 : MonoBehaviour
         {
             Debug.Log("Enemy_02 landed on the ground!");
         }
+
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            AtkCollider.enabled = true;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            AtkCollider.enabled = false;
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -70,11 +95,6 @@ public class Enemy_02 : MonoBehaviour
                     Debug.Log("Enemy Destroyed!");
                 }
             }
-        }
-
-        if (other.CompareTag("Player") && playerController.playerInfo.hp <= 0)
-        {
-            enemyCollider.enabled = false;
         }
     }
 }
