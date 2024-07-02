@@ -52,8 +52,8 @@ namespace Game
 
     public static class AttackItems
     {
-        public const int Bomb = 1;
-        public const int Tornado= 2;
-        public const int Thunder = 3;
+        public const int Bomb = 4;
+        public const int Tornado = 5;
+        public const int Thunder = 6;
     }
 }

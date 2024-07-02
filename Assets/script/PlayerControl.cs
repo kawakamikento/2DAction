@@ -9,13 +9,13 @@ public class PlayerController : MonoBehaviour
     private float NomalSpeed = 10f;
     private float ChangeSpeed = 15f;
     private GameManager gameManager;
+    private AttackItems attackItems;
     private Rigidbody2D rigidbody2d;
-    private bool isGrounded;
+    private bool isGrounded = true;
+    private bool GetItems = false;
+    private int itemId; // アイテムIDを保持する変数を追加
     public Animator animator;
-    public Player playerInfo; //プレイヤーのステ
-    public Enemy_01 enemy_01; //エネミー1.2.3のステ
-    public Enemy_02 enemy_02;
-    public BossEnemy boss;
+    public Player playerInfo; // プレイヤーのステータス
     public RectTransform HPUI;
 
     private void Awake()
@@ -27,8 +27,9 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rigidbody2d = GetComponent<Rigidbody2D>();
-        gameManager = FindFirstObjectByType<GameManager>();
-        playerInfo = new Player();// インスタンスを作成
+        gameManager = FindFirstObjectByType<GameManager>(); // GameManagerのインスタンスを取得
+        attackItems = FindFirstObjectByType<AttackItems>(); // AttackItemsのインスタンスを取得
+        playerInfo = new Player(); // プレイヤーのステータスを初期化
         playerInfo.name = "Player";
         playerInfo.hp = 10;
         playerInfo.atk = 1;
@@ -58,7 +59,6 @@ public class PlayerController : MonoBehaviour
 
         rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd, rigidbody2d.velocity.y);
 
-
         // ジャンプ
         if (Input.GetKey(KeyCode.Space) && isGrounded)
         {
@@ -67,6 +67,13 @@ public class PlayerController : MonoBehaviour
             animator.speed = 0.8f;
             animator.SetTrigger("Jump"); // ジャンプアニメーションをトリガー
             Debug.Log("Jumping!"); // デバッグログを追加
+        }
+
+        // アイテム使用時の処理
+        if (Input.GetKey(KeyCode.E) && GetItems)
+        {
+            gameManager.UsingItem(itemId); // アイテムIDを渡してGameManagerに通知
+            GetItems = false; // アイテムを使用したのでフラグをリセット
         }
 
         // プレイヤーの位置が画面外に行ったら消滅させる
@@ -94,6 +101,7 @@ public class PlayerController : MonoBehaviour
         HPUI.sizeDelta = hpsize;
     }
 
+    // ジャンプ
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
@@ -101,6 +109,12 @@ public class PlayerController : MonoBehaviour
             isGrounded = true;
             animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
             Debug.Log("ジャンプ!"); // デバッグログを追加
+        }
+
+        if (collision.gameObject.CompareTag("Items"))
+        {
+            GetItems = true;
+            itemId = collision.gameObject.GetComponent<AttackItems>().itemId; // アイテムのIDを取得
         }
     }
 
@@ -120,6 +134,7 @@ public class PlayerController : MonoBehaviour
         return playerViewportPosition.x > 0 && playerViewportPosition.x < 1 && playerViewportPosition.y > 0 && playerViewportPosition.y < 1;
     }
 
+    // ダメージを受けた時の処理
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Enemy_01"))
@@ -172,7 +187,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-private IEnumerator Death()
+    private IEnumerator Death()
     {
         animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
         yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機

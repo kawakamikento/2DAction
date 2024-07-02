@@ -9,6 +9,7 @@ TagManager:
   - Boss
   - Enemy_02
   - Enemy_01
+  - Items
   layers:
   - Default
   - TransparentFX
