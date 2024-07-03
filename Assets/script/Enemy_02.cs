@@ -61,11 +61,6 @@ public class Enemy_02 : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            Debug.Log("Enemy_02 landed on the ground!");
-        }
-
         if (collision.gameObject.CompareTag("Player"))
         {
             AtkCollider.enabled = true;

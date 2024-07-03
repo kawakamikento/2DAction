@@ -3,29 +3,25 @@ using System.Collections.Generic;
 using UnityEngine;
 using Game;
 
-public class AttackItems : MonoBehaviour
+public class Items : MonoBehaviour
 {
-    private GameManager gameManager;
+    //private GameManager gameManager;
+    public int itemId;
+    private Player player;
     private Enemies_01 Enemy_01;
     private Enemies_02 Enemy_02;
     private BossEnemyInfo Boss;
+    private float Heal = 3;
     private float BombDamege = 1;
     private float ThunderStop = 3f;
-    public int itemId;
 
     private void Start()
     {
-        gameManager = FindFirstObjectByType<GameManager>();
+        
     }
-
     private void Update()
     {
-        // ここでGameManagerがアイテム使用中であることを確認し、アイテムを処理します
-        if (gameManager != null && gameManager.IsUsingItem())
-        {
-            ProcessItem(itemId); // itemIdを用いてアイテムを処理する
-            gameManager.UsingItem(itemId); // アイテムの使用をGameManagerに通知し、フラグをリセットする
-        }
+        
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -40,7 +36,20 @@ public class AttackItems : MonoBehaviour
     {
         switch (itemId)
         {
-            case 4:
+            case HelpItems.Heal:
+                Debug.Log("Heal");
+                player.hp += (int)Heal;
+                Debug.Log("Player HP:" + player.hp);
+                break;
+
+            case HelpItems.Invincible:
+                Debug.Log("Invincible");
+                break;
+
+            case HelpItems.Auto_shot:
+                Debug.Log("Auto_Shot");
+                break;
+            case AttackItems.Bomb:
                 if (Enemy_01 != null)
                 {
                     Enemy_01.hp -= (int)BombDamege;
@@ -61,11 +70,11 @@ public class AttackItems : MonoBehaviour
                 Debug.Log("Bomb!");
                 break;
 
-            case 5:
+            case AttackItems.Tornado:
                 Debug.Log("Tornado!");
                 break;
 
-            case 6:
+            case AttackItems.Thunder:
                 Debug.Log("Thunder!");
                 break;
 

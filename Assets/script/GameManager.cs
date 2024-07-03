@@ -5,23 +5,6 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     private bool DSPlayer = false;
-    private bool UseItem = false;
-
-    public void UsingItem(int itemId)
-    {
-        Debug.Log("アイテムを使用します: " + itemId);
-        AttackItems attackItems = FindObjectOfType<AttackItems>();
-        UseItem = true;
-        if (attackItems != null)
-        {
-            attackItems.ProcessItem(itemId);
-        }
-    }
-
-    public bool IsUsingItem()
-    {
-        return UseItem;
-    }
 
     public void OnPlayerDestroyed()
     {

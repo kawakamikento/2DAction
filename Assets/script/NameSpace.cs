@@ -45,7 +45,7 @@ namespace Game
 
     public static class HelpItems
     {
-        public const int HealItem = 1;
+        public const int Heal = 1;
         public const int Invincible = 2;
         public const int Auto_shot = 3;
     }

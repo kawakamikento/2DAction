@@ -6,6 +6,7 @@ public class Shooting : MonoBehaviour
     [SerializeField] GameObject projectilePrefab; // 発射する物体Bのプレハブ
     [SerializeField] float projectileSpeed = 20f; // 物体Bの速度
     [SerializeField] float fireRate = 0.07f; // 発射の間隔
+    private PlayerController player;
     private bool isFiring = false; // 発射中かどうかのフラグ
     private Vector2 shootingDirection = Vector2.right; // デフォルトの発射方向は右
     private Vector3 shootingPositionOffset = Vector3.zero; // 射撃位置のオフセット
@@ -43,21 +44,21 @@ public class Shooting : MonoBehaviour
                 shootingPositionOffset = Vector3.zero; //右上
             }
 
-            else if (left && up) 
+            else if (left && up)
             {
                 shootingDirection = new Vector2(-2, 1).normalized;
                 shootingPositionOffset = Vector3.zero; //左上
                 Debug.Log("左上に射撃");
             }
 
-            else if(down && left)
+            else if (down && left)
             {
                 shootingDirection = Vector2.left;
                 shootingPositionOffset = new Vector3(0, -1, 0); //下（前方向）
                 Debug.Log("少し下に射撃");
             }
 
-            else if(down && right)
+            else if (down && right)
             {
                 shootingPositionOffset = new Vector3(0, -1, 0); //下（前方向）
                 Debug.Log("少し下に射撃");
@@ -86,10 +87,16 @@ public class Shooting : MonoBehaviour
 
             else if (down)
             {
-                //shootingDirection = Vector2.right;
                 shootingPositionOffset = new Vector3(0, -1, 0); //下（前方向）
                 Debug.Log("少し下に射撃");
             }
+
+            /*else if (down && player. == false)
+            {
+                shootingDirection = Vector2.down;
+                shootingPositionOffset = Vector3.zero;
+                Debug.Log("下に射撃");
+            }*/
         }
     }
 

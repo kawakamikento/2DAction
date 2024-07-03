@@ -9,11 +9,11 @@ public class PlayerController : MonoBehaviour
     private float NomalSpeed = 10f;
     private float ChangeSpeed = 15f;
     private GameManager gameManager;
-    private AttackItems attackItems;
     private Rigidbody2D rigidbody2d;
+    private Items items;
     private bool isGrounded = true;
     private bool GetItems = false;
-    private int itemId; // アイテムIDを保持する変数を追加
+    private int UseitemId; // アイテムIDを保持する変数を追加
     public Animator animator;
     public Player playerInfo; // プレイヤーのステータス
     public RectTransform HPUI;
@@ -26,9 +26,10 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        rigidbody2d = GetComponent<Rigidbody2D>();
         gameManager = FindFirstObjectByType<GameManager>(); // GameManagerのインスタンスを取得
-        attackItems = FindFirstObjectByType<AttackItems>(); // AttackItemsのインスタンスを取得
+        rigidbody2d = GetComponent<Rigidbody2D>();
+        
+        items = FindFirstObjectByType<Items>();
         playerInfo = new Player(); // プレイヤーのステータスを初期化
         playerInfo.name = "Player";
         playerInfo.hp = 10;
@@ -72,7 +73,7 @@ public class PlayerController : MonoBehaviour
         // アイテム使用時の処理
         if (Input.GetKey(KeyCode.E) && GetItems)
         {
-            gameManager.UsingItem(itemId); // アイテムIDを渡してGameManagerに通知
+            items.ProcessItem(UseitemId);// アイテムIDを渡してItemsに通知
             GetItems = false; // アイテムを使用したのでフラグをリセット
         }
 
@@ -114,7 +115,8 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Items"))
         {
             GetItems = true;
-            itemId = collision.gameObject.GetComponent<AttackItems>().itemId; // アイテムのIDを取得
+            UseitemId = collision.gameObject.GetComponent<Items>().itemId; // アイテムのIDを取得
+            Debug.Log("Itemid:" + UseitemId);
         }
     }
 
