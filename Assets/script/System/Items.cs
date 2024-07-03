@@ -17,7 +17,7 @@ public class Items : MonoBehaviour
 
     private void Start()
     {
-        
+        player = FindFirstObjectByType<Player>();
     }
     private void Update()
     {
