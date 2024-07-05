@@ -1030,6 +1030,8 @@ MonoBehaviour:
   enemyprefab_02: {fileID: 7334953750662934438, guid: 164ef2292f29040368628721a0bb7bd1, type: 3}
   Boss: {fileID: 303505880228571832, guid: 901bc54d614b0a94f943f8fbc16a4604, type: 3}
   player: {fileID: 1396591375}
+  enemies_01: []
+  enemies_02: []
 --- !u!4 &1228067193
 Transform:
   m_ObjectHideFlags: 0
@@ -1057,6 +1059,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a74656faace894961b5282c0b2b15328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Player: {fileID: 1396591368}
+  playercontroller: {fileID: 1396591369}
+  enemies_01: {fileID: 0}
+  enemies_02: {fileID: 0}
+  bossenemy: {fileID: 0}
+  Heal: 3
 --- !u!1 &1305068780
 GameObject:
   m_ObjectHideFlags: 0
@@ -14944,7 +14952,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb8f54d0420bb43b59347298f512b85f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemId: 4
+  itemId: 1
 --- !u!331 &1821408266
 SpriteMask:
   m_ObjectHideFlags: 0

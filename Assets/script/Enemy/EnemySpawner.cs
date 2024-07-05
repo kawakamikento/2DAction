@@ -11,11 +11,14 @@ public class EnemySpawner : MonoBehaviour
     private float SpawnEnemyTimer = 60f; //エネミー
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
+    public List<Enemy_01> enemies_01 = new List<Enemy_01>();
+    public List<Enemy_02> enemies_02 = new List<Enemy_02>();
 
     private float destroyTimer = 60f; // 追加：エネミー削除タイマー
 
     void Start()
     {
+         
         if (enemyprefab_01 == null)
         {
             Debug.LogError("エネミー01のプレハブが存在しません");
@@ -60,6 +63,8 @@ public class EnemySpawner : MonoBehaviour
         {
             DestroyAllEnemies(); // エネミーをすべて削除する
         }
+
+
     }
 
     void SpawnEnemy_01()
@@ -76,7 +81,15 @@ public class EnemySpawner : MonoBehaviour
                 Vector3 direction = player.position - position;
                 Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
 
-                GameObject spawnedEnemy = Instantiate(enemyprefab_01, position, rotation); // プレハブのインスタンス化
+                GameObject spawnedEnemy_01 = Instantiate(enemyprefab_01, position, rotation); // プレハブのインスタンス化
+
+                Enemy_01 enemy_01 = spawnedEnemy_01.GetComponent<Enemy_01>();
+                if(enemy_01 != null)
+                {
+                    enemy_01.enemyspawner = this;
+                }
+
+                enemies_01.Add(enemy_01);
                 //spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
             }
         }
@@ -96,7 +109,15 @@ public class EnemySpawner : MonoBehaviour
                 Vector3 direction = player.position - position;
                 Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
 
-                GameObject spawnedEnemy = Instantiate(enemyprefab_02, position, rotation); // プレハブのインスタンス化
+                GameObject spawnedEnemy_02 = Instantiate(enemyprefab_02, position, rotation); // プレハブのインスタンス化
+
+                Enemy_02 enemy_02 = spawnedEnemy_02.GetComponent<Enemy_02>();
+                if(enemy_02 != null)
+                {
+                    enemy_02.enemyspawner = this;
+                }
+
+                enemies_02.Add(enemy_02);
                 //spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
             }
         }
@@ -140,4 +161,13 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
+    public void RemoveEnemy_01(Enemy_01 enemy_01)
+    {
+        enemies_01.Remove(enemy_01);
+    }
+
+    public void RemoveEnemy_02(Enemy_02 enemy_02)
+    {
+        enemies_02.Remove(enemy_02);
+    }
 }

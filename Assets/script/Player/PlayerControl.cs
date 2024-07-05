@@ -10,7 +10,6 @@ public class PlayerController : MonoBehaviour
     private float ChangeSpeed = 15f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
-    private Items items;
     private bool isGrounded = true;
     private bool GetItems = false;
     private int UseitemId; // アイテムIDを保持する変数を追加
@@ -28,8 +27,6 @@ public class PlayerController : MonoBehaviour
     {
         gameManager = FindFirstObjectByType<GameManager>(); // GameManagerのインスタンスを取得
         rigidbody2d = GetComponent<Rigidbody2D>();
-        
-        items = FindFirstObjectByType<Items>();
         playerInfo = new Player(); // プレイヤーのステータスを初期化
         playerInfo.name = "Player";
         playerInfo.hp = 10;
@@ -71,9 +68,10 @@ public class PlayerController : MonoBehaviour
         }
 
         // アイテム使用時の処理
-        if (Input.GetKey(KeyCode.E) && GetItems)
+        if (Input.GetKeyDown(KeyCode.E) && GetItems)
         {
-            items.ProcessItem(UseitemId);// アイテムIDを渡してItemsに通知
+            Debug.Log("UsingItem");
+            gameManager.ProcessItem(UseitemId);// アイテムIDを渡してItemsに通知
             GetItems = false; // アイテムを使用したのでフラグをリセット
         }
 

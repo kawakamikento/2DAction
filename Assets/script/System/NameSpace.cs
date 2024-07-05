@@ -37,7 +37,7 @@ namespace Game
         public int spd;
     }
 
-    public class Items
+    public class ItemTypes
     {
         public int HelpItem;
         public int AttackItem;

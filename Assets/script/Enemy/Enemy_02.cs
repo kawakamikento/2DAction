@@ -5,6 +5,7 @@ public class Enemy_02 : MonoBehaviour
 {
     private Transform player; // プレイヤーの位置
     public Enemies_02 enemy_02;
+    public EnemySpawner enemyspawner;
     private PlayerController playerController;
     private BoxCollider2D AtkCollider;
     private SpriteRenderer spriteRenderer;
@@ -49,6 +50,7 @@ public class Enemy_02 : MonoBehaviour
 
         if (enemy_02.hp <= 0)
         {
+            enemyspawner.RemoveEnemy_02(this);
             Destroy(gameObject);
             Debug.Log("Enemy Destroyed!");
         }

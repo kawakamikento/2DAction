@@ -9,6 +9,7 @@ public class Enemy_01 : MonoBehaviour
     public Enemies_01 enemy_01;
     private PlayerController playerController;
     private BoxCollider2D AtkCollider;
+    public EnemySpawner enemyspawner;
 
     void Start()
     {
@@ -88,6 +89,7 @@ public class Enemy_01 : MonoBehaviour
                 Debug.Log("Enemy HP: " + enemy_01.hp);
                 if (enemy_01.hp <= 0)
                 {
+                    enemyspawner.RemoveEnemy_01(this);
                     Destroy(gameObject);
                     Debug.Log("Enemy Destroyed!");
                 }
