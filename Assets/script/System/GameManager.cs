@@ -8,19 +8,20 @@ public class GameManager : MonoBehaviour
     public GameObject Player;
     private bool DSPlayer = false;
     public PlayerController playercontroller;
+    public EnemySpawner enemySpawner;
     public Enemy_01 enemies_01;
     public Enemy_02 enemies_02;
     public BossEnemy bossenemy;
     public int Heal = 3;
-    private int BombDamege = 1;
-    private int ThunderStop = 3;
+    public int BombDamege = 1;
+    public int ThunderStop = 3;
 
     private void Start()
     {
-        playercontroller = Player.GetComponent<PlayerController>();
+        /*playercontroller = Player.GetComponent<PlayerController>();
         enemies_01 = enemies_01.GetComponent<Enemy_01>();
         enemies_02 = enemies_02.GetComponent<Enemy_02>();
-        bossenemy = bossenemy.GetComponent<BossEnemy>();
+        bossenemy = bossenemy.GetComponent<BossEnemy>();*/
     }
 
     public void OnPlayerDestroyed()
@@ -31,6 +32,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+
         if (DSPlayer == true)
         {
             Debug.Log("GameOver");
@@ -53,23 +55,26 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Player HP:" + playercontroller.playerInfo.hp);
                 break;
 
-            case 2:
+            /*case 2:
                 Debug.Log("Invincible");
-                break;
+                break;*/
 
-            case 3:
+            case 2:
                 Debug.Log("Auto_Shot");
+                playercontroller.GetComponent<Shooting>().EnableHoming(5f);
                 break;
-            case 4:
-                if (enemies_01 != null)
+            /*case 4:
+                List<Enemy_01> enemies_01_to_damage = enemySpawner.GetEnemies_01();
+                List<Enemy_02> enemies_02_to_damage = enemySpawner.GetEnemies_02();
+                foreach (Enemy_01 enemy in enemies_01_to_damage)
                 {
-                    enemies_01.enemy_01.hp -= (int)BombDamege;
+                    enemy.enemy_01.hp -= (int)BombDamege;
                     Debug.Log("Enemy_01 HP:" + enemies_01.enemy_01.hp);
                 }
 
-                if (enemies_02 != null)
+                foreach (Enemy_02 enemy in enemies_02_to_damage)
                 {
-                    enemies_02.enemy_02.hp -= (int)BombDamege;
+                    enemy.enemy_02.hp -= (int)BombDamege;
                     Debug.Log("Enemy_02 HP:" + enemies_02.enemy_02.hp);
                 }
 
@@ -91,7 +96,7 @@ public class GameManager : MonoBehaviour
 
             default:
                 Debug.Log("Unknown item ID");
-                break;
+                break;*/
         }
     }
 }

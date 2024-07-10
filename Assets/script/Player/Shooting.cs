@@ -6,8 +6,9 @@ public class Shooting : MonoBehaviour
     [SerializeField] GameObject projectilePrefab; // 発射する物体Bのプレハブ
     [SerializeField] float projectileSpeed = 20f; // 物体Bの速度
     [SerializeField] float fireRate = 0.07f; // 発射の間隔
-    private PlayerController player;
+    private float homingDuratin = 5f;
     private bool isFiring = false; // 発射中かどうかのフラグ
+    private bool isHoming = false;
     private Vector2 shootingDirection = Vector2.right; // デフォルトの発射方向は右
     private Vector3 shootingPositionOffset = Vector3.zero; // 射撃位置のオフセット
 
@@ -42,6 +43,7 @@ public class Shooting : MonoBehaviour
             {
                 shootingDirection = new Vector2(2, 1).normalized;
                 shootingPositionOffset = Vector3.zero; //右上
+                Debug.Log("右上に射撃");
             }
 
             else if (left && up)
@@ -127,6 +129,20 @@ public class Shooting : MonoBehaviour
     {
         Vector3 spawnPosition = transform.position + shootingPositionOffset;
         GameObject projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity); // 物体Bを生成
-        projectile.GetComponent<Fire>().Initialize(shootingDirection, projectileSpeed); // 物体Bにスクリプトを追加して、発射方向を設定
+        projectile.GetComponent<Fire>().Initialize(shootingDirection, projectileSpeed, isHoming, homingDuratin); // 物体Bにスクリプトを追加して、発射方向を設定
     }
+
+    public void EnableHoming(float duration)
+    {
+        isHoming = true;
+        homingDuratin = duration;
+        StartCoroutine(DisableHomingAfterTime(duration));
+    }
+
+    IEnumerator DisableHomingAfterTime(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        isHoming = false;
+    }
+
 }

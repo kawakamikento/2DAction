@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 899899068b0f2460d9cd087d2c4e9986, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyspawner: {fileID: 0}
 --- !u!50 &4499302737272039744
 Rigidbody2D:
   serializedVersion: 4

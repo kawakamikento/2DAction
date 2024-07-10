@@ -18,7 +18,6 @@ public class EnemySpawner : MonoBehaviour
 
     void Start()
     {
-         
         if (enemyprefab_01 == null)
         {
             Debug.LogError("エネミー01のプレハブが存在しません");
@@ -71,7 +70,7 @@ public class EnemySpawner : MonoBehaviour
     {
         if (isEnemyTimer) // isEnemyTimer == true と同じ意味
         {
-            for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
+            for (int i = 0; i < 2; i++) // 例として2個のインスタンスを作成
             {
                 float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
                 float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
@@ -90,7 +89,6 @@ public class EnemySpawner : MonoBehaviour
                 }
 
                 enemies_01.Add(enemy_01);
-                //spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
             }
         }
     }
@@ -118,7 +116,6 @@ public class EnemySpawner : MonoBehaviour
                 }
 
                 enemies_02.Add(enemy_02);
-                //spawnedEnemy.tag = "Enemy"; // エネミーにタグを設定
             }
         }
     }
@@ -169,5 +166,14 @@ public class EnemySpawner : MonoBehaviour
     public void RemoveEnemy_02(Enemy_02 enemy_02)
     {
         enemies_02.Remove(enemy_02);
+    }
+    public List<Enemy_01> GetEnemies_01()
+    {
+        return enemies_01;
+    }
+
+    public List<Enemy_02> GetEnemies_02()
+    {
+        return enemies_02;
     }
 }
