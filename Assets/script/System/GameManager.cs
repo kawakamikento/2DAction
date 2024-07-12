@@ -50,9 +50,16 @@ public class GameManager : MonoBehaviour
         switch (itemId)
         {
             case 1:
-                Debug.Log("Heal");
-                playercontroller.playerInfo.hp += Heal;
-                Debug.Log("Player HP:" + playercontroller.playerInfo.hp);
+                if(playercontroller.playerInfo.hp <= 10)
+                {
+                    Debug.Log("Heal");
+                    playercontroller.playerInfo.hp += Heal;
+                    Debug.Log("Player HP:" + playercontroller.playerInfo.hp);
+                }
+                else
+                {
+                    Debug.Log("HPが満タン");
+                }
                 break;
 
             /*case 2:

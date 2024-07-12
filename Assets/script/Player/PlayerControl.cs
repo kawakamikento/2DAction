@@ -92,6 +92,7 @@ public class PlayerController : MonoBehaviour
             animator.SetFloat("Speed", Mathf.Abs(horizontal) * playerInfo.spd);
         }
 
+        //HPゲージ
         float UI = (float)playerInfo.hp / 10;
 
         float newWidth = MaxWidth * UI;

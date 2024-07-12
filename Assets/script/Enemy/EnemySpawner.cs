@@ -68,11 +68,11 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnEnemy_01()
     {
-        if (isEnemyTimer) // isEnemyTimer == true と同じ意味
+        if (isEnemyTimer)
         {
             for (int i = 0; i < 2; i++) // 例として2個のインスタンスを作成
             {
-                float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
+                float x = Random.Range(-70f, 70f); // X座標を-80から80の間でランダムに選ぶ
                 float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
                 float z = 0f; // Z座標を0から50の間でランダムに選ぶ
                 Vector3 position = new Vector3(x, y, z);

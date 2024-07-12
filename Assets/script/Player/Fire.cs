@@ -8,6 +8,7 @@ public class Fire : MonoBehaviour
     private float speed;
     private float HomingDuration;
     private bool isHoming;
+    public Shooting shooting;
     private Vector3 direction;
     private Collider2D bulletCollider;
     private Transform target;
@@ -64,6 +65,7 @@ public class Fire : MonoBehaviour
         {
             MoveBullet();
         }
+
     }
 
     private void MoveBullet()
