@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public class Fire : MonoBehaviour
 {
-    protected float xMin, xMax, yMin, yMax;
+    private float xMin, xMax, yMin, yMax;
     private float speed;
     private float HomingDuration;
     private bool isHoming;

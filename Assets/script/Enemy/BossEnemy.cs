@@ -4,31 +4,34 @@ using System.Collections;
 
 public class BossEnemy : MonoBehaviour
 {
-    private Transform player; 
+    [SerializeField] GameObject bulletPrefab;
+    [SerializeField] float attackInterval = 5f;
+    [SerializeField] int bulletCount = 3;
+    [SerializeField] float bulletSpeed = 15f; // 弾の速度を設定
     public BossEnemyInfo BossInfo;
+    private Transform player;
     private PlayerController playerController;
     private Collider2D enemyCollider;
-
     private enum BossState { Normal, Charging, Pausing }
     private BossState currentState = BossState.Normal;
-
     private float normalSpeed;
     private float chargeSpeed;
+    private float attackTimer;
 
     // Start is called before the first frame update
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform; // ?v???C???[?????u??????
-        playerController = player.GetComponent<PlayerController>(); // ?v???C???[??PlayerController??????
-        enemyCollider = GetComponent<Collider2D>(); // ?R???C?_?[??????
+        player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーを取得
+        playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
+        enemyCollider = GetComponent<Collider2D>(); // 自分のColliderを取得
         BossInfo = new BossEnemyInfo();
         BossInfo.name = "BossBat";
         BossInfo.hp = 150;
         BossInfo.atk = 1;
         BossInfo.spd = 4;
-
         normalSpeed = BossInfo.spd;
-        chargeSpeed = BossInfo.spd *3;
+        chargeSpeed = BossInfo.spd * 3;
+        attackTimer = attackInterval;
 
         StartCoroutine(BossBehavior());
     }
@@ -38,7 +41,6 @@ public class BossEnemy : MonoBehaviour
     {
         if (player != null)
         {
-            
             Vector3 direction = (player.position - transform.position).normalized;
             Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
             float yRotation = targetRotation.eulerAngles.y;
@@ -52,6 +54,13 @@ public class BossEnemy : MonoBehaviour
 
             float currentSpeed = currentState == BossState.Charging ? chargeSpeed : normalSpeed;
             transform.position = Vector2.MoveTowards(transform.position, player.position, currentSpeed * Time.deltaTime);
+
+            attackTimer -= Time.deltaTime;
+            if (attackTimer <= 0f)
+            {
+                BossBulletFire();
+                attackTimer = attackInterval;
+            }
         }
 
         if (BossInfo.hp <= 0)
@@ -64,17 +73,30 @@ public class BossEnemy : MonoBehaviour
         {
             return;
         }
+    }
 
+    void BossBulletFire()
+    {
+        if (bulletPrefab != null)
+        {
+            Debug.Log("BossBulletFire called"); // デバッグログを追加
+
+            for (int i = 0; i < bulletCount; i++)
+            {
+                Vector3 direction = (player.position - transform.position).normalized;
+                GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+                bullet.GetComponent<BossBullet>().SetDirection(direction, bulletSpeed); // 弾の方向と速度を設定
+            }
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-
         if (other.CompareTag("Bullet"))
         {
-            if (playerController != null && playerController.playerInfo != null) // playerController??playerInfo?????????`?F?b?N
+            if (playerController != null && playerController.playerInfo != null)
             {
-                BossInfo.hp -= playerController.playerInfo.atk; // ?v???C???[???U???????g?p????
+                BossInfo.hp -= playerController.playerInfo.atk;
                 Debug.Log("BOSS HP: " + BossInfo.hp);
                 if (BossInfo.hp <= 0)
                 {
@@ -94,18 +116,14 @@ public class BossEnemy : MonoBehaviour
     {
         while (true)
         {
-            // Normal state
             currentState = BossState.Normal;
             yield return new WaitForSeconds(4f);
 
-            // Charging state
             currentState = BossState.Charging;
             yield return new WaitForSeconds(2f);
 
-            // Pausing state
             currentState = BossState.Pausing;
             yield return new WaitForSeconds(2f);
         }
     }
 }
-
