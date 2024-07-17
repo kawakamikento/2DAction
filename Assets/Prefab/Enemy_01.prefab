@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3289022614528751740}
   - component: {fileID: 5425776376460413109}
   - component: {fileID: 8371578167906055560}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_01
   m_TagString: Enemy_01
   m_Icon: {fileID: 0}
@@ -139,7 +139,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 7
 --- !u!60 &3289022614528751740
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -261,3 +261,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6abf804abd8f3440bad82d629141148c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyspawner: {fileID: 0}

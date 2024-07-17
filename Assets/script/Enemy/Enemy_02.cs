@@ -23,7 +23,7 @@ public class Enemy_02 : MonoBehaviour
             name = "Dog",
             hp = 3,
             atk = 2,
-            spd = 8
+            spd = 12
         };
     }
 

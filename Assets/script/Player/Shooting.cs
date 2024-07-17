@@ -91,7 +91,7 @@ public class Shooting : MonoBehaviour
 
             else if (left && up)
             {
-                shootingDirection = new Vector2(1, 1).normalized;
+                shootingDirection = new Vector2(-1, 1).normalized;
                 shootingPositionOffset = Vector3.zero; //左上
                 Debug.Log("左上に射撃");
             }

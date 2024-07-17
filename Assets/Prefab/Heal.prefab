@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5462185311800528088}
   - component: {fileID: 3018060144030631371}
   - component: {fileID: 5547288469909300467}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Heal
   m_TagString: Items
   m_Icon: {fileID: 0}

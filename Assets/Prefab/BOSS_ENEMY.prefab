@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 6965658815233287560}
   - component: {fileID: 1487405453148670138}
   - component: {fileID: 2234607026247410274}
+  - component: {fileID: 1401356406312127939}
   - component: {fileID: 2142838179308483794}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BOSS_ENEMY
   m_TagString: Boss
   m_Icon: {fileID: 0}
@@ -139,7 +140,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 4
+  m_Constraints: 7
 --- !u!60 &2234607026247410274
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -170,7 +171,7 @@ PolygonCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -226,6 +227,52 @@ PolygonCollider2D:
       - {x: 0.15502596, y: -0.045174938}
       - {x: 0.15500239, y: 0.034985095}
   m_UseDelaunayMesh: 0
+--- !u!61 &1401356406312127939
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303505880228571832}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.019261122, y: 0.048153102}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.53, y: 0.57}
+    newSize: {x: 0.53, y: 0.57}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.1720417, y: 1.0515313}
+  m_EdgeRadius: 0
 --- !u!114 &2142838179308483794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,7 +303,7 @@ GameObject:
   - component: {fileID: 2972017575115673126}
   - component: {fileID: 2503714030216898412}
   - component: {fileID: 8254772444130421316}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -357,7 +404,7 @@ GameObject:
   - component: {fileID: 5844075687905881362}
   - component: {fileID: 5597578248328010932}
   - component: {fileID: 8470282444778358367}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: RawImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}

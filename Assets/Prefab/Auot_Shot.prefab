@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 541399586980942153}
   - component: {fileID: 7819239278099487509}
   - component: {fileID: 2051908632058024536}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Auot_Shot
   m_TagString: Items
   m_Icon: {fileID: 0}
