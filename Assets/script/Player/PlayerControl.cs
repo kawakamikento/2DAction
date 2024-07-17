@@ -186,6 +186,17 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
+
+        if (other.CompareTag("BossBullet"))
+        {
+            playerInfo.hp -= 1;
+            Debug.Log("Player HP:" + playerInfo.hp);
+
+            if(playerInfo.hp <= 0)
+            {
+                StartCoroutine(Death());
+            }
+        }
     }
 
     private IEnumerator Death()

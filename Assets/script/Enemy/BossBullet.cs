@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class BossBullet : MonoBehaviour
 {
+    private Transform player;
     private float xMin, xMax, yMin, yMax;
     private Rigidbody2D rb;
+    private float speed;
 
     void Start()
     {
@@ -18,6 +20,14 @@ public class BossBullet : MonoBehaviour
         xMax = topRight.x;
         yMin = bottomLeft.y;
         yMax = topRight.y;
+
+        player = GameObject.FindGameObjectWithTag("Player").transform;
+
+        if (player != null)
+        {
+            Vector2 direction = (player.position - transform.position).normalized;
+            rb.velocity = direction * speed;
+        }
     }
 
     void Update()
@@ -29,21 +39,17 @@ public class BossBullet : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            PlayerController playerController = other.GetComponent<PlayerController>();
-
-            if (playerController != null && playerController.playerInfo != null)
-            {
-                playerController.playerInfo.hp -= 10; // プレイヤーのHPを減らす量
-                Debug.Log("Player HP: " + playerController.playerInfo.hp);
-                Destroy(gameObject); // 弾を消滅させる
-            }
+            Destroy(gameObject);
         }
+
         else if (other.CompareTag("Ground"))
         {
             Destroy(gameObject); // 地面に当たったら弾を消滅させる
@@ -54,4 +60,10 @@ public class BossBullet : MonoBehaviour
     {
         rb.velocity = direction * speed; // 弾の速度を設定
     }
+
+    public void SetSpeed(float bulletSpeed)
+    {
+        speed = bulletSpeed; // 弾の速度を設定
+    }
+
 }

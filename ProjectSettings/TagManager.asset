@@ -11,6 +11,7 @@ TagManager:
   - Enemy_01
   - Items
   - Enemy
+  - BossBullet
   layers:
   - Default
   - TransparentFX

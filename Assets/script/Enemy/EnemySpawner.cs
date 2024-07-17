@@ -7,8 +7,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] GameObject enemyprefab_02;
     [SerializeField] GameObject Boss;
     [SerializeField] Transform player;
-    private float timer = 5f;
-    private float SpawnEnemyTimer = 5f; //エネミー
+    private float timer = 5f;　//通常エネミースポーン
+    private float SpawnEnemyTimer = 60f; //ボスエネミースポーン
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
     public List<Enemy_01> enemies_01 = new List<Enemy_01>();
@@ -99,7 +99,7 @@ public class EnemySpawner : MonoBehaviour
         {
             for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
             {
-                float x = Random.Range(-80f, 80f); // X座標を-80から80の間でランダムに選ぶ
+                float x = Random.Range(-60f, 70f); // X座標を-80から80の間でランダムに選ぶ
                 float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
                 float z = 0f; // Z座標を0から50の間でランダムに選ぶ
                 Vector3 position = new Vector3(x, y, z);

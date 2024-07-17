@@ -5,18 +5,21 @@ using System.Collections;
 public class BossEnemy : MonoBehaviour
 {
     [SerializeField] GameObject bulletPrefab;
-    [SerializeField] float attackInterval = 5f;
+    [SerializeField] float attackTimer = 5f;
     [SerializeField] int bulletCount = 3;
     [SerializeField] float bulletSpeed = 15f; // 弾の速度を設定
+    public Canvas BossCanvas;
     public BossEnemyInfo BossInfo;
     private Transform player;
     private PlayerController playerController;
     private Collider2D enemyCollider;
+    private bool BossFire = false;
     private enum BossState { Normal, Charging, Pausing }
     private BossState currentState = BossState.Normal;
     private float normalSpeed;
     private float chargeSpeed;
-    private float attackTimer;
+    private float MaxWidth = 6f;
+    public RectTransform BossHPUI;
 
     // Start is called before the first frame update
     void Start()
@@ -31,7 +34,6 @@ public class BossEnemy : MonoBehaviour
         BossInfo.spd = 4;
         normalSpeed = BossInfo.spd;
         chargeSpeed = BossInfo.spd * 3;
-        attackTimer = attackInterval;
 
         StartCoroutine(BossBehavior());
     }
@@ -56,10 +58,11 @@ public class BossEnemy : MonoBehaviour
             transform.position = Vector2.MoveTowards(transform.position, player.position, currentSpeed * Time.deltaTime);
 
             attackTimer -= Time.deltaTime;
-            if (attackTimer <= 0f)
+            if (attackTimer <= 0f && BossFire == false)
             {
+                BossFire = true;
                 BossBulletFire();
-                attackTimer = attackInterval;
+                attackTimer = 5f;
             }
         }
 
@@ -73,21 +76,32 @@ public class BossEnemy : MonoBehaviour
         {
             return;
         }
+
+        //ボスHPの減少
+        float UI = (float)BossInfo.hp / 150;
+        float newWidth = MaxWidth * UI;
+        Vector2 hpsize = BossHPUI.sizeDelta;
+        hpsize.x = newWidth;
+        BossHPUI.sizeDelta = hpsize;
+        BossCanvas.transform.rotation = Camera.main.transform.rotation;
+
+
     }
 
     void BossBulletFire()
     {
-        if (bulletPrefab != null)
+        if (bulletPrefab != null && BossFire == true)
         {
             Debug.Log("BossBulletFire called"); // デバッグログを追加
 
             for (int i = 0; i < bulletCount; i++)
             {
-                Vector3 direction = (player.position - transform.position).normalized;
                 GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-                bullet.GetComponent<BossBullet>().SetDirection(direction, bulletSpeed); // 弾の方向と速度を設定
+                bullet.GetComponent<BossBullet>().SetSpeed( bulletSpeed); // 弾の方向と速度を設定
             }
         }
+
+        BossFire = false;
     }
 
     void OnTriggerEnter2D(Collider2D other)

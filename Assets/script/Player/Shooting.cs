@@ -9,7 +9,7 @@ public class Shooting : MonoBehaviour
     [SerializeField] float fireRate = 0.07f; // 発射の間隔
     private PlayerController playerController;
     private float homingDuratin = 5f;
-    private float ChargeTimer = 2f;
+    //private float ChargeTimer = 2f;
     private bool isFiring = false; // 発射中かどうかのフラグ
     private bool isCharge = false;
     private bool isHoming = false;
@@ -48,7 +48,7 @@ public class Shooting : MonoBehaviour
 
         //チャージ攻撃のスクリプト
 
-        if (Input.GetKeyDown(KeyCode.R) && !isCharge)
+        /*if (Input.GetKeyDown(KeyCode.R) && !isCharge)
         {
                 StartCharge();
                 Debug.Log("チャージ開始");
@@ -71,7 +71,7 @@ public class Shooting : MonoBehaviour
                 isCharge = false;
                 ChargeTimer = 2f;
             }
-        }
+        }*/
 
         //攻撃の射出角度
 
@@ -84,14 +84,14 @@ public class Shooting : MonoBehaviour
 
             if (right && up)
             {
-                shootingDirection = new Vector2(2, 1).normalized;
+                shootingDirection = new Vector2(1, 1).normalized;
                 shootingPositionOffset = Vector3.zero; //右上
                 Debug.Log("右上に射撃");
             }
 
             else if (left && up)
             {
-                shootingDirection = new Vector2(-2, 1).normalized;
+                shootingDirection = new Vector2(1, 1).normalized;
                 shootingPositionOffset = Vector3.zero; //左上
                 Debug.Log("左上に射撃");
             }
@@ -149,7 +149,7 @@ public class Shooting : MonoBehaviour
         isFiring = false;
     }
 
-    void StartCharge()
+    /*void StartCharge()
     {
         isCharge = true;
     }
@@ -158,21 +158,13 @@ public class Shooting : MonoBehaviour
     {
         isCharge = false;
         ChargeTimer = 2f;
-    }
+    }*/
 
     void ShootProjectile()
     {
         Vector3 spawnPosition = transform.position + shootingPositionOffset;
         GameObject projectile = Instantiate(NormalBullet, spawnPosition, Quaternion.identity); // 物体Bを生成
         projectile.GetComponent<Fire>().Initialize(shootingDirection, projectileSpeed, isHoming, homingDuratin); // 物体Bにスクリプトを追加して、発射方向を設定
-    }
-
-    void ShootCharging()
-    {
-            Vector3 spawnPosition = transform.position + shootingPositionOffset;
-            GameObject chargedProjectile = Instantiate(ChargepBullet, spawnPosition, Quaternion.identity); // 強力な弾を生成
-            chargedProjectile.GetComponent<Fire>().Initialize(shootingDirection, projectileSpeed * 2f); // 強力な弾の設定
-            chargedProjectile.transform.localScale *= 2f;
     }
 
     public void EnableHoming(float duration)
