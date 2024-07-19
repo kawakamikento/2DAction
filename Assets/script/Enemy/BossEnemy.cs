@@ -97,7 +97,7 @@ public class BossEnemy : MonoBehaviour
         {
             Debug.Log("BossBulletFire called"); // デバッグログを追加
 
-            for (int i = 0; i < bulletCount; i++)
+            for (int i = 0; i < 3; i++)
             {
                 GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
                 bullet.GetComponent<BossBullet>().SetSpeed( bulletSpeed); // 弾の方向と速度を設定

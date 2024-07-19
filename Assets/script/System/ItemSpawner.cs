@@ -6,7 +6,7 @@ public class ItemSpawner : MonoBehaviour
 {
     [SerializeField] GameObject ItemPrefab_01;
     [SerializeField] GameObject ItemPrefab_02;
-    private float Itemtimer = 3f;
+    private float Itemtimer = 10f;
     void Start()
     {
         if (ItemPrefab_01 == null)
@@ -27,7 +27,7 @@ public class ItemSpawner : MonoBehaviour
         if (Itemtimer <= 1f)
         {
             ItemSpawn();
-            Itemtimer = 3f;
+            Itemtimer = 10f;
         }
     }
 
