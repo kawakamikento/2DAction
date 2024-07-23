@@ -16,14 +16,6 @@ public class GameManager : MonoBehaviour
     public int BombDamege = 1;
     public int ThunderStop = 3;
 
-    private void Start()
-    {
-        /*playercontroller = Player.GetComponent<PlayerController>();
-        enemies_01 = enemies_01.GetComponent<Enemy_01>();
-        enemies_02 = enemies_02.GetComponent<Enemy_02>();
-        bossenemy = bossenemy.GetComponent<BossEnemy>();*/
-    }
-
     public void OnPlayerDestroyed()
     {
         Debug.Log("time!");
@@ -36,7 +28,7 @@ public class GameManager : MonoBehaviour
         if (DSPlayer == true)
         {
             Debug.Log("GameOver");
-            Time.timeScale = 0f;
+            //Time.timeScale = 0f;
         }
     }
 

@@ -35,8 +35,8 @@ public class ItemSpawner : MonoBehaviour
     {
         for (int i = 0; i < 1; i++)
         {
-            float x = Random.Range(-65f, 65f); // X座標を-80から80の間でランダムに選ぶ
-            Vector3 position = new Vector3(x, 50f, 0f);
+            float x = Random.Range(-130f, 0f); // X座標を-80から80の間でランダムに選ぶ
+            Vector3 position = new Vector3(x, 40f, 0f);
 
             GameObject itemToSpawn = Random.Range(0, 2) == 0 ? ItemPrefab_01 : ItemPrefab_02;
             Instantiate(itemToSpawn, position, Quaternion.identity);

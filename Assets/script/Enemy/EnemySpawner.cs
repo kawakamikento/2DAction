@@ -72,8 +72,8 @@ public class EnemySpawner : MonoBehaviour
         {
             for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
             {
-                float x = Random.Range(-60f, 70f); // X座標を-80から80の間でランダムに選ぶ
-                float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
+                float x = Random.Range(-130f, 0f); // X座標を-80から80の間でランダムに選ぶ
+                float y = Random.Range(-30f, 0f); // Y座標を-10から30の間でランダムに選ぶ
                 float z = 0f; // Z座標を0から50の間でランダムに選ぶ
                 Vector3 position = new Vector3(x, y, z);
 
@@ -99,8 +99,8 @@ public class EnemySpawner : MonoBehaviour
         {
             for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
             {
-                float x = Random.Range(-60f, 70f); // X座標を-80から80の間でランダムに選ぶ
-                float y = Random.Range(-10f, 30f); // Y座標を-10から30の間でランダムに選ぶ
+                float x = Random.Range(-130f, 0f); // X座標を-80から80の間でランダムに選ぶ
+                float y = Random.Range(-30f, 0f); // Y座標を-10から30の間でランダムに選ぶ
                 float z = 0f; // Z座標を0から50の間でランダムに選ぶ
                 Vector3 position = new Vector3(x, y, z);
 
@@ -127,8 +127,8 @@ public class EnemySpawner : MonoBehaviour
     {
         if (isBossEnemy)
         {
-            float x = 70f;
-            float y = 25f;
+            float x = 10f;
+            float y = 0f;
             float z = 0f;
             Vector3 position = new Vector3(x, y, z);
 
