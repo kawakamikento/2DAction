@@ -6,35 +6,20 @@ using Game;
 public class GameManager : MonoBehaviour
 {
     public GameObject Player;
-    private bool DSPlayer = false;
     public PlayerController playercontroller;
     public EnemySpawner enemySpawner;
     public Enemy_01 enemies_01;
     public Enemy_02 enemies_02;
     public BossEnemy bossenemy;
+    public GameOverController gameOverController;
     public int Heal = 3;
     public int BombDamege = 1;
     public int ThunderStop = 3;
 
     public void OnPlayerDestroyed()
     {
-        Debug.Log("time!");
-        DSPlayer = true;
-    }
-
-    private void Update()
-    {
-
-        if (DSPlayer == true)
-        {
-            Debug.Log("GameOver");
-            //Time.timeScale = 0f;
-        }
-    }
-
-    public bool IsPlayerDestroyed()
-    {
-        return DSPlayer;
+        gameOverController = GetComponent<GameOverController>();
+        gameOverController.GameOver();
     }
 
     public void ProcessItem(int itemId)

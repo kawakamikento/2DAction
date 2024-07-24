@@ -11,6 +11,7 @@ public class BossEnemy : MonoBehaviour
     public Canvas BossCanvas;
     public BossEnemyInfo BossInfo;
     private Transform player;
+    public GameManager gameManager;
     private PlayerController playerController;
     private Collider2D enemyCollider;
     private BoxCollider2D AtkCollider;
@@ -26,6 +27,7 @@ public class BossEnemy : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーを取得
+        gameManager = GetComponent<>
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         enemyCollider = GetComponent<Collider2D>(); // 自分のColliderを取得
         AtkCollider = GetComponent<BoxCollider2D>();
@@ -133,6 +135,7 @@ public class BossEnemy : MonoBehaviour
                 Debug.Log("BOSS HP: " + BossInfo.hp);
                 if (BossInfo.hp <= 0)
                 {
+
                     Destroy(gameObject);
                     Debug.Log("Enemy Destroyed!");
                 }

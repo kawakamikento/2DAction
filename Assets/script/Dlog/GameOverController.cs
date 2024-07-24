@@ -21,16 +21,9 @@ public class GameOverController : MonoBehaviour
     {
         if (isGameOver)
             return;
-
-
-
-        if (player.playerInfo.hp <= 0)
-        {
-            GameOver();
-        }
     }
 
-    void GameOver()
+    public void GameOver()
     {
         gameoverOptions gmover = new gameoverOptions();
         GameOverUI.Show(gmover);
