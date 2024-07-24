@@ -5,17 +5,6 @@ using UnityEngine;
 public class GameOverController : MonoBehaviour
 {
     private bool isGameOver = false;
-    public PlayerController player;
-
-    private void Start()
-    {
-        player = GetComponent<PlayerController>();
-        if(player == null)
-        {
-            enabled = false;
-            return;
-        }
-    }
 
     void Update()
     {

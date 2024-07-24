@@ -146,21 +146,26 @@ public class Fire : MonoBehaviour
             bulletCollider.enabled = false;
         }
 
-        if (other.CompareTag("Enemy_02"))
+        else if (other.CompareTag("Enemy_02"))
         {
             Destroy(gameObject);
             Debug.Log("敵に当たったよ!");
             bulletCollider.enabled = false;
         }
 
-        if (other.CompareTag("Boss"))
+        else if (other.CompareTag("Boss"))
         {
             Destroy(gameObject);
             Debug.Log("ボスに当たったよ!");
             bulletCollider.enabled = false;
         }
 
-        if (other.CompareTag("Ground"))
+        else if (other.CompareTag("Ground"))
+        {
+            Destroy(gameObject);
+        }
+
+        else if (other.CompareTag("UpGround"))
         {
             Destroy(gameObject);
         }

@@ -10,6 +10,8 @@ public class Enemy_02 : MonoBehaviour
     private BoxCollider2D AtkCollider;
     private SpriteRenderer spriteRenderer;
 
+    private Vector2 currentDirection;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
@@ -25,14 +27,19 @@ public class Enemy_02 : MonoBehaviour
             atk = 2,
             spd = 11
         };
+
+        // 初期の進行方向を設定
+        currentDirection = Vector2.right;
     }
 
     void Update()
     {
         if (player != null)
         {
-            // プレイヤーの位置からエネミーの位置への方向ベクトルを計算し、Y軸の回転角度を求める
+            // プレイヤーの位置からエネミーの位置への方向ベクトルを計算
             Vector3 direction = (player.position - transform.position).normalized;
+
+            // Y軸の回転角度を計算し、エネミーの向きをプレイヤーに向ける
             Quaternion targetRotation = Quaternion.LookRotation(Vector3.forward, direction);
             float yRotation = targetRotation.eulerAngles.y;
 
@@ -46,6 +53,13 @@ public class Enemy_02 : MonoBehaviour
 
             // プレイヤーの方向に移動
             transform.position = Vector2.MoveTowards(transform.position, player.position, enemy_02.spd * Time.deltaTime);
+
+            // プレイヤーの真上に来ないようにする
+            if (Mathf.Abs(player.position.y - transform.position.y) < 0.5f)
+            {
+                // プレイヤーの位置に対して横方向に移動
+                transform.position += (Vector3)currentDirection * enemy_02.spd * Time.deltaTime;
+            }
         }
 
         if (enemy_02.hp <= 0)
@@ -54,11 +68,6 @@ public class Enemy_02 : MonoBehaviour
             Destroy(gameObject);
             Debug.Log("Enemy Destroyed!");
         }
-
-        if (player == null)
-        {
-            return;
-        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -66,6 +75,11 @@ public class Enemy_02 : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             AtkCollider.enabled = true;
+        }
+        else if (collision.gameObject.CompareTag("UpGround"))
+        {
+            // 進行方向を反転させる
+            currentDirection = -currentDirection;
         }
     }
 

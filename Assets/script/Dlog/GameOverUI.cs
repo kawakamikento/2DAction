@@ -17,10 +17,10 @@ public class GameOverUI : ViewController
             prefab = Resources.Load(prefabName) as GameObject;
         }
         GameObject obj = Instantiate(prefab);
-        GameOverUI Dlog = obj.GetComponent<GameOverUI>();
+        GameOverUI gameOverUI = obj.GetComponent<GameOverUI>();
 
-        Dlog.UpdateContent(gmover);
-        return Dlog;
+        gameOverUI.UpdateContent(gmover);
+        return gameOverUI;
     }
 
     void UpdateContent(gameoverOptions gmover)

@@ -1,18 +1,31 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
+public class gameclearOptions
+{
+    public System.Action CloseDelegete;
+}
 
 public class GameClearUI : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public static string prefabName = "GameClear_Canvas";
+    public static GameObject prefab;
+    private gameclearOptions gameclear;
+    public static GameClearUI Show(gameclearOptions gmclear)
     {
-        
+        if(prefab == null)
+        {
+            prefab = Resources.Load(prefabName) as GameObject;
+        }
+        GameObject obj = Instantiate(prefab);
+        GameClearUI gameClearUI = obj.GetComponent<GameClearUI>();
+
+        gameClearUI.UpdateContent(gmclear);
+        return gameClearUI;
     }
 
-    // Update is called once per frame
-    void Update()
+    void UpdateContent(gameclearOptions gmclear)
     {
-        
+        Cursor.lockState = CursorLockMode.None;
+        gameclear = gmclear;
     }
 }

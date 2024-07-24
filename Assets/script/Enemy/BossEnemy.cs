@@ -7,7 +7,7 @@ public class BossEnemy : MonoBehaviour
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] float attackTimer = 5f;
     [SerializeField] int bulletCount = 3;
-    [SerializeField] float bulletSpeed = 15f; // 弾の速度を設定
+    [SerializeField] float bulletSpeed = 20f; // 弾の速度を設定
     public Canvas BossCanvas;
     public BossEnemyInfo BossInfo;
     private Transform player;
@@ -27,7 +27,7 @@ public class BossEnemy : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーを取得
-        gameManager = GetComponent<>
+        gameManager = GetComponent<GameManager>();
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         enemyCollider = GetComponent<Collider2D>(); // 自分のColliderを取得
         AtkCollider = GetComponent<BoxCollider2D>();
@@ -66,7 +66,7 @@ public class BossEnemy : MonoBehaviour
             if (attackTimer <= 0f && BossFire == false)
             {
                 BossFire = true;
-                BossBulletFire();
+                StartCoroutine (BossBulletFire());
                 attackTimer = 5f;
             }
         }
@@ -93,16 +93,17 @@ public class BossEnemy : MonoBehaviour
 
     }
 
-    void BossBulletFire()
+    private IEnumerator BossBulletFire()
     {
-        if (bulletPrefab != null && BossFire == true)
-        {
-            Debug.Log("BossBulletFire called"); // デバッグログを追加
+        Debug.Log("BossBulletFire called"); // デバッグログを追加
 
-            for (int i = 0; i < 3; i++)
+        for (int i = 0; i < bulletCount; i++)
+        {
+            if (bulletPrefab != null)
             {
                 GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-                bullet.GetComponent<BossBullet>().SetSpeed( bulletSpeed); // 弾の方向と速度を設定
+                bullet.GetComponent<BossBullet>().SetSpeed(bulletSpeed); // 弾の方向と速度を設定
+                yield return new WaitForSeconds(0.1f); // 0.1秒待つ
             }
         }
 
@@ -135,7 +136,7 @@ public class BossEnemy : MonoBehaviour
                 Debug.Log("BOSS HP: " + BossInfo.hp);
                 if (BossInfo.hp <= 0)
                 {
-
+                    gameManager.OnBossEnemyDestroyed();
                     Destroy(gameObject);
                     Debug.Log("Enemy Destroyed!");
                 }

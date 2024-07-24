@@ -111,6 +111,13 @@ public class PlayerController : MonoBehaviour
             Debug.Log("ジャンプ!"); // デバッグログを追加
         }
 
+        if (collision.gameObject.CompareTag("UpGround"))
+        {
+             isGrounded = true;
+             animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
+             Debug.Log("ジャンプ!"); // デバッグログを追加
+        }
+
         if (collision.gameObject.CompareTag("Items"))
         {
             GetItems = true;

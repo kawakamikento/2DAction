@@ -8,7 +8,14 @@ public class GameClearController : MonoBehaviour
     {
         if (isGameClear)
             return;
+    }
 
-        if ()
+    public void GameClear()
+    {
+        gameclearOptions gmclear = new gameclearOptions();
+        GameClearUI.Show(gmclear);
+
+        Time.timeScale = 0f;
+        isGameClear = true;
     }
 }
