@@ -165,9 +165,5 @@ public class Fire : MonoBehaviour
             Destroy(gameObject);
         }
 
-        else if (other.CompareTag("UpGround"))
-        {
-            Destroy(gameObject);
-        }
     }
 }

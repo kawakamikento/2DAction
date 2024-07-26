@@ -8,7 +8,6 @@ public class Enemy_02 : MonoBehaviour
     public EnemySpawner enemyspawner;
     private PlayerController playerController;
     private BoxCollider2D AtkCollider;
-    private SpriteRenderer spriteRenderer;
 
     private Vector2 currentDirection;
 
@@ -18,7 +17,6 @@ public class Enemy_02 : MonoBehaviour
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         AtkCollider = GetComponent<BoxCollider2D>();
         AtkCollider.enabled = false;
-        spriteRenderer = GetComponent<SpriteRenderer>();
 
         enemy_02 = new Enemies_02
         {
@@ -54,12 +52,6 @@ public class Enemy_02 : MonoBehaviour
             // プレイヤーの方向に移動
             transform.position = Vector2.MoveTowards(transform.position, player.position, enemy_02.spd * Time.deltaTime);
 
-            // プレイヤーの真上に来ないようにする
-            if (Mathf.Abs(player.position.y - transform.position.y) < 0.5f)
-            {
-                // プレイヤーの位置に対して横方向に移動
-                transform.position += (Vector3)currentDirection * enemy_02.spd * Time.deltaTime;
-            }
         }
 
         if (enemy_02.hp <= 0)
@@ -75,11 +67,6 @@ public class Enemy_02 : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             AtkCollider.enabled = true;
-        }
-        else if (collision.gameObject.CompareTag("UpGround"))
-        {
-            // 進行方向を反転させる
-            currentDirection = -currentDirection;
         }
     }
 

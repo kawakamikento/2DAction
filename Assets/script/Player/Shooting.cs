@@ -33,7 +33,6 @@ public class Shooting : MonoBehaviour
             if (!isFiring)
             {
                 StartFiring();
-                Debug.Log("射撃開始");
             }
         }
 
@@ -42,7 +41,6 @@ public class Shooting : MonoBehaviour
             if (isFiring)
             {
                 StopFiring();
-                Debug.Log("射撃完了");
             }
         }
 
@@ -86,54 +84,46 @@ public class Shooting : MonoBehaviour
             {
                 shootingDirection = new Vector2(1, 1).normalized;
                 shootingPositionOffset = Vector3.zero; //右上
-                Debug.Log("右上に射撃");
             }
 
             else if (left && up)
             {
                 shootingDirection = new Vector2(-1, 1).normalized;
                 shootingPositionOffset = Vector3.zero; //左上
-                Debug.Log("左上に射撃");
             }
 
             else if (down && left)
             {
                 shootingDirection = Vector2.left;
                 shootingPositionOffset = new Vector3(0, -1, 0); //下（前方向）
-                Debug.Log("少し下に射撃");
             }
 
             else if (down && right)
             {
                 shootingPositionOffset = new Vector3(0, -1, 0); //下（前方向）
-                Debug.Log("少し下に射撃");
             }
 
             else if (right)
             {
                 shootingDirection = Vector2.right;
                 shootingPositionOffset = Vector3.zero; //右
-                Debug.Log("右に射撃");
             }
 
             else if (left)
             {
                 shootingDirection = Vector2.left;
                 shootingPositionOffset = Vector3.zero; //左
-                Debug.Log("左に射撃");
             }
 
             else if (up)
             {
                 shootingDirection = Vector2.up;
                 shootingPositionOffset = Vector3.zero; //上
-                Debug.Log("上に射撃");
             }
 
             else if (down)
             {
                 shootingPositionOffset = new Vector3(0, -1, 0); //下（前方向）
-                Debug.Log("少し下に射撃");
             }
         }
     }

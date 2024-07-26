@@ -27,14 +27,14 @@ public class BossEnemy : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーを取得
-        gameManager = GetComponent<GameManager>();
+        gameManager = FindFirstObjectByType<GameManager>();
         playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
         enemyCollider = GetComponent<Collider2D>(); // 自分のColliderを取得
         AtkCollider = GetComponent<BoxCollider2D>();
         AtkCollider.enabled = false;
         BossInfo = new BossEnemyInfo();
         BossInfo.name = "BossBat";
-        BossInfo.hp = 150;
+        BossInfo.hp = 1;
         BossInfo.atk = 1;
         BossInfo.spd = 4;
         normalSpeed = BossInfo.spd;
@@ -136,14 +136,12 @@ public class BossEnemy : MonoBehaviour
                 Debug.Log("BOSS HP: " + BossInfo.hp);
                 if (BossInfo.hp <= 0)
                 {
-                    gameManager.OnBossEnemyDestroyed();
-                    Destroy(gameObject);
-                    Debug.Log("Enemy Destroyed!");
+                    StartCoroutine(BossEnemyDie());
                 }
             }
         }
 
-        if (other.CompareTag("Player") && playerController.playerInfo.hp <= 0)
+        else if (other.CompareTag("Player") && playerController.playerInfo.hp <= 0)
         {
             enemyCollider.enabled = false;
         }
@@ -162,5 +160,19 @@ public class BossEnemy : MonoBehaviour
             currentState = BossState.Pausing;
             yield return new WaitForSeconds(2f);
         }
+    }
+
+    private IEnumerator BossEnemyDie()
+    {
+        if (gameManager != null)
+        {
+            Debug.Log("GameManagerに転送します");
+            gameManager.OnBossEnemyDestroyed();
+        }
+
+        yield return new WaitForSeconds(2f);
+
+        Destroy(gameObject);
+        Debug.Log("Enemy Destroyed!");
     }
 }

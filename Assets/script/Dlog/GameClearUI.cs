@@ -5,7 +5,7 @@ public class gameclearOptions
     public System.Action CloseDelegete;
 }
 
-public class GameClearUI : MonoBehaviour
+public class GameClearUI : ViewController
 {
     public static string prefabName = "GameClear_Canvas";
     public static GameObject prefab;

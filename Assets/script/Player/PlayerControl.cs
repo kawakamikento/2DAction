@@ -43,7 +43,6 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
         {
-            Debug.Log("ダッシュ！");
             playerInfo.spd = ChangeSpeed;
         }
         else
@@ -64,7 +63,6 @@ public class PlayerController : MonoBehaviour
             isGrounded = false; // ジャンプ直後は空中にいる状態にする
             animator.speed = 0.8f;
             animator.SetTrigger("Jump"); // ジャンプアニメーションをトリガー
-            Debug.Log("Jumping!"); // デバッグログを追加
         }
 
         // アイテム使用時の処理
@@ -108,7 +106,6 @@ public class PlayerController : MonoBehaviour
         {
             isGrounded = true;
             animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
-            Debug.Log("ジャンプ!"); // デバッグログを追加
         }
 
         if (collision.gameObject.CompareTag("Items"))
@@ -124,7 +121,6 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = false;
-            Debug.Log("ジャンプできないよ!"); // デバッグログを追加
         }
     }
 
@@ -206,6 +202,5 @@ public class PlayerController : MonoBehaviour
 
         Destroy(gameObject); // プレイヤーを破壊
         gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
-        Debug.Log("Player Destroyed!"); // デバッグログを追加
     }
 }

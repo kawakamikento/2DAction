@@ -12,7 +12,6 @@ TagManager:
   - Items
   - Enemy
   - BossBullet
-  - UpGround
   layers:
   - Default
   - TransparentFX
@@ -24,7 +23,7 @@ TagManager:
   - BossEnemy
   - Ground
   - Player
-  - UpGround
+  - 
   - 
   - 
   - 
