@@ -10,6 +10,7 @@ public class GameOverUI : ViewController
     public static string prefabName = "GameOver_Canvas";
     public static GameObject prefab;
     private gameoverOptions gameover;
+
     public static GameOverUI Show(gameoverOptions gmover)
     {
         if (prefab == null)

@@ -21,7 +21,7 @@ public class GameStartController : MonoBehaviour
         {
             StartGame();
         };
-        StartUI.Show(st);
+        GameStartUI.Show(st);
 
         Time.timeScale = 0f;
         isStart = true;

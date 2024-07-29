@@ -10,6 +10,7 @@ public class GameClearUI : ViewController
     public static string prefabName = "GameClear_Canvas";
     public static GameObject prefab;
     private gameclearOptions gameclear;
+
     public static GameClearUI Show(gameclearOptions gmclear)
     {
         if(prefab == null)

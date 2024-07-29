@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public BossEnemy bossenemy;
     public GameOverController gameOverController;
     public GameClearController gameClearController;
+    public MethodOfOperationController methodOf;
     public int Heal = 3;
     public int BombDamege = 1;
     public int ThunderStop = 3;
@@ -27,6 +28,12 @@ public class GameManager : MonoBehaviour
     {
         gameClearController = GetComponent<GameClearController>();
         gameClearController.GameClear();
+    }
+
+    public void OnGameStartDestroyed()
+    {
+        methodOf = GetComponent<MethodOfOperationController>();
+        methodOf.MethodOfOprerationPause();
     }
 
     public void ProcessItem(int itemId)

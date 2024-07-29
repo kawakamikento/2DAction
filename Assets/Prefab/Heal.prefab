@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6113150531000257839}
   - component: {fileID: 6681483774616427250}
   - component: {fileID: 2921924945901770954}
-  - component: {fileID: 8109032259049464821}
+  - component: {fileID: 850368332491354388}
   - component: {fileID: 3018060144030631371}
   - component: {fileID: 5547288469909300467}
   m_Layer: 3
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -46.2, y: -31.2, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 3.5, y: 3.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300040, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 69138f6b03c8c9c44bda0ff26e983dda, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -117,7 +117,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 5
---- !u!60 &8109032259049464821
+--- !u!60 &850368332491354388
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -155,7 +155,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.8300002, y: 1.6302106}
+    oldSize: {x: 0.6, y: 0.6}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -163,28 +163,15 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.907461, y: 0.09566795}
-      - {x: 0.907461, y: 0.4244961}
-      - {x: 0.8216797, y: 0.5960586}
-      - {x: 0.6644141, y: 0.7247305}
-      - {x: 0.56433594, y: 0.781918}
-      - {x: 0.30699217, y: 0.781918}
-      - {x: 0.17832029, y: 0.7247305}
-      - {x: 0.0067577804, y: 0.5674649}
-      - {x: -0.13621098, y: 0.7104336}
-      - {x: -0.27917975, y: 0.781918}
-      - {x: -0.5794141, y: 0.781918}
-      - {x: -0.82246107, y: 0.5674649}
-      - {x: -0.8653517, y: 0.41019922}
-      - {x: -0.8653517, y: 0.09566795}
-      - {x: -0.8081642, y: -0.061597686}
-      - {x: -0.52222663, y: -0.34753522}
-      - {x: -0.20769536, y: -0.51909775}
-      - {x: 0.0067577804, y: -0.74784774}
-      - {x: 0.049648408, y: -0.74784774}
-      - {x: 0.26410156, y: -0.51909775}
-      - {x: 0.67871094, y: -0.24745707}
-      - {x: 0.8502735, y: -0.061597686}
+    - - {x: 0.24, y: 0.26999998}
+      - {x: -0.29, y: 0.26999998}
+      - {x: -0.29999998, y: 0.22999999}
+      - {x: -0.29999998, y: -0.11}
+      - {x: -0.17999999, y: -0.24}
+      - {x: -0.06, y: -0.29}
+      - {x: 0.12, y: -0.29}
+      - {x: 0.29999998, y: -0.099999994}
+      - {x: 0.29999998, y: 0.26}
   m_UseDelaunayMesh: 0
 --- !u!331 &3018060144030631371
 SpriteMask:

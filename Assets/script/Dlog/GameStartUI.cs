@@ -5,19 +5,26 @@ public class startOptions
     public System.Action CloseDelegete;
 }
 
-public class StartUI : ViewController
+public class GameStartUI : ViewController
 {
     public static string prefabName = "Start_Canvas";
     public static GameObject prefab;
     private startOptions start;
-    public static StartUI Show(startOptions st)
+    public GameManager gameManager;
+
+    private void Start()
+    {
+        gameManager = FindFirstObjectByType<GameManager>();
+    }
+
+    public static GameStartUI Show(startOptions st)
     {
         if(prefab == null)
         {
             prefab = Resources.Load(prefabName) as GameObject;
         }
         GameObject obj = Instantiate(prefab);
-        StartUI Dlog = obj.GetComponent<StartUI>();
+        GameStartUI Dlog = obj.GetComponent<GameStartUI>();
 
         Dlog.UpdateContent(st);
         return Dlog;
@@ -42,6 +49,7 @@ public class StartUI : ViewController
         if (start.CloseDelegete != null)
             start.CloseDelegete.Invoke();
 
+        gameManager.OnGameStartDestroyed();
         Destroy(gameObject);
     }
 }
