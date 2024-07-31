@@ -34,7 +34,7 @@ public class BossEnemy : MonoBehaviour
         AtkCollider.enabled = false;
         BossInfo = new BossEnemyInfo();
         BossInfo.name = "BossBat";
-        BossInfo.hp = 1;
+        BossInfo.hp = 150;
         BossInfo.atk = 1;
         BossInfo.spd = 4;
         normalSpeed = BossInfo.spd;

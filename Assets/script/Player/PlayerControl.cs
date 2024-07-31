@@ -62,6 +62,7 @@ public class PlayerController : MonoBehaviour
             rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpPower); // y方向にジャンプパワーを与える
             isGrounded = false; // ジャンプ直後は空中にいる状態にする
             animator.speed = 0.8f;
+            Debug.Log("ジャンプ");
             animator.SetTrigger("Jump"); // ジャンプアニメーションをトリガー
         }
 
@@ -105,7 +106,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
-            animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
+            //animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
         }
 
         if (collision.gameObject.CompareTag("Items"))
@@ -144,7 +145,7 @@ public class PlayerController : MonoBehaviour
 
                 if (playerInfo.hp <= 0)
                 {
-                    StartCoroutine(Death());
+                    PlayerDestroy();
                 }
             }
             else
@@ -163,7 +164,7 @@ public class PlayerController : MonoBehaviour
 
                 if (playerInfo.hp <= 0)
                 {
-                    StartCoroutine(Death());
+                    PlayerDestroy();
                 }
             }
         }
@@ -178,7 +179,7 @@ public class PlayerController : MonoBehaviour
 
                 if (playerInfo.hp <= 0)
                 {
-                    StartCoroutine(Death());
+
                 }
             }
         }
@@ -190,17 +191,14 @@ public class PlayerController : MonoBehaviour
 
             if(playerInfo.hp <= 0)
             {
-                StartCoroutine(Death());
+                PlayerDestroy();
             }
         }
     }
 
-    private IEnumerator Death()
+    void PlayerDestroy()
     {
-        animator.SetTrigger("Death"); // 死ぬアニメーションをトリガー
-        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length); // アニメーションの再生が完了するまで待機
-
-        Destroy(gameObject); // プレイヤーを破壊
         gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
+        Destroy(gameObject); // プレイヤーを破壊
     }
 }

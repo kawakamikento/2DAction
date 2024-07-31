@@ -8,7 +8,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] GameObject Boss;
     [SerializeField] Transform player;
     private float timer = 5f;　//通常エネミースポーン
-    private float SpawnEnemyTimer = 2f; //ボスエネミースポーン
+    private float SpawnEnemyTimer = 60f; //ボスエネミースポーン
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
     public List<Enemy_01> enemies_01 = new List<Enemy_01>();
