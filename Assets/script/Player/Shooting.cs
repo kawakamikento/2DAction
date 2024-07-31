@@ -7,7 +7,7 @@ public class Shooting : MonoBehaviour
     [SerializeField] GameObject ChargepBullet;
     [SerializeField] float projectileSpeed = 20f; // 物体Bの速度
     [SerializeField] float fireRate = 0.07f; // 発射の間隔
-    private PlayerController playerController;
+    private PlayerControl playerController;
     private float homingDuratin = 5f;
     //private float ChargeTimer = 2f;
     private bool isFiring = false; // 発射中かどうかのフラグ
@@ -18,7 +18,7 @@ public class Shooting : MonoBehaviour
 
     private void Start()
     {
-        playerController = GetComponent<PlayerController>();
+        playerController = GetComponent<PlayerControl>();
         if(playerController == null)
         {
             Debug.LogError("取得できていません");

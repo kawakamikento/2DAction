@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using Game;
 
-public class PlayerController : MonoBehaviour
+public class PlayerControl : MonoBehaviour
 {
     private float jumpPower = 27.0f;
     private float MaxWidth = 400f;
@@ -43,18 +43,24 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftShift))
         {
             playerInfo.spd = ChangeSpeed;
-            animator.SetBool("isRun", true);
         }
         else
         {
             playerInfo.spd = NomalSpeed;
-            animator.SetBool("isRun", false);
+
         }
 
         // 移動
         var horizontal = Input.GetKey(KeyCode.LeftArrow) ? -1 : (Input.GetKey(KeyCode.RightArrow) ? 1 : 0);
         var velocity = new Vector2(horizontal, 0).normalized;
-
+        if(Input.GetKey(KeyCode.LeftArrow) || (Input.GetKey(KeyCode.RightArrow)))
+        {
+            animator.SetBool("isRun", true);
+        }
+        else
+        {
+            animator.SetBool("isRun", false);
+        }
         rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd, rigidbody2d.velocity.y);
 
         // 攻撃
@@ -78,6 +84,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("UsingItem");
             gameManager.ProcessItem(UseitemId);// アイテムIDを渡してItemsに通知
             GetItems = false; // アイテムを使用したのでフラグをリセット
+            Debug.Log("GetItems flag set to false");
         }
 
         // プレイヤーの位置が画面外に行ったら消滅させる
@@ -101,20 +108,23 @@ public class PlayerController : MonoBehaviour
         HPUI.sizeDelta = hpsize;
     }
 
-    // ジャンプ
+    
     void OnCollisionEnter2D(Collision2D collision)
     {
+        // ジャンプ
         if (collision.gameObject.CompareTag("Ground"))
         {
             animator.SetBool("isJump", false); // 地面に着地したときにジャンプフラグをリセット
             isJump = false; // 着地時にジャンプフラグをリセット
         }
 
+        //アイテム取得時
         if (collision.gameObject.CompareTag("Items"))
         {
             GetItems = true;
             UseitemId = collision.gameObject.GetComponent<Items>().itemId; // アイテムのIDを取得
             Debug.Log("Itemid:" + UseitemId);
+            Debug.Log("GetItems flag set to true");
         }
     }
 

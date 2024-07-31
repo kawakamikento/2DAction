@@ -7,7 +7,7 @@ public class Enemy_01 : MonoBehaviour
     //private PointCounter pointCounter;
     private Transform player; // プレイヤーの位置
     public Enemies_01 enemy_01;
-    private PlayerController playerController;
+    private PlayerControl playerControl;
     private BoxCollider2D AtkCollider;
     public EnemySpawner enemyspawner;
 
@@ -15,7 +15,7 @@ public class Enemy_01 : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーの位置を取得
         //pointCounter = FindFirstObjectByType<PointCounter>();
-        playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
+        playerControl = player.GetComponent<PlayerControl>(); // プレイヤーのPlayerControllerを取得
         AtkCollider = GetComponent<BoxCollider2D>();
         AtkCollider.enabled = false;
         enemy_01 = new Enemies_01();
@@ -83,9 +83,9 @@ public class Enemy_01 : MonoBehaviour
         // 衝突したオブジェクトが弾かどうかをチェック
         if (other.CompareTag("Bullet"))
         {
-            if (playerController != null && playerController.playerInfo != null) // playerControllerとplayerInfoの存在をチェック
+            if (playerControl != null && playerControl.playerInfo != null) // playerControllerとplayerInfoの存在をチェック
             {
-                enemy_01.hp -= playerController.playerInfo.atk; // プレイヤーの攻撃力を使用する
+                enemy_01.hp -= playerControl.playerInfo.atk; // プレイヤーの攻撃力を使用する
                 Debug.Log("Enemy HP: " + enemy_01.hp);
                 if (enemy_01.hp <= 0)
                 {

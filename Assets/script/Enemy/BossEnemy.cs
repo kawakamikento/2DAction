@@ -12,7 +12,7 @@ public class BossEnemy : MonoBehaviour
     public BossEnemyInfo BossInfo;
     private Transform player;
     public GameManager gameManager;
-    private PlayerController playerController;
+    private PlayerControl playerControl;
     private Collider2D enemyCollider;
     private BoxCollider2D AtkCollider;
     private bool BossFire = false;
@@ -28,7 +28,7 @@ public class BossEnemy : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーを取得
         gameManager = FindFirstObjectByType<GameManager>();
-        playerController = player.GetComponent<PlayerController>(); // プレイヤーのPlayerControllerを取得
+        playerControl = player.GetComponent<PlayerControl>(); // プレイヤーのPlayerControllerを取得
         enemyCollider = GetComponent<Collider2D>(); // 自分のColliderを取得
         AtkCollider = GetComponent<BoxCollider2D>();
         AtkCollider.enabled = false;
@@ -130,9 +130,9 @@ public class BossEnemy : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
-            if (playerController != null && playerController.playerInfo != null)
+            if (playerControl != null && playerControl.playerInfo != null)
             {
-                BossInfo.hp -= playerController.playerInfo.atk;
+                BossInfo.hp -= playerControl.playerInfo.atk;
                 Debug.Log("BOSS HP: " + BossInfo.hp);
                 if (BossInfo.hp <= 0)
                 {
@@ -141,7 +141,7 @@ public class BossEnemy : MonoBehaviour
             }
         }
 
-        else if (other.CompareTag("Player") && playerController.playerInfo.hp <= 0)
+        else if (other.CompareTag("Player") && playerControl.playerInfo.hp <= 0)
         {
             enemyCollider.enabled = false;
         }
