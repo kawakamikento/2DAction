@@ -169,7 +169,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BackGround.demo_0: -8167455799420685508
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

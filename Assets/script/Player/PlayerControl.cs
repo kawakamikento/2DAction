@@ -10,8 +10,8 @@ public class PlayerController : MonoBehaviour
     private float ChangeSpeed = 15f;
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
-    private bool isGrounded = true;
     private bool GetItems = false;
+    public bool isJump;
     private int UseitemId; // アイテムIDを保持する変数を追加
     public Animator animator;
     public Player playerInfo; // プレイヤーのステータス
@@ -19,8 +19,7 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        TryGetComponent(out animator);
-        isGrounded = true; // 初期値を設定
+        animator = GetComponent<Animator>();
     }
 
     void Start()
@@ -41,13 +40,15 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+        if (Input.GetKey(KeyCode.LeftShift))
         {
             playerInfo.spd = ChangeSpeed;
+            animator.SetBool("isRun", true);
         }
         else
         {
             playerInfo.spd = NomalSpeed;
+            animator.SetBool("isRun", false);
         }
 
         // 移動
@@ -56,14 +57,19 @@ public class PlayerController : MonoBehaviour
 
         rigidbody2d.velocity = new Vector2(velocity.x * playerInfo.spd, rigidbody2d.velocity.y);
 
+        // 攻撃
+        if (Input.GetKey(KeyCode.F))
+        {
+            animator.SetTrigger("attack");
+        }
+
         // ジャンプ
-        if (Input.GetKey(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) && !isJump)  // ジャンプ中でないことを確認
         {
             rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpPower); // y方向にジャンプパワーを与える
-            isGrounded = false; // ジャンプ直後は空中にいる状態にする
-            animator.speed = 0.8f;
             Debug.Log("ジャンプ");
-            animator.SetTrigger("Jump"); // ジャンプアニメーションをトリガー
+            animator.SetBool("isJump", true); // ジャンプ直後は空中にいる状態にする
+            isJump = true; // ジャンプ中に設定
         }
 
         // アイテム使用時の処理
@@ -86,11 +92,6 @@ public class PlayerController : MonoBehaviour
             transform.rotation = Quaternion.Euler(0, horizontal < 0 ? 180 : 0, 0);
         }
 
-        if (animator != null)
-        {
-            animator.SetFloat("Speed", Mathf.Abs(horizontal) * playerInfo.spd);
-        }
-
         //HPゲージ
         float UI = (float)playerInfo.hp / 10;
 
@@ -105,8 +106,8 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            isGrounded = true;
-            //animator.ResetTrigger("Jump"); // ジャンプアニメーションをリセット
+            animator.SetBool("isJump", false); // 地面に着地したときにジャンプフラグをリセット
+            isJump = false; // 着地時にジャンプフラグをリセット
         }
 
         if (collision.gameObject.CompareTag("Items"))
@@ -114,14 +115,6 @@ public class PlayerController : MonoBehaviour
             GetItems = true;
             UseitemId = collision.gameObject.GetComponent<Items>().itemId; // アイテムのIDを取得
             Debug.Log("Itemid:" + UseitemId);
-        }
-    }
-
-    void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = false;
         }
     }
 
@@ -189,7 +182,7 @@ public class PlayerController : MonoBehaviour
             playerInfo.hp -= 1;
             Debug.Log("Player HP:" + playerInfo.hp);
 
-            if(playerInfo.hp <= 0)
+            if (playerInfo.hp <= 0)
             {
                 PlayerDestroy();
             }

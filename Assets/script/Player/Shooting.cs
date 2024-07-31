@@ -152,7 +152,7 @@ public class Shooting : MonoBehaviour
 
     void ShootProjectile()
     {
-        Vector3 spawnPosition = transform.position + shootingPositionOffset;
+        Vector3 spawnPosition = transform.position + shootingPositionOffset + new Vector3(0, 3f, 0);
         GameObject projectile = Instantiate(NormalBullet, spawnPosition, Quaternion.identity); // 物体Bを生成
         projectile.GetComponent<Fire>().Initialize(shootingDirection, projectileSpeed, isHoming, homingDuratin); // 物体Bにスクリプトを追加して、発射方向を設定
     }

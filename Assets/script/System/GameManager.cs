@@ -18,6 +18,11 @@ public class GameManager : MonoBehaviour
     public int BombDamege = 1;
     public int ThunderStop = 3;
 
+    private void Start()
+    {
+        playercontroller = GetComponent<PlayerController>();
+    }
+
     public void OnPlayerDestroyed()
     {
         gameOverController = GetComponent<GameOverController>();
