@@ -1378,7 +1378,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &724586050
 Transform:
   m_ObjectHideFlags: 0
@@ -3441,7 +3441,6 @@ GameObject:
   - component: {fileID: 1509413529}
   - component: {fileID: 1509413532}
   - component: {fileID: 1509413533}
-  - component: {fileID: 1509413535}
   - component: {fileID: 1509413534}
   m_Layer: 8
   m_Name: Tilemap
@@ -3838,19 +3837,23 @@ EdgeCollider2D:
   - {x: -50.342407, y: -9.080154}
   - {x: -50.34178, y: -11.373917}
   - {x: -18.081116, y: -11.373245}
-  - {x: -18.081627, y: -27.19437}
-  - {x: -18.97686, y: -29.842838}
-  - {x: -24.020958, y: -29.8419}
-  - {x: -24.049675, y: -15.805931}
-  - {x: -50.517838, y: -15.778}
-  - {x: -50.521538, y: -25.241077}
-  - {x: -39.421486, y: -25.24858}
+  - {x: -18.097725, y: -13.612804}
+  - {x: -10.5538025, y: -13.587402}
+  - {x: -10.541435, y: -14.643303}
+  - {x: -18.114937, y: -14.6352005}
+  - {x: -18.118233, y: -27.157768}
+  - {x: -18.802917, y: -28.783379}
+  - {x: -24.100021, y: -28.78244}
+  - {x: -24.025879, y: -15.782135}
+  - {x: -50.463745, y: -15.7845}
+  - {x: -50.413353, y: -25.241077}
+  - {x: -39.40143, y: -25.24858}
   - {x: -39.406487, y: -29.900612}
   - {x: -36.151993, y: -29.897888}
   - {x: -36.15426, y: -33.415993}
   - {x: 8.839954, y: -33.44536}
-  - {x: 8.860596, y: -44.595978}
-  - {x: 20.3502, y: -44.745964}
+  - {x: 8.83707, y: -54.36667}
+  - {x: 20.405708, y: -54.321793}
   - {x: 20.346436, y: -33.335487}
   - {x: 42.65704, y: -33.365265}
   - {x: 42.645386, y: -25.331532}
@@ -3902,65 +3905,23 @@ EdgeCollider2D:
   m_Points:
   - {x: -9.483913, y: -23.50079}
   - {x: -9.48259, y: -22.51104}
-  - {x: 6.3592796, y: -22.45892}
+  - {x: 6.3592796, y: -22.500614}
   - {x: 6.3254013, y: -11.403957}
   - {x: 21.052502, y: -11.456303}
   - {x: 21.03698, y: -13.705627}
   - {x: 22.812664, y: -13.726452}
   - {x: 22.81091, y: -18.049862}
-  - {x: 8.787796, y: -18.044453}
+  - {x: 34.660862, y: -18.088985}
+  - {x: 34.664062, y: -20.938435}
+  - {x: 20.68106, y: -20.939198}
+  - {x: 20.67826, y: -15.105091}
+  - {x: 8.77985, y: -15.129967}
   - {x: 8.792274, y: -23.504925}
-  - {x: -9.500782, y: -23.514362}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: -8.8, y: -23.5}
-  m_UseAdjacentStartPoint: 0
+  - {x: -9.483776, y: -23.501057}
+  m_AdjacentStartPoint: {x: -9.48, y: -23.5}
+  m_AdjacentEndPoint: {x: -9.48, y: -23.5}
+  m_UseAdjacentStartPoint: 1
   m_UseAdjacentEndPoint: 1
---- !u!61 &1509413535
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1509413527}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 28.696573, y: -19.421434}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 11.791439, y: 2.6992073}
-  m_EdgeRadius: 0
 --- !u!1 &1574392712
 GameObject:
   m_ObjectHideFlags: 0
@@ -5038,7 +4999,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1857014088
 Transform:
   m_ObjectHideFlags: 0
@@ -8335,7 +8296,7 @@ SceneRoots:
   - {fileID: 1228067193}
   - {fileID: 1305068784}
   - {fileID: 310916037}
-  - {fileID: 724586050}
   - {fileID: 1916565010}
-  - {fileID: 1857014088}
   - {fileID: 4494782748723329681}
+  - {fileID: 724586050}
+  - {fileID: 1857014088}
