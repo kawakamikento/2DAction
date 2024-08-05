@@ -100,9 +100,9 @@ public class EnemySpawner : MonoBehaviour
             for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
             {
                 float x = Random.Range(-130f, 0f); // X座標を-80から80の間でランダムに選ぶ
-                float y = Random.Range(-50f, -30f); // Y座標を-10から30の間でランダムに選ぶ
+                //float y = Random.Range(-30f, -30f); // Y座標を-10から30の間でランダムに選ぶ
                 float z = 0f; // Z座標を0から50の間でランダムに選ぶ
-                Vector3 position = new Vector3(x, y, z);
+                Vector3 position = new Vector3(x, -40f, z);
 
                 Vector3 direction = player.position - position;
                 Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);

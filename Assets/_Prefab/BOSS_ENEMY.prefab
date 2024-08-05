@@ -290,6 +290,7 @@ MonoBehaviour:
   bulletCount: 3
   bulletSpeed: 15
   BossCanvas: {fileID: 2972017575115673126}
+  gameManager: {fileID: 0}
   BossHPUI: {fileID: 5844075687905881362}
 --- !u!1 &2123540474491565249
 GameObject:

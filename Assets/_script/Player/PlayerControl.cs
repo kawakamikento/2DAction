@@ -126,6 +126,12 @@ public class PlayerControl : MonoBehaviour
             Debug.Log("Itemid:" + UseitemId);
             Debug.Log("GetItems flag set to true");
         }
+
+        if (collision.gameObject.CompareTag("Boss"))
+        {
+            animator.SetBool("isJump", false); // 地面に着地したときにジャンプフラグをリセット
+            isJump = false; // 着地時にジャンプフラグをリセット
+        }
     }
 
     bool IsVisible()
