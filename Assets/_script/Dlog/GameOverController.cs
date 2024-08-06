@@ -15,7 +15,7 @@ public class GameOverController : MonoBehaviour
         gameoverOptions gmover = new gameoverOptions();
         GameOverUI.Show(gmover);
 
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
         isGameOver = true;
     }
 }

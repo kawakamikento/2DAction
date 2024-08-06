@@ -69,6 +69,17 @@ public class PlayerControl : MonoBehaviour
             animator.SetTrigger("attack");
         }
 
+        // 上を向くアニメーション
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            animator.SetBool("isLookUp", true);
+        }
+
+        if (Input.GetKeyUp(KeyCode.UpArrow))
+        {
+            animator.SetBool("isLookUp", false);
+        }
+
         // ジャンプ
         if (Input.GetKeyDown(KeyCode.Space) && !isJump)  // ジャンプ中でないことを確認
         {
@@ -144,6 +155,9 @@ public class PlayerControl : MonoBehaviour
     // ダメージを受けた時の処理
     private void OnTriggerEnter2D(Collider2D other)
     {
+
+        animator.SetTrigger("hurt");
+
         if (other.CompareTag("Enemy_01"))
         {
             Enemy_01 enemyComponent = other.GetComponent<Enemy_01>();
