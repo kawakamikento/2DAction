@@ -4,18 +4,30 @@ using Game;
 
 public class PlayerControl : MonoBehaviour
 {
-    private float jumpPower = 27.0f;
-    private float MaxWidth = 400f;
-    private float NomalSpeed = 10f;
-    private float ChangeSpeed = 15f;
+    //名前
     private GameManager gameManager;
     private Rigidbody2D rigidbody2d;
-    private bool GetItems = false;
-    public bool isJump;
-    private int UseitemId; // アイテムIDを保持する変数を追加
     public Animator animator;
-    public Player playerInfo; // プレイヤーのステータス
-    public RectTransform HPUI;
+    public Player playerInfo; //ステータス
+
+
+    //スピードの調整
+    private float NomalSpeed = 10f;
+    private float ChangeSpeed = 15f;
+
+    //ジャンプの調整
+    private float jumpPower = 25.0f;
+    public bool isJump;
+
+    //アイテム
+    private int UseitemId; // アイテムIDを保持する変数を追加
+    private bool GetItems = false;
+
+    //HPの調整
+    public SliderJoint2D HPbar;
+    int MaxHp = 10;
+    //private float MaxWidth = 400f;
+    //public RectTransform HPUI;
 
     private void Awake()
     {
@@ -25,17 +37,21 @@ public class PlayerControl : MonoBehaviour
     void Start()
     {
         gameManager = FindFirstObjectByType<GameManager>(); // GameManagerのインスタンスを取得
+
         rigidbody2d = GetComponent<Rigidbody2D>();
+
         playerInfo = new Player(); // プレイヤーのステータスを初期化
         playerInfo.name = "Player";
         playerInfo.hp = 10;
         playerInfo.atk = 1;
         playerInfo.spd = NomalSpeed;
+
+        HPbar.value = 100;
     }
 
     void Update()
     {
-        if (rigidbody2d == null)
+        if (rigidbody2d == null || playerInfo.hp <= 0)
         {
             return;
         }
@@ -111,12 +127,12 @@ public class PlayerControl : MonoBehaviour
         }
 
         //HPゲージ
-        float UI = (float)playerInfo.hp / 10;
+        /*float UI = (float)playerInfo.hp / 10;
 
         float newWidth = MaxWidth * UI;
         Vector2 hpsize = HPUI.sizeDelta;
         hpsize.x = newWidth;
-        HPUI.sizeDelta = hpsize;
+        HPUI.sizeDelta = hpsize;*/
     }
 
     
