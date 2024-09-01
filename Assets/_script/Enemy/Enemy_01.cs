@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using Game;
 
 public class Enemy_01 : MonoBehaviour
@@ -10,6 +11,7 @@ public class Enemy_01 : MonoBehaviour
     private PlayerControl playerControl;
     private BoxCollider2D AtkCollider;
     public EnemySpawner enemyspawner;
+    public Slider HpSlider_01;
 
     void Start()
     {
@@ -23,6 +25,8 @@ public class Enemy_01 : MonoBehaviour
         enemy_01.hp = 5;
         enemy_01.atk = 1;
         enemy_01.spd = 5;
+
+        HpSlider_01.value = 5;
     }
 
     void Update()
@@ -59,6 +63,8 @@ public class Enemy_01 : MonoBehaviour
         {
             return;
         }
+
+        HpSlider_01.value = enemy_01.hp;
 
     }
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using Game;
 
 public class Enemy_02 : MonoBehaviour
@@ -8,8 +9,7 @@ public class Enemy_02 : MonoBehaviour
     public EnemySpawner enemyspawner;
     private PlayerControl playerControl;
     private BoxCollider2D AtkCollider;
-
-    private Vector2 currentDirection;
+    public Slider HpSlider_02;
 
     void Start()
     {
@@ -26,8 +26,8 @@ public class Enemy_02 : MonoBehaviour
             spd = 11
         };
 
-        // 初期の進行方向を設定
-        currentDirection = Vector2.right;
+        HpSlider_02.value = 3;
+
     }
 
     void Update()
@@ -60,6 +60,9 @@ public class Enemy_02 : MonoBehaviour
             Destroy(gameObject);
             Debug.Log("Enemy Destroyed!");
         }
+
+        HpSlider_02.value = enemy_02.hp;
+
     }
 
     void OnCollisionEnter2D(Collision2D collision)

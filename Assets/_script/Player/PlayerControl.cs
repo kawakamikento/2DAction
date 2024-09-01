@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 using Game;
 
 public class PlayerControl : MonoBehaviour
@@ -24,10 +25,7 @@ public class PlayerControl : MonoBehaviour
     private bool GetItems = false;
 
     //HPの調整
-    public SliderJoint2D HPbar;
-    int MaxHp = 10;
-    //private float MaxWidth = 400f;
-    //public RectTransform HPUI;
+    public Slider HPbar;
 
     private void Awake()
     {
@@ -46,7 +44,7 @@ public class PlayerControl : MonoBehaviour
         playerInfo.atk = 1;
         playerInfo.spd = NomalSpeed;
 
-        HPbar.value = 100;
+        HPbar.value = 10;
     }
 
     void Update()
@@ -127,12 +125,7 @@ public class PlayerControl : MonoBehaviour
         }
 
         //HPゲージ
-        /*float UI = (float)playerInfo.hp / 10;
-
-        float newWidth = MaxWidth * UI;
-        Vector2 hpsize = HPUI.sizeDelta;
-        hpsize.x = newWidth;
-        HPUI.sizeDelta = hpsize;*/
+        HPbar.value = playerInfo.hp;
     }
 
     

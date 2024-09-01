@@ -1,29 +1,38 @@
-using UnityEngine;
-using Game;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+using Game;
 
 public class BossEnemy : MonoBehaviour
 {
-    [SerializeField] GameObject bulletPrefab;
-    [SerializeField] float attackTimer = 5f;
-    [SerializeField] int bulletCount = 3;
-    [SerializeField] float bulletSpeed = 20f; // 弾の速度を設定
-    public Canvas BossCanvas;
-    public BossEnemyInfo BossInfo;
+    //名前
+    public BossEnemyInfo BossInfo;　//ステータス
     private Transform player;
     public GameManager gameManager;
     private PlayerControl playerControl;
     private Collider2D enemyCollider;
     private BoxCollider2D AtkCollider;
+
+    //スピードの調整
+    private float normalSpeed;
+    private float chargeSpeed;
+
+    //攻撃の調整
+    //近距離
     private bool BossFire = false;
     private enum BossState { Normal, Charging, Pausing }
     private BossState currentState = BossState.Normal;
-    private float normalSpeed;
-    private float chargeSpeed;
-    private float MaxWidth = 6f;
-    public RectTransform BossHPUI;
 
-    // Start is called before the first frame update
+    //遠距離
+    [SerializeField] GameObject bulletPrefab;
+    [SerializeField] float attackTimer = 5f;
+    [SerializeField] int bulletCount = 3;
+    [SerializeField] float bulletSpeed = 20f; // 弾の速度を設定
+
+    //UIの調整
+    public Canvas BossCanvas;
+    public Slider BossHpSlider;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーを取得
@@ -32,13 +41,18 @@ public class BossEnemy : MonoBehaviour
         enemyCollider = GetComponent<Collider2D>(); // 自分のColliderを取得
         AtkCollider = GetComponent<BoxCollider2D>();
         AtkCollider.enabled = false;
+
+        //ステータス
         BossInfo = new BossEnemyInfo();
         BossInfo.name = "BossBat";
-        BossInfo.hp = 150;
+        BossInfo.hp = 85;
         BossInfo.atk = 1;
         BossInfo.spd = 4;
         normalSpeed = BossInfo.spd;
         chargeSpeed = BossInfo.spd * 3;
+
+        //HPゲージの初期
+        BossHpSlider.value = 85;
 
         StartCoroutine(BossBehavior());
     }
@@ -83,14 +97,7 @@ public class BossEnemy : MonoBehaviour
         }
 
         //ボスHPの減少
-        float UI = (float)BossInfo.hp / 150;
-        float newWidth = MaxWidth * UI;
-        Vector2 hpsize = BossHPUI.sizeDelta;
-        hpsize.x = newWidth;
-        BossHPUI.sizeDelta = hpsize;
-        BossCanvas.transform.rotation = Camera.main.transform.rotation;
-
-
+        BossHpSlider.value = BossInfo.hp;
     }
 
     private IEnumerator BossBulletFire()
