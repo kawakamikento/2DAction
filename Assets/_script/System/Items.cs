@@ -13,4 +13,8 @@ public class Items : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    private void ItemDisplay()
+    {
+
+    }
 }

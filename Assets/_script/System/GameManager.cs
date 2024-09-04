@@ -47,7 +47,7 @@ public class GameManager : MonoBehaviour
     {
         switch (itemId)
         {
-            case 1:
+            case 0:
                 if(playercontrol.playerInfo.hp <= 10)
                 {
                     Debug.Log("Heal");
@@ -64,7 +64,7 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Invincible");
                 break;*/
 
-            case 2:
+            case 1:
                 Debug.Log("Auto_Shot");
                 Shooting shootingComponent = playercontrol.GetComponent<Shooting>();
                 if (shootingComponent != null)

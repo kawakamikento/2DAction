@@ -7,6 +7,7 @@ public class PlayerControl : MonoBehaviour
 {
     //名前
     private GameManager gameManager;
+    [SerializeField] private ItemDisplay itemDisplay; // ItemDisplayへの参照をInspectorから設定可能に
     private Rigidbody2D rigidbody2d;
     public Animator animator;
     public Player playerInfo; //ステータス
@@ -21,7 +22,7 @@ public class PlayerControl : MonoBehaviour
     public bool isJump;
 
     //アイテム
-    private int UseitemId; // アイテムIDを保持する変数を追加
+    public int UseitemId; // アイテムIDを保持する変数を追加
     private bool GetItems = false;
 
     //HPの調整
@@ -35,7 +36,7 @@ public class PlayerControl : MonoBehaviour
     void Start()
     {
         gameManager = FindFirstObjectByType<GameManager>(); // GameManagerのインスタンスを取得
-
+        itemDisplay = FindFirstObjectByType<ItemDisplay>(); // ItemDisplayのインスタンスを取得
         rigidbody2d = GetComponent<Rigidbody2D>();
 
         playerInfo = new Player(); // プレイヤーのステータスを初期化
@@ -107,8 +108,9 @@ public class PlayerControl : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E) && GetItems)
         {
             Debug.Log("UsingItem");
-            gameManager.ProcessItem(UseitemId);// アイテムIDを渡してItemsに通知
+            gameManager.ProcessItem(UseitemId);// アイテムIDを渡してGameManagerに通知
             GetItems = false; // アイテムを使用したのでフラグをリセット
+            itemDisplay.ItemDestroy();
             Debug.Log("GetItems flag set to false");
         }
 
@@ -142,10 +144,25 @@ public class PlayerControl : MonoBehaviour
         if (collision.gameObject.CompareTag("Items"))
         {
             GetItems = true;
-            UseitemId = collision.gameObject.GetComponent<Items>().itemId; // アイテムのIDを取得
-            Debug.Log("Itemid:" + UseitemId);
-            Debug.Log("GetItems flag set to true");
+            Items itemComponent = collision.gameObject.GetComponent<Items>();
+            if (itemComponent != null)
+            {
+                UseitemId = itemComponent.itemId; // アイテムのIDを取得
+                if (itemDisplay != null)
+                {
+                    itemDisplay.ItemSet(UseitemId);
+                }
+                Debug.Log("Itemid:" + UseitemId);
+                Debug.Log("GetItems flag set to true");
+            }
+            else
+            {
+                Debug.LogError("Items component not found on collided object!");
+            }
         }
+
+
+
 
         if (collision.gameObject.CompareTag("Boss"))
         {
