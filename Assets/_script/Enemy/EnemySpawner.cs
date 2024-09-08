@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
+    public GameManager gameManager;
     [SerializeField] GameObject enemyprefab_01;
     [SerializeField] GameObject enemyprefab_02;
     [SerializeField] GameObject Boss;
@@ -18,6 +19,8 @@ public class EnemySpawner : MonoBehaviour
 
     void Start()
     {
+        gameManager = FindFirstObjectByType<GameManager>();
+
         if (enemyprefab_01 == null)
         {
             Debug.LogError("エネミー01のプレハブが存在しません");
@@ -53,6 +56,7 @@ public class EnemySpawner : MonoBehaviour
         {
             isEnemyTimer = false;
             isBossEnemy = true;
+            gameManager.JoinsBoss_SE();
             SpawnBossEnemy(); // ボスをスポーンする
         }
 

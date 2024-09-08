@@ -3,14 +3,14 @@ using UnityEngine.UI;
 
 public class ItemDisplay : MonoBehaviour
 {
-    public GameObject itemPanel; // アイテム表示用のパネル
-    public Image itemImage; // アイテムの画像を表示するImageコンポーネント
+    public GameObject itemPanel; // ?????????????
+    public Image itemImage; // ???????
 
-    [SerializeField] private Sprite[] itemSprites; // アイテムのスプライトの配列
+    [SerializeField] private Sprite[] itemSprites; // ???????????
 
     private void Start()
     {
-        itemPanel.SetActive(false); // 初期状態では非表示
+        itemPanel.SetActive(false); //??????????????
     }
 
     public void ItemSet(int itemId)
@@ -18,7 +18,7 @@ public class ItemDisplay : MonoBehaviour
         if (itemId >= 0 && itemId < itemSprites.Length)
         {
             itemImage.sprite = itemSprites[itemId];
-            itemPanel.SetActive(true); // パネルを表示
+            itemPanel.SetActive(true); // ????????????????????????
         }
         else
         {
@@ -28,6 +28,6 @@ public class ItemDisplay : MonoBehaviour
 
     public void ItemDestroy()
     {
-        itemPanel.SetActive(false); // パネルを非表示
+        itemPanel.SetActive(false); // ?????????????????
     }
 }

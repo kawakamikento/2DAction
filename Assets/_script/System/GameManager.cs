@@ -5,26 +5,41 @@ using Game;
 
 public class GameManager : MonoBehaviour
 {
+    //名前
     private GameManager gameManager;
-    public GameObject Player;
     public PlayerControl playercontrol;
     public EnemySpawner enemySpawner;
     public Enemy_01 enemies_01;
     public Enemy_02 enemies_02;
     public BossEnemy bossenemy;
+
+    public GameObject Player;　//プレイヤー本体
+
+    //SE等
+    private AudioSource audioSource;
+    public AudioClip SetItem;
+    public AudioClip UseItem_00;
+    public AudioClip UseItem_01;
+    public AudioClip JoinsBoss;
+
+    //ダイアログ
     public GameOverController gameOverController;
     public GameClearController gameClearController;
     public MethodOfOperationController methodOf;
-    public int Heal = 3;
-    public int BombDamege = 1;
-    public int ThunderStop = 3;
+
+    //アイテム関連（未実装あり）
+    private int Heal = 3;
+    //private int BombDamege = 1;
+    //private int ThunderStop = 3;
 
     void Start()
     {
         gameManager = FindFirstObjectByType<GameManager>();
         playercontrol = Player.GetComponent<PlayerControl>();
+        audioSource = GetComponent<AudioSource>();
     }
 
+    //ダイアログ
     public void OnPlayerDestroyed()
     {
         gameOverController = GetComponent<GameOverController>();
@@ -43,6 +58,18 @@ public class GameManager : MonoBehaviour
         methodOf.MethodOfOprerationPause();
     }
 
+    //BGM・SE
+    public void SetItemSound()
+    {
+        audioSource.PlayOneShot(SetItem);
+    }
+
+    public void JoinsBoss_SE()
+    {
+        audioSource.PlayOneShot(JoinsBoss);
+    }
+
+    //アイテム
     public void ProcessItem(int itemId)
     {
         switch (itemId)
@@ -50,6 +77,7 @@ public class GameManager : MonoBehaviour
             case 0:
                 if(playercontrol.playerInfo.hp <= 10)
                 {
+                    audioSource.PlayOneShot(UseItem_00);
                     Debug.Log("Heal");
                     playercontrol.playerInfo.hp += Heal;
                     Debug.Log("Player HP:" + playercontrol.playerInfo.hp);
@@ -69,6 +97,7 @@ public class GameManager : MonoBehaviour
                 Shooting shootingComponent = playercontrol.GetComponent<Shooting>();
                 if (shootingComponent != null)
                 {
+                    audioSource.PlayOneShot(UseItem_01);
                     shootingComponent.EnableHoming(5f);
                 }
                 else

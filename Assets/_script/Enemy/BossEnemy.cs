@@ -57,7 +57,6 @@ public class BossEnemy : MonoBehaviour
         StartCoroutine(BossBehavior());
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (player != null)
