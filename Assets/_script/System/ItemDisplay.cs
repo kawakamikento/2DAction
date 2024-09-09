@@ -3,10 +3,10 @@ using UnityEngine.UI;
 
 public class ItemDisplay : MonoBehaviour
 {
-    public GameObject itemPanel; // ?????????????
-    public Image itemImage; // ???????
+    public GameObject itemPanel; // アイテムを表示するパネル
+    public Image itemImage; // アイテム表示を変えるやつ
 
-    [SerializeField] private Sprite[] itemSprites; // ???????????
+    [SerializeField] private Sprite[] itemSprites; // image
 
     private void Start()
     {

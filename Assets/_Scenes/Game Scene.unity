@@ -2908,7 +2908,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 0.275
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -3000,10 +3000,10 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 87ebc3be053044b038c9ebbe1e379141, type: 3}
+  m_Resource: {fileID: 8300000, guid: 87ebc3be053044b038c9ebbe1e379141, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.518
   m_Pitch: 1
   Loop: 0
   Mute: 0
