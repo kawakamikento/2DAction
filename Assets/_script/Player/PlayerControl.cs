@@ -28,6 +28,12 @@ public class PlayerControl : MonoBehaviour
     //HPの調整
     public Slider HPbar;
 
+    //レイヤー
+
+    private const int Player_Layer = 9; //プレイヤーのレイヤー
+    private const int Enemy_Layer = 6; //エネミーのレイヤー
+    private const int Boss_Layer = 7; //ボスのレイヤー
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
@@ -46,6 +52,9 @@ public class PlayerControl : MonoBehaviour
         playerInfo.spd = NomalSpeed;
 
         HPbar.value = 10;
+
+        Physics2D.IgnoreLayerCollision(Player_Layer, Enemy_Layer, false);
+        Physics2D.IgnoreLayerCollision(Player_Layer, Boss_Layer, false);
     }
 
     void Update()
@@ -179,9 +188,29 @@ public class PlayerControl : MonoBehaviour
     }
 
     // ダメージを受けた時の処理
-    private void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.CompareTag("Enemy_01") || other.CompareTag("Enemy_02") || other.CompareTag("Boss") || other.CompareTag("BossBallet"))
+        {
+            StartCoroutine(InvisibleTime(other.gameObject));
+        }
+    }
 
+    private IEnumerator InvisibleTime(GameObject other)
+    {
+        Damage(other);
+
+        Physics2D.IgnoreLayerCollision(Player_Layer, Enemy_Layer, true);
+        Physics2D.IgnoreLayerCollision(Player_Layer, Boss_Layer, true);
+
+        yield return new WaitForSeconds(1.5f);
+
+        Physics2D.IgnoreLayerCollision(Player_Layer, Enemy_Layer, false);
+        Physics2D.IgnoreLayerCollision(Player_Layer, Boss_Layer, false);
+    }
+
+    void Damage(GameObject other)
+    {
         animator.SetTrigger("hurt");
 
         if (other.CompareTag("Enemy_01"))
@@ -250,4 +279,6 @@ public class PlayerControl : MonoBehaviour
         gameManager.OnPlayerDestroyed(); // ゲームマネージャーにプレイヤーが破壊されたことを通知
         Destroy(gameObject); // プレイヤーを破壊
     }
+
+
 }
