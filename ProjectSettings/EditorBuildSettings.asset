@@ -9,7 +9,16 @@ EditorBuildSettings:
     path: Assets/_Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/_Scenes/Game Scene.unity
+    path: Assets/_Scenes/Start_Scene.unity
+    guid: cdc1cd7a6eef947f49de44b9f40d17ba
+  - enabled: 1
+    path: Assets/_Scenes/Game_Scene.unity
     guid: 307e5fc4ae5394f899d5e3c83c5de690
+  - enabled: 1
+    path: Assets/_Scenes/GameOver_Scene.unity
+    guid: 6e8a895e1a4a447caa971d34e901997f
+  - enabled: 1
+    path: Assets/_Scenes/GameClear_Scene.unity
+    guid: 075797265a24c4d6a842be12182ff276
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

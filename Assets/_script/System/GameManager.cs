@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Game;
 
 public class GameManager : MonoBehaviour
@@ -22,9 +23,9 @@ public class GameManager : MonoBehaviour
     public AudioClip UseItem_01;
     public AudioClip JoinsBoss;
 
-    //ダイアログ
-    public GameOverController gameOverController;
-    public GameClearController gameClearController;
+    //シーン移動・ダイアログ
+    //public GameOverController gameOverController;
+    //public GameClearController gameClearController;
     public MethodOfOperationController methodOf;
 
     //アイテム関連（未実装あり）
@@ -39,17 +40,29 @@ public class GameManager : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-    //ダイアログ
+    //シーン移動・ダイアログ
     public void OnPlayerDestroyed()
     {
-        gameOverController = GetComponent<GameOverController>();
-        gameOverController.GameOver();
+        SwitchGameOverScene();
+        //gameOverController = GetComponent<GameOverController>();
+        //gameOverController.GameOver();
+    }
+
+    public void SwitchGameOverScene()
+    {
+        SceneManager.LoadScene("GameOver_Scene");
     }
 
     public void OnBossEnemyDestroyed()
     {
-        gameClearController = GetComponent<GameClearController>();
-        gameClearController.GameClear();
+        SwitchGameClearScene();
+        //gameClearController = GetComponent<GameClearController>();
+        //gameClearController.GameClear();
+    }
+
+    public void SwitchGameClearScene()
+    {
+        SceneManager.LoadScene("GameClear_Scene");
     }
 
     public void OnGameStartDestroyed()

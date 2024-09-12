@@ -190,7 +190,7 @@ public class PlayerControl : MonoBehaviour
     // ダメージを受けた時の処理
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy_01") || other.CompareTag("Enemy_02") || other.CompareTag("Boss") || other.CompareTag("BossBallet"))
+        if (other.CompareTag("Enemy_01") || other.CompareTag("Enemy_02") || other.CompareTag("Boss") || other.CompareTag("BossBullet"))
         {
             StartCoroutine(InvisibleTime(other.gameObject));
         }
@@ -257,14 +257,14 @@ public class PlayerControl : MonoBehaviour
 
                 if (playerInfo.hp <= 0)
                 {
-
+                    PlayerDestroy();
                 }
             }
         }
 
         if (other.CompareTag("BossBullet"))
         {
-            playerInfo.hp -= 1;
+            playerInfo.hp -= 2;
             Debug.Log("Player HP:" + playerInfo.hp);
 
             if (playerInfo.hp <= 0)
