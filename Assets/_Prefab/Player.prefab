@@ -1625,9 +1625,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133035dab32484248bc23b0e12e261d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isJump: 0
+  itemDisplay: {fileID: 0}
   animator: {fileID: 161395969861298891}
-  HPUI: {fileID: 0}
+  isJump: 0
+  UseitemId: 0
+  HPbar: {fileID: 0}
 --- !u!50 &423962492801500435
 Rigidbody2D:
   serializedVersion: 4
@@ -1689,7 +1691,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.013969421, y: 2.0988808}
+  m_Offset: {x: -0.013969421, y: 2.067236}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1699,7 +1701,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.1321869, y: 4.505821}
+  m_Size: {x: 1.1321869, y: 4.171749}
   m_EdgeRadius: 0
 --- !u!1 &6871315425032728215
 GameObject:

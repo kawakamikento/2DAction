@@ -180,7 +180,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      GameOverillust_0: -7268124109880977478
+      GameOverillust_1: 2923932957303412274
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
