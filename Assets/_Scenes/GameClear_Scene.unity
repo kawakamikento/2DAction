@@ -630,10 +630,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'G A M E   C L E A R !!
-
-
-    Congrachration!!'
+  m_Text: G A M E   C L E A R !!
 --- !u!114 &5765414274076404039
 MonoBehaviour:
   m_ObjectHideFlags: 0
