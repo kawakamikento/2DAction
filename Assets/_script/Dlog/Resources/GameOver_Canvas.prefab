@@ -1914,9 +1914,9 @@ GameObject:
   - component: {fileID: 7673702720225802246}
   - component: {fileID: 704080947912051306}
   - component: {fileID: 5815006386482974375}
-  - component: {fileID: 3885434546460791283}
   - component: {fileID: 554734744098210916}
   - component: {fileID: 3044496086792281766}
+  - component: {fileID: 6137694479036714231}
   m_Layer: 5
   m_Name: GameOver_Canvas
   m_TagString: Untagged
@@ -2009,18 +2009,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &3885434546460791283
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6652364682031740982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c117da5e527a4b6b87a4a3f180da83b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!222 &554734744098210916
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2059,6 +2047,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6137694479036714231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6652364682031740982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c117da5e527a4b6b87a4a3f180da83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6757279951366457645
 GameObject:
   m_ObjectHideFlags: 0
