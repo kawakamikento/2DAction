@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     public AudioClip UseItem_00;
     public AudioClip UseItem_01;
     public AudioClip JoinsBoss;
+    public AudioClip Hit;
 
     //シーン移動・ダイアログ
     //public GameOverController gameOverController;
@@ -80,6 +81,11 @@ public class GameManager : MonoBehaviour
     public void JoinsBoss_SE()
     {
         audioSource.PlayOneShot(JoinsBoss);
+    }
+
+    public void Hit_SE()
+    {
+        audioSource.PlayOneShot(Hit);
     }
 
     //アイテム

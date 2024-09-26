@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 public class Fire : MonoBehaviour
 {
+    public GameManager gameManager;
     private float xMin, xMax, yMin, yMax;
     private float speed;
     private float HomingDuration;
@@ -15,6 +16,7 @@ public class Fire : MonoBehaviour
 
     void Start()
     {
+        gameManager = FindFirstObjectByType<GameManager>();
         bulletCollider = GetComponent<Collider2D>(); // コライダーの取得
 
         // カメラの境界を取得
@@ -138,6 +140,8 @@ public class Fire : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        gameManager.Hit_SE();
+
         // 衝突したオブジェクトが敵かどうかをチェック
         if (other.CompareTag("Enemy_01"))
         {

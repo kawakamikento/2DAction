@@ -45,7 +45,7 @@ public class BossEnemy : MonoBehaviour
         //ステータス
         BossInfo = new BossEnemyInfo();
         BossInfo.name = "BossBat";
-        BossInfo.hp = 150;
+        BossInfo.hp = 70;
         BossInfo.atk = 2;
         BossInfo.spd = 4;
         normalSpeed = BossInfo.spd;
