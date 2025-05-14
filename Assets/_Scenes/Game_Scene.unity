@@ -2904,7 +2904,7 @@ MonoBehaviour:
   UseItem_00: {fileID: 8300000, guid: 790f42396129741b382ea859524460fa, type: 3}
   UseItem_01: {fileID: 8300000, guid: f30d9e98c616d4b7794d34c9618e0c13, type: 3}
   JoinsBoss: {fileID: 8300000, guid: 1ef45c6159c5e4fc28e23d60046e29e2, type: 3}
-  Hit: {fileID: 8300000, guid: 660b0cc497e854bc7a4d0b2c940f38b6, type: 3}
+  Hit: {fileID: 0}
   methodOf: {fileID: 1228067199}
 --- !u!114 &1228067195
 MonoBehaviour:
@@ -4250,7 +4250,7 @@ EdgeCollider2D:
   m_EdgeRadius: 0
   m_Points:
   - {x: -64.64495, y: -9.096844}
-  - {x: -50.342407, y: -9.080154}
+  - {x: -50.407387, y: -9.242603}
   - {x: -50.34178, y: -11.373917}
   - {x: -18.081116, y: -11.373245}
   - {x: -18.097725, y: -13.612804}
