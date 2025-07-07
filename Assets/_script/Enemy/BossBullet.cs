@@ -26,7 +26,7 @@ public class BossBullet : MonoBehaviour
         if (player != null)
         {
             Vector2 direction = (player.position - transform.position).normalized;
-            rb.velocity = direction * speed;
+            rb.linearVelocity = direction * speed;
         }
     }
 
@@ -58,7 +58,7 @@ public class BossBullet : MonoBehaviour
 
     public void SetDirection(Vector2 direction, float speed)
     {
-        rb.velocity = direction * speed; // 弾の速度を設定
+        rb.linearVelocity = direction * speed; // 弾の速度を設定
     }
 
     public void SetSpeed(float bulletSpeed)

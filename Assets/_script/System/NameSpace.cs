@@ -1,59 +1,122 @@
 using System.Collections;
 using System.Collections.Generic;
+using NUnit.Framework.Constraints;
 using UnityEngine;
 
-namespace Game
+namespace Characters
 {
 
     public class Player
     {
-        public string name;
-        public int hp;
-        public int atk;
-        public float spd;
+        public int HP;
+        public int Attack;
+        public float moveSpeed;
+        public int jumpPower;
+
+        public Player(int startHp = 10, int startAtk = 1, float startSpd = 1.0f, int startJumpPower = 5)
+        {
+            HP = startHp;
+            Attack = startAtk;
+            moveSpeed = startSpd;
+            jumpPower = startJumpPower;
+        }
+
+        public void TakeDamage(int damage)
+        {
+            HP -= damage;
+            if (HP < 0) HP = 0;
+
+            Debug.Log($"プレイヤーは{damage}ダメージを受けた (残りHP{HP})");
+        }
+
+        public bool IsDead => HP <= 0;
+    }
+    public enum EnemyType
+    {
+        Enemy_01,
+        Enemy_02,
+        Boss
     }
 
-    public class Enemies_01
+    public class EnemyStatus
     {
-        public string name;
-        public int hp;
-        public int atk;
-        public int spd;
-    }
+        public string Name;
+        public int HP;
+        public int Attack;
+        public int Speed;
+        public EnemyType Type;
 
-    public class Enemies_02
-    {
-        public string name;
-        public int hp;
-        public int atk;
-        public int spd;
-    }
+        public EnemyStatus(
+            string name = "Enemy",
+            int hp = 50,
+            int attack = 10,
+            int speed = 2,
+            EnemyType type = EnemyType.Enemy_01)
+        {
+            Name = name;
+            HP = hp;
+            Attack = attack;
+            Speed = speed;
+            Type = type;
+        }
 
-    public class BossEnemyInfo
-    {
-        public string name;
-        public int hp;
-        public int atk;
-        public int spd;
-    }
+        public void TakeDamage(int damage)
+        {
+            HP -= damage;
+            if (HP < 0) HP = 0;
 
-    public class ItemTypes
-    {
-        public int HelpItem;
-        public int AttackItem;
-    }
+            Debug.Log($"{Name} は {damage} ダメージを受けた（残HP: {HP}）");
+        }
 
-    public static class HelpItems
-    {
-        public const int Heal = 1;
-        public const int Invincible = 2;
-        public const int Auto_shot = 3;
-    }
-
-    public static class AttackItems
-    {
-        public const int Bomb = 4;
-        public const int Tornado = 5;
-        public const int Thunder = 6;
+        public bool IsDead => HP <= 0;
     }
 }
+
+public enum ItemCategory
+{
+    Help,
+    Attack
+}
+
+public enum ItemId
+{
+    // Help
+    Heal,
+    Invincible,
+    AutoShot,
+
+    // Attack
+    Bomb,
+    Tornado,
+    Thunder
+}
+
+
+public static class ItemUtility
+{
+    public static ItemCategory GetCategory(ItemId itemId)
+    {
+        return itemId switch
+        {
+            ItemId.Heal or ItemId.Invincible or ItemId.AutoShot => ItemCategory.Help,
+            ItemId.Bomb or ItemId.Tornado or ItemId.Thunder => ItemCategory.Attack,
+            _ => throw new System.ArgumentOutOfRangeException(nameof(itemId), $"未定義のアイテムID: {itemId}")
+        };
+    }
+
+    public static string GetDisplayName(ItemId itemId)
+    {
+        return itemId switch
+        {
+            ItemId.Heal => "回復薬",
+            ItemId.Invincible => "無敵化",
+            ItemId.AutoShot => "自動攻撃",
+            ItemId.Bomb => "爆弾",
+            ItemId.Tornado => "竜巻",
+            ItemId.Thunder => "雷撃",
+            _ => "不明なアイテム"
+        };
+    }
+}
+
+
