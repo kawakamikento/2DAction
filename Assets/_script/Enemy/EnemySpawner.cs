@@ -1,183 +1,125 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Characters;
 
 public class EnemySpawner : MonoBehaviour
 {
     public GameManager gameManager;
-    [SerializeField] GameObject enemyprefab_01;
-    [SerializeField] GameObject enemyprefab_02;
-    [SerializeField] GameObject Boss;
-    [SerializeField] Transform player;
-    private float timer = 5f;　//通常エネミースポーン
-    private float SpawnEnemyTimer = 60f; //ボスエネミースポーン
+
+    [Header("Enemy Prefabs")]
+    [SerializeField] private GameObject enemyprefab_01;
+    [SerializeField] private GameObject enemyprefab_02;
+    [SerializeField] private GameObject bossPrefab;
+
+    [Header("Spawn Target")]
+    [SerializeField] private EnemyType spawnType = EnemyType.Enemy_01;
+
+    [Header("Spawn Points")]
+    [SerializeField] private Transform[] spawnPoints_Enemy01_And_Boss;
+    [SerializeField] private Transform[] spawnPoints_Enemy02;
+
+    [SerializeField] private Transform player;
+
+    private float timer = 5f;
+    private float spawnBossTimer = 60f;
+
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
-    public List<Enemy_01> enemies_01 = new List<Enemy_01>();
-    public List<Enemy_02> enemies_02 = new List<Enemy_02>();
 
-    private float destroyTimer = 60f; // 追加：エネミー削除タイマー
-
-    void Start()
+    private void Start()
     {
         gameManager = FindFirstObjectByType<GameManager>();
 
-        if (enemyprefab_01 == null)
-        {
-            Debug.LogError("エネミー01のプレハブが存在しません");
-            return;
-        }
-
-        if (enemyprefab_02 == null)
-        {
-            Debug.LogError("エネミー02のプレハブが存在しません");
-            return;
-        }
-
-        if (Boss == null)
-        {
-            Debug.LogError("ボスのプレハブが存在しません");
-            return;
-        }
+        if (enemyprefab_01 == null) Debug.LogError("エネミー01のプレハブが未設定");
+        if (enemyprefab_02 == null) Debug.LogError("エネミー02のプレハブが未設定");
+        if (bossPrefab == null) Debug.LogError("ボスのプレハブが未設定");
     }
 
-    void Update()
+    private void Update()
     {
         timer -= Time.deltaTime;
-        SpawnEnemyTimer -= Time.deltaTime;
+        spawnBossTimer -= Time.deltaTime;
 
-        if (timer <= 1f && isEnemyTimer)
+        if (timer <= 0f && isEnemyTimer)
         {
-            SpawnEnemy_01();
-            SpawnEnemy_02();
-            timer = 5f; // タイマーをリセット
+            SpawnEnemy(spawnType);
+            timer = 5f;
         }
 
-        if (SpawnEnemyTimer <= 0f && !isBossEnemy)
+        if (spawnBossTimer <= 0f && !isBossEnemy)
         {
             isEnemyTimer = false;
             isBossEnemy = true;
-            gameManager.JoinsBoss_SE();
-            SpawnBossEnemy(); // ボスをスポーンする
+            SpawnEnemy(EnemyType.Boss);
+            DestroyAllEnemies();
         }
-
-        destroyTimer -= Time.deltaTime; // エネミー削除タイマーを減少させる
-
-        if (destroyTimer <= 1f)
-        {
-            DestroyAllEnemies(); // エネミーをすべて削除する
-        }
-
-
     }
 
-    void SpawnEnemy_01()
+    private void SpawnEnemy(EnemyType type)
     {
-        if (isEnemyTimer)
+        Transform point = GetSpawnPointByType(type);
+        if (point == null) return;
+
+        switch (type)
         {
-            for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
-            {
-                float x = Random.Range(-130f, 0f); // X座標を-80から80の間でランダムに選ぶ
-                float y = Random.Range(-30f, 0f); // Y座標を-10から30の間でランダムに選ぶ
-                float z = 0f; // Z座標を0から50の間でランダムに選ぶ
-                Vector3 position = new Vector3(x, y, z);
-
-                Vector3 direction = player.position - position;
-                Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
-
-                GameObject spawnedEnemy_01 = Instantiate(enemyprefab_01, position, rotation); // プレハブのインスタンス化
-
-                Enemy_01 enemy_01 = spawnedEnemy_01.GetComponent<Enemy_01>();
-                if(enemy_01 != null)
+            case EnemyType.Enemy_01:
                 {
-                    enemy_01.enemyspawner = this;
+                    GameObject enemyObj = Instantiate(enemyprefab_01, point.position, Quaternion.identity);
+                    Enemy_01 enemyScript = enemyObj.GetComponent<Enemy_01>();
+                    if (enemyScript != null) enemyScript.SetTarget(player);
+                    break;
                 }
-
-                enemies_01.Add(enemy_01);
-            }
-        }
-    }
-
-    void SpawnEnemy_02()
-    {
-        if (isEnemyTimer) // isEnemyTimer == true と同じ意味
-        {
-            for (int i = 0; i < 1; i++) // 例として2個のインスタンスを作成
-            {
-                float x = Random.Range(-130f, 0f); // X座標を-80から80の間でランダムに選ぶ
-                //float y = Random.Range(-30f, -30f); // Y座標を-10から30の間でランダムに選ぶ
-                float z = 0f; // Z座標を0から50の間でランダムに選ぶ
-                Vector3 position = new Vector3(x, -40f, z);
-
-                Vector3 direction = player.position - position;
-                Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
-
-                GameObject spawnedEnemy_02 = Instantiate(enemyprefab_02, position, rotation); // プレハブのインスタンス化
-
-                Enemy_02 enemy_02 = spawnedEnemy_02.GetComponent<Enemy_02>();
-                if(enemy_02 != null)
+            case EnemyType.Enemy_02:
                 {
-                    enemy_02.enemyspawner = this;
+                    GameObject enemyObj = Instantiate(enemyprefab_02, point.position, Quaternion.identity);
+                    Enemy_02 enemyScript = enemyObj.GetComponent<Enemy_02>();
+                    if (enemyScript != null) enemyScript.SetTarget(player);
+                    break;
                 }
-
-                enemies_02.Add(enemy_02);
-            }
+            case EnemyType.Boss:
+                {
+                    Vector3 position = point.position;
+                    Vector3 direction = player.position - position;
+                    Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
+                    GameObject bossObj = Instantiate(bossPrefab, position, rotation);
+                    BossEnemy bossScript = bossObj.GetComponent<BossEnemy>();
+                    if (bossScript != null) bossScript.SetTarget(player);
+                    break;
+                }
         }
     }
 
-
-
-
-    void SpawnBossEnemy()
+    private Transform GetSpawnPointByType(EnemyType type)
     {
-        if (isBossEnemy)
+        Transform[] points = null;
+
+        switch (type)
         {
-            float x = 10f;
-            float y = 0f;
-            float z = 0f;
-            Vector3 position = new Vector3(x, y, z);
-
-            Vector3 direction = player.position - position;
-            Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
-
-            GameObject spawnedBoss = Instantiate(Boss, position, rotation); // ボスのインスタンス化
+            case EnemyType.Enemy_01:
+            case EnemyType.Boss:
+                points = spawnPoints_Enemy01_And_Boss;
+                break;
+            case EnemyType.Enemy_02:
+                points = spawnPoints_Enemy02;
+                break;
         }
+
+        if (points == null || points.Length == 0)
+        {
+            Debug.LogWarning($"Spawn points not set for {type}.");
+            return null;
+        }
+
+        int index = Random.Range(0, points.Length);
+        return points[index];
     }
 
-    void DestroyAllEnemies()
+    private void DestroyAllEnemies()
     {
         GameObject[] enemies_01 = GameObject.FindGameObjectsWithTag("Enemy_01");
         GameObject[] enemies_02 = GameObject.FindGameObjectsWithTag("Enemy_02");
 
-        // リストを作ってその中に消したいキャラクターを追加していく
-        List<GameObject> allEnemies = new List<GameObject>();
-        allEnemies.AddRange(enemies_01);
-        allEnemies.AddRange(enemies_02);
-
-        foreach (GameObject enemy in allEnemies)
-        {
-            if (enemy.tag != "Boss") // タグが "Boss" でないオブジェクトのみを削除
-            {
-                Destroy(enemy); // エネミーを削除
-            }
-        }
-    }
-
-    public void RemoveEnemy_01(Enemy_01 enemy_01)
-    {
-        enemies_01.Remove(enemy_01);
-    }
-
-    public void RemoveEnemy_02(Enemy_02 enemy_02)
-    {
-        enemies_02.Remove(enemy_02);
-    }
-    public List<Enemy_01> GetEnemies_01()
-    {
-        return enemies_01;
-    }
-
-    public List<Enemy_02> GetEnemies_02()
-    {
-        return enemies_02;
+        foreach (GameObject enemy in enemies_01) Destroy(enemy);
+        foreach (GameObject enemy in enemies_02) Destroy(enemy);
     }
 }
