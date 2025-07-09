@@ -4,10 +4,10 @@ namespace Characters
 {
     public class Player
     {
-        public int HP;
-        public int Attack;
-        public float moveSpeed;
-        public int jumpPower;
+        public int HP { get; private set; }
+        public int Attack { get; private set; }
+        public float moveSpeed { get; private set; }
+        public int jumpPower { get; private set; }
 
         public Player(int startHp = 10, int startAtk = 1, float startSpd = 1.0f, int startJumpPower = 5)
         {
@@ -17,6 +17,25 @@ namespace Characters
             jumpPower = startJumpPower;
         }
 
+        public void ChangeDashSpeed(float Dspd)
+        {
+            moveSpeed *= Dspd;
+        }
+
+        public void ChangeNormalSpeed(float Nspd)
+        {
+            moveSpeed /= Nspd;
+        }
+
+        public void HealPlayer(int Heal)
+        {
+            HP += Heal;
+            if (HP >= 10)
+            {
+                HP = 10;
+            }
+        }
+
         public void TakeDamage(int damage)
         {
             HP -= damage;
@@ -24,7 +43,6 @@ namespace Characters
 
             Debug.Log($"プレイヤーは{damage}ダメージを受けた (残りHP{HP})");
         }
-
         public bool IsDead => HP <= 0;
     }
     public enum EnemyType

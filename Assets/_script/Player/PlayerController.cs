@@ -3,8 +3,6 @@ using UnityEngine;
 using Characters;
 using Items;
 using UnityEngine.InputSystem;
-using System.Runtime.InteropServices;
-using UnityEngine.Scripting.APIUpdating;
 
 public class PlayerController : MonoBehaviour
 {
@@ -23,6 +21,7 @@ public class PlayerController : MonoBehaviour
     //アイテム
     public int UseitemId;
     private bool GetItems = false;
+    public int Attack => playerStatus.Attack;
 
     private void Awake()
     {
@@ -84,10 +83,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
+    void FixedUpdate()
     {
-        Vector2 moveDirection = new Vector2(moveInputValue.x * playerStatus.moveSpeed, rb2D.linearVelocity.y);
+        Vector2 velocity = rb2D.linearVelocity;
 
+        // X方向の移動処理
+        velocity.x = moveInputValue.x * playerStatus.moveSpeed;
+
+        // 向きの反転
         if (moveInputValue.x < 0)
         {
             transform.localScale = new Vector3(-1, 1, 1);
@@ -97,19 +100,16 @@ public class PlayerController : MonoBehaviour
             transform.localScale = new Vector3(1, 1, 1);
         }
 
+        // ジャンプ処理
         if (isJump && gameInput.Player.Jump.ReadValue<float>() > 0)
         {
-            moveDirection.y = playerStatus.jumpPower;
+            velocity.y = playerStatus.jumpPower;
             isJump = false;
         }
 
-        rb2D.linearVelocity = moveDirection;
-
-        if (moveInputValue == Vector2.zero)
-        {
-            rb2D.linearVelocity = new Vector2(0, rb2D.linearVelocity.y);
-        }
+        rb2D.linearVelocity = velocity;
     }
+
 
 
 
@@ -152,12 +152,12 @@ public class PlayerController : MonoBehaviour
 
     private void OnDash(InputAction.CallbackContext context)
     {
-        playerStatus.moveSpeed *= 1.5f;
+        playerStatus.ChangeDashSpeed(1.5f);
     }
 
     private void OnDashCancel(InputAction.CallbackContext context)
     {
-        playerStatus.moveSpeed /= 1.5f;
+        playerStatus.ChangeNormalSpeed(1.5f);
     }
 
     private void UseItem(InputAction.CallbackContext context)
@@ -173,13 +173,7 @@ public class PlayerController : MonoBehaviour
 
     public void ProcessHeal(int Heal)
     {
-        // Healにアクセス可能
-        playerStatus.HP += Heal;
-        if (playerStatus.HP > 10)
-        {
-            playerStatus.HP = 10;
-        }
-
+        playerStatus.HealPlayer(Heal);
         Debug.Log($"回復! 現在HP: {playerStatus.HP}");
     }
 
@@ -190,7 +184,7 @@ public class PlayerController : MonoBehaviour
             isJump = true;
         }
 
-        
+
         if (collision.gameObject.CompareTag("Items"))
         {
             GetItems = true;

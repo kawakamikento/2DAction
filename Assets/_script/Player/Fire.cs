@@ -32,18 +32,19 @@ public class Fire : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Enemy"))
-        {
-            EnemyStatus enemy = other.gameObject.GetComponent<EnemyStatus>();
-            if (enemy != null)
-            {
-                enemy.TakeDamage(Damage);
-            }
-        }
-
         if (other.gameObject.CompareTag("Ground"))
         {
             Destroy(gameObject);
         }
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(gameObject);
+        }
+    }
+
+
 }

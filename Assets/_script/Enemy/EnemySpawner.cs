@@ -66,14 +66,12 @@ public class EnemySpawner : MonoBehaviour
                 {
                     GameObject enemyObj = Instantiate(enemyprefab_01, point.position, Quaternion.identity);
                     Enemy_01 enemyScript = enemyObj.GetComponent<Enemy_01>();
-                    if (enemyScript != null) enemyScript.SetTarget(player);
                     break;
                 }
             case EnemyType.Enemy_02:
                 {
                     GameObject enemyObj = Instantiate(enemyprefab_02, point.position, Quaternion.identity);
                     Enemy_02 enemyScript = enemyObj.GetComponent<Enemy_02>();
-                    if (enemyScript != null) enemyScript.SetTarget(player);
                     break;
                 }
             case EnemyType.Boss:
@@ -83,7 +81,6 @@ public class EnemySpawner : MonoBehaviour
                     Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
                     GameObject bossObj = Instantiate(bossPrefab, position, rotation);
                     BossEnemy bossScript = bossObj.GetComponent<BossEnemy>();
-                    if (bossScript != null) bossScript.SetTarget(player);
                     break;
                 }
         }

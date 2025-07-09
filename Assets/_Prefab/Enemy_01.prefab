@@ -11,11 +11,12 @@ GameObject:
   - component: {fileID: 8868396271455169331}
   - component: {fileID: 6407034361639866668}
   - component: {fileID: 4089353501605501711}
+  - component: {fileID: 5277198870366481178}
   - component: {fileID: 7101079214248733152}
   - component: {fileID: 3289022614528751740}
   m_Layer: 6
   m_Name: Enemy_01
-  m_TagString: Enemy_01
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -113,6 +114,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5277198870366481178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853758897185561229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6abf804abd8f3440bad82d629141148c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTransform: {fileID: 0}
+  HpSlider_01: {fileID: 0}
 --- !u!50 &7101079214248733152
 Rigidbody2D:
   serializedVersion: 5
@@ -170,7 +185,7 @@ PolygonCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
