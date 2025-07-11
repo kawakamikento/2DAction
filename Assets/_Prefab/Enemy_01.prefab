@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5277198870366481178}
   - component: {fileID: 7101079214248733152}
   - component: {fileID: 3289022614528751740}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Enemy_01
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -127,7 +127,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
-  HpSlider_01: {fileID: 0}
 --- !u!50 &7101079214248733152
 Rigidbody2D:
   serializedVersion: 5
@@ -140,7 +139,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 10
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -229,7 +228,7 @@ GameObject:
   - component: {fileID: 6329445420372556849}
   - component: {fileID: 3010518130837342113}
   - component: {fileID: 4643933398616574489}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -304,7 +303,7 @@ GameObject:
   - component: {fileID: 1875530621574289553}
   - component: {fileID: 5296293875168337717}
   - component: {fileID: 5517469755182972305}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -380,7 +379,7 @@ GameObject:
   - component: {fileID: 8815135546601667338}
   - component: {fileID: 8892206285562676890}
   - component: {fileID: 3445196235305001312}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: Enemy01_Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -479,7 +478,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6699780226556555994}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -516,7 +515,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3446462030426238396}
   - component: {fileID: 3953658630217768895}
-  m_Layer: 5
+  - component: {fileID: 8528718268998215860}
+  m_Layer: 11
   m_Name: HP_Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -595,3 +595,15 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8528718268998215860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7728268606286216897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e53735c6e9c446a6bb501f4126afe5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

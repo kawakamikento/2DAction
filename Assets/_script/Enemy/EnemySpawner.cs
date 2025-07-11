@@ -1,6 +1,7 @@
 using UnityEngine;
-using System.Collections.Generic;
 using Characters;
+using System.Linq;
+using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -15,16 +16,17 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private EnemyType spawnType = EnemyType.Enemy_01;
 
     [Header("Spawn Points")]
-    [SerializeField] private Transform[] spawnPoints_Enemy01_And_Boss;
+    [SerializeField] private Transform[] spawnPoints_Enemy01;
     [SerializeField] private Transform[] spawnPoints_Enemy02;
-
-    [SerializeField] private Transform player;
+    [SerializeField] private Transform[] spawnPoint_Boss;
 
     private float timer = 5f;
-    private float spawnBossTimer = 60f;
+    private float spawnBossTimer = 30f;
 
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
+    public static List<GameObject> spawnedEnemies = new List<GameObject>();
+
 
     private void Start()
     {
@@ -40,9 +42,21 @@ public class EnemySpawner : MonoBehaviour
         timer -= Time.deltaTime;
         spawnBossTimer -= Time.deltaTime;
 
-        if (timer <= 0f && isEnemyTimer)
+        if (timer <= 1f && isEnemyTimer)
         {
-            SpawnEnemy(spawnType);
+            int spawnedCount = 0;
+
+            while (spawnedCount < 2)
+            {
+                EnemyType randomType = (EnemyType)Random.Range(0, System.Enum.GetValues(typeof(EnemyType)).Length);
+
+                if (randomType == EnemyType.Boss)
+                    continue;
+
+                SpawnEnemy(randomType);
+                spawnedCount++;
+            }
+
             timer = 5f;
         }
 
@@ -50,40 +64,45 @@ public class EnemySpawner : MonoBehaviour
         {
             isEnemyTimer = false;
             isBossEnemy = true;
-            SpawnEnemy(EnemyType.Boss);
             DestroyAllEnemies();
+            SpawnEnemy(EnemyType.Boss);
+            Debug.Log("呼ばれたよ");
         }
     }
 
     private void SpawnEnemy(EnemyType type)
     {
         Transform point = GetSpawnPointByType(type);
+        GameObject enemyObj = null;
         if (point == null) return;
+
 
         switch (type)
         {
             case EnemyType.Enemy_01:
                 {
-                    GameObject enemyObj = Instantiate(enemyprefab_01, point.position, Quaternion.identity);
-                    Enemy_01 enemyScript = enemyObj.GetComponent<Enemy_01>();
+                    enemyObj = Instantiate(enemyprefab_01, point.position, Quaternion.identity);
                     break;
                 }
             case EnemyType.Enemy_02:
                 {
-                    GameObject enemyObj = Instantiate(enemyprefab_02, point.position, Quaternion.identity);
-                    Enemy_02 enemyScript = enemyObj.GetComponent<Enemy_02>();
+                    enemyObj = Instantiate(enemyprefab_02, point.position, Quaternion.identity);
                     break;
                 }
             case EnemyType.Boss:
                 {
-                    Vector3 position = point.position;
-                    Vector3 direction = player.position - position;
-                    Quaternion rotation = Quaternion.LookRotation(Vector3.forward, direction);
-                    GameObject bossObj = Instantiate(bossPrefab, position, rotation);
-                    BossEnemy bossScript = bossObj.GetComponent<BossEnemy>();
+                    enemyObj = Instantiate(bossPrefab, point.position, Quaternion.identity);
                     break;
                 }
         }
+
+        if (enemyObj != null)
+        {
+            spawnedEnemies.Add(enemyObj);
+        }
+
+        Debug.Log("spawnedEnemies リスト: " + string.Join(", ", spawnedEnemies.Select(e => e == null ? "null" : e.name)));
+
     }
 
     private Transform GetSpawnPointByType(EnemyType type)
@@ -93,11 +112,13 @@ public class EnemySpawner : MonoBehaviour
         switch (type)
         {
             case EnemyType.Enemy_01:
-            case EnemyType.Boss:
-                points = spawnPoints_Enemy01_And_Boss;
+                points = spawnPoints_Enemy01;
                 break;
             case EnemyType.Enemy_02:
                 points = spawnPoints_Enemy02;
+                break;
+            case EnemyType.Boss:
+                points = spawnPoint_Boss;
                 break;
         }
 
@@ -113,10 +134,14 @@ public class EnemySpawner : MonoBehaviour
 
     private void DestroyAllEnemies()
     {
-        GameObject[] enemies_01 = GameObject.FindGameObjectsWithTag("Enemy_01");
-        GameObject[] enemies_02 = GameObject.FindGameObjectsWithTag("Enemy_02");
+        foreach (var enemy in FindObjectsOfType<Enemy_01>())
+        {
+            Destroy(enemy.gameObject);
+        }
 
-        foreach (GameObject enemy in enemies_01) Destroy(enemy);
-        foreach (GameObject enemy in enemies_02) Destroy(enemy);
+        foreach (var enemy in FindObjectsOfType<Enemy_02>())
+        {
+            Destroy(enemy.gameObject);
+        }
     }
 }

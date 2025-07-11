@@ -1,10 +1,10 @@
-using System.Collections;
 using UnityEngine;
 using Characters;
 using Items;
 using UnityEngine.InputSystem;
+using System.Linq;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IAttackable
 {
     private GameManager gameManager;
     private Rigidbody2D rb2D;
@@ -14,20 +14,30 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveInputValue;
     private Vector2 shootInputValue;
     private ItemDisplay itemDisplay;
-    [SerializeField] private GameObject bulletPrefab;
+    public GameObject bulletPrefab;
     private bool isJump = false;
+    private bool isFlip = false;
     [SerializeField] private Transform fireTransform;
+    [SerializeField] private PlayerHpSlider slider;
+    private float startDamageTime;
+    private float invincibilityTime = 2f;
 
     //アイテム
     public int UseitemId;
     private bool GetItems = false;
     public int Attack => playerStatus.Attack;
+    private bool isDamage = false;
+    public bool isAutoShooting;
+    public float autoShotEndTime = 0f;
+    public float autoTime = 0f;
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
         rb2D = GetComponent<Rigidbody2D>();
         playerStatus = new Player(10, 1, 10, 13);
+        slider.SetHpSlider(playerStatus);
+        startDamageTime = Time.time;
 
         GetMoveInput();
     }
@@ -61,7 +71,6 @@ public class PlayerController : MonoBehaviour
     private void OnDestroy()
     {
         gameInput.Disable();
-        gameManager.OnPlayerDestroyed();
     }
 
     void Start()
@@ -72,6 +81,19 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (isDamage && Time.time - startDamageTime >= invincibilityTime)
+        {
+            isDamage = false;
+            gameObject.layer = LayerMask.NameToLayer("Player");
+            startDamageTime = Time.time;
+        }
+
+        if (isAutoShooting && Time.time >= autoShotEndTime)
+        {
+            isAutoShooting = false;
+            Debug.Log("AutoShot 終了");
+        }
+
         if (moveInputValue == Vector2.zero)
         {
             animator.SetFloat("Speed", 0.01f, 0.1f, Time.deltaTime);
@@ -85,29 +107,29 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector2 velocity = rb2D.linearVelocity;
-
-        // X方向の移動処理
-        velocity.x = moveInputValue.x * playerStatus.moveSpeed;
+        Vector2 moveDirection = rb2D.linearVelocity;
+        moveDirection.x = moveInputValue.x * playerStatus.moveSpeed;
 
         // 向きの反転
         if (moveInputValue.x < 0)
         {
             transform.localScale = new Vector3(-1, 1, 1);
+            isFlip = true;
         }
         else if (moveInputValue.x > 0)
         {
             transform.localScale = new Vector3(1, 1, 1);
+            isFlip = false;
         }
 
         // ジャンプ処理
         if (isJump && gameInput.Player.Jump.ReadValue<float>() > 0)
         {
-            velocity.y = playerStatus.jumpPower;
+            moveDirection.y = playerStatus.jumpPower;
             isJump = false;
         }
 
-        rb2D.linearVelocity = velocity;
+        rb2D.linearVelocity = moveDirection;
     }
 
 
@@ -134,16 +156,32 @@ public class PlayerController : MonoBehaviour
 
     private void OnAttack(InputAction.CallbackContext context)
     {
-        Vector2 fireDirection = shootInputValue != Vector2.zero ? shootInputValue.normalized : Vector2.right;
-
-        float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
-        Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-        GameObject bullet = Instantiate(bulletPrefab, fireTransform.position, rotation);
-
-        Fire fireScript = bullet.GetComponent<Fire>();
-        if (fireScript != null)
+        if (isAutoShooting)
         {
-            fireScript.SetDamage(playerStatus.Attack);
+            GameObject AutoBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+            Fire firescript = AutoBullet.GetComponent<Fire>();
+            firescript.SetAttack(playerStatus.Attack);
+            firescript.ProcessAutoShot(autoTime);
+        }
+        else
+        {
+            Vector2 fireDirection;
+
+            if (shootInputValue != Vector2.zero)
+            {
+                fireDirection = shootInputValue.normalized;
+            }
+            else
+            {
+                fireDirection = isFlip ? Vector2.left : Vector2.right;
+            }
+
+            float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
+            Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+            GameObject bullet = Instantiate(bulletPrefab, fireTransform.position, rotation);
+            Fire firescript = bullet.GetComponent<Fire>();
+            firescript.SetAttack(playerStatus.Attack);
+
         }
 
         animator.SetTrigger("Attack");
@@ -164,8 +202,7 @@ public class PlayerController : MonoBehaviour
     {
         if (UseitemId != -1)
         {
-            Fire fireScript = GetComponent<Fire>();
-            ItemManager.ProcessItem(UseitemId, this, fireScript);
+            ItemManager.ProcessItem(UseitemId, this);
             UseitemId = -1;
             itemDisplay.ItemDestroy();
         }
@@ -174,18 +211,21 @@ public class PlayerController : MonoBehaviour
     public void ProcessHeal(int Heal)
     {
         playerStatus.HealPlayer(Heal);
+        slider.UpdateHP();
         Debug.Log($"回復! 現在HP: {playerStatus.HP}");
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        string tag = collision.gameObject.tag;
+
+        if (tag == "Ground")
         {
             isJump = true;
         }
 
 
-        if (collision.gameObject.CompareTag("Items"))
+        if (tag == "Items")
         {
             GetItems = true;
             ReturnItemID returnItemScript = collision.gameObject.GetComponent<ReturnItemID>();
@@ -202,6 +242,25 @@ public class PlayerController : MonoBehaviour
             else
             {
                 Debug.LogError("Items component not found on collided object!");
+            }
+        }
+
+        if (tag == "Enemy" || tag == "Boss")
+        {
+            if (!isDamage)
+            {
+                isDamage = true;
+                gameObject.layer = LayerMask.NameToLayer("PlayerDamage");
+                var enemyStatus = collision.gameObject.GetComponent<IAttackable>();
+                playerStatus.TakeDamage(enemyStatus.Attack);
+                slider.UpdateHP();
+                Debug.Log($"残りHP:{playerStatus.HP}");
+            }
+
+            if (playerStatus.IsDead)
+            {
+                Destroy(gameObject);
+                gameManager.OnPlayerDestroyed();
             }
         }
     }

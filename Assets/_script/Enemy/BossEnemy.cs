@@ -9,39 +9,48 @@ public enum BossState
     Charging,
     Pausing
 }
-public class BossEnemy : MonoBehaviour
+
+public class BossEnemy : MonoBehaviour, IAttackable
 {
     private Rigidbody2D rb2d;
     private GameManager gameManager;
     private Transform playerTransform;
-    public EnemyStatus enemy;
+    public EnemyStatus enemyStatus;
     public Player player;
     private BossState currentState;
-    //遠距離
+    private HPSlider slider;
+
+    public int HP => enemyStatus.HP;
+    public int Attack => enemyStatus.Attack;
+
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] int bulletCount = 3;
 
     void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
-        playerTransform = GameObject.FindGameObjectWithTag("Player").transform; // プレイヤーを取得
+        slider = GetComponentInChildren<HPSlider>();
+        playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         gameManager = FindFirstObjectByType<GameManager>();
-
-        enemy = new EnemyStatus("Boss", 100, 3, 3, EnemyType.Boss);
-    }
-
-    void Update()
-    {
-        if (player == null) return;
+        enemyStatus = new EnemyStatus("Boss", 100, 3, 5, EnemyType.Boss);
+        slider.SetHpSlider(enemyStatus);
     }
 
     void FixedUpdate()
     {
-        if (player == null) return;
+        if (playerTransform == null) return;
 
         Vector3 moveDirection = (playerTransform.position - transform.position).normalized;
-        float speed = currentState == BossState.Charging ? enemy.moveSpeed * 1.5f : enemy.moveSpeed;
-        rb2d.linearVelocity = moveDirection * speed;
+        rb2d.linearVelocity = moveDirection * enemyStatus.moveSpeed;
+
+        if (moveDirection.x < 0 && transform.localScale.x > 0)
+        {
+            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z); // 左を向く
+        }
+        else if (moveDirection.x > 0 && transform.localScale.x < 0)
+        {
+            transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y, transform.localScale.z); // 右を向く
+        }
     }
 
     private void OnDestroy()
@@ -49,14 +58,17 @@ public class BossEnemy : MonoBehaviour
         gameManager.OnBossEnemyDestroyed();
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnCollisionEnter2D(Collision2D collision)
     {
-        if (other.gameObject.CompareTag("Bullet"))
+        if (collision.gameObject.CompareTag("Bullet"))
         {
-            enemy.TakeDamage(player.Attack);
+            var bulletDamage = collision.gameObject.GetComponent<IAttackable>();
+            enemyStatus.TakeDamage(bulletDamage.Attack);
+            slider.Damage();
 
-            if (enemy.IsDead)
+            if (enemyStatus.IsDead)
             {
+                EnemySpawner.spawnedEnemies.Remove(gameObject);
                 Destroy(gameObject);
             }
         }

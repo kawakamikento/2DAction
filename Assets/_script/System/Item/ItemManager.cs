@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.Object;
 using Items;
 
 public static class ItemManager
@@ -6,7 +7,7 @@ public static class ItemManager
     private static int Heal = 3;
     private static float AutoTime = 5f;
 
-    public static void ProcessItem(int itemId, PlayerController player, Fire fire)
+    public static void ProcessItem(int itemId, PlayerController player)
     {
         Item itemType = (Item)itemId;
 
@@ -17,7 +18,9 @@ public static class ItemManager
                 break;
 
             case Item.AutoShot:
-                ProcessAutoShot(AutoTime);
+                player.isAutoShooting = true;
+                player.autoShotEndTime = Time.time + AutoTime;
+                player.autoTime = AutoTime;
                 break;
 
             case Item.Bomb:
@@ -28,11 +31,6 @@ public static class ItemManager
                 Debug.LogWarning($"未実装のアイテム: {itemType}");
                 break;
         }
-    }
-
-    private static void ProcessAutoShot(float AutoTime)
-    {
-        // AutoShot処理
     }
 
     private static void ProcessBomb()

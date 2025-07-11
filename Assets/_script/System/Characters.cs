@@ -54,21 +54,23 @@ namespace Characters
 
     public class EnemyStatus
     {
-        public string Name;
-        public int HP;
-        public int Attack;
-        public int moveSpeed;
-        public EnemyType Type;
+        public string Name { get; private set; }
+        public int MaxHp { get; private set; }
+        public int HP { get; private set; }
+        public int Attack { get; private set; }
+        public int moveSpeed { get; private set; }
+        public EnemyType Type { get; private set; }
 
         public EnemyStatus(
             string name = "Enemy",
-            int hp = 50,
+            int hp = 10,
             int attack = 10,
-            int speed = 2,
-            EnemyType type = EnemyType.Enemy_01)
+            int speed = 10,
+            EnemyType type = EnemyType.Enemy_01) //仮のステータス
         {
             Name = name;
             HP = hp;
+            MaxHp = hp;
             Attack = attack;
             moveSpeed = speed;
             Type = type;

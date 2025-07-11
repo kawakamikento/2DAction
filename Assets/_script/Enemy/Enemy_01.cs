@@ -1,32 +1,41 @@
 using UnityEngine;
 using UnityEngine.UI;
 using Characters;
-using System.Linq;
 
-public class Enemy_01 : MonoBehaviour
+public class Enemy_01 : MonoBehaviour,IAttackable
 {
     private Rigidbody2D rb2d;
     public Transform playerTransform; // プレイヤーの位置
-    public EnemyStatus enemy;
+    public EnemyStatus enemyStatus;
     public Player player;
-    public Slider HpSlider_01;
+    private HPSlider slider;
+    public int HP => enemyStatus.HP;
+    public int Attack => enemyStatus.Attack;
 
     void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
+        slider = GetComponentInChildren<HPSlider>();
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
-        enemy = new EnemyStatus("bat", 10, 1, 3, EnemyType.Enemy_01);
+        enemyStatus = new EnemyStatus("bat", 10, 1, 3, EnemyType.Enemy_01);
+        slider.SetHpSlider(enemyStatus);
     }
 
     void FixedUpdate()
     {
-        if (playerTransform == null)
+        if (playerTransform == null) return;
+
+        Vector3 moveDirection = (playerTransform.position - transform.position).normalized;
+        rb2d.linearVelocity = moveDirection * enemyStatus.moveSpeed;
+
+        if (moveDirection.x < 0 && transform.localScale.x > 0)
         {
-            Debug.Log("見つかりませんでした");
-            return;
+            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z); // 左を向く
         }
-        Vector3 moveDirection = (playerTransform.position - transform.position).normalized;    
-        rb2d.linearVelocity = moveDirection * enemy.moveSpeed;
+        else if (moveDirection.x > 0 && transform.localScale.x < 0)
+        {
+            transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y, transform.localScale.z); // 右を向く
+        }
     }
 
 
@@ -34,12 +43,14 @@ public class Enemy_01 : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Bullet"))
         {
-            PlayerController player = FindObjectsByType<PlayerController>(FindObjectsSortMode.None).FirstOrDefault();
-            enemy.TakeDamage(player.Attack);
-            Debug.Log($"残りHP:{enemy.HP}");
+            var bulletDamage = collision.gameObject.GetComponent<IAttackable>();
+            enemyStatus.TakeDamage(bulletDamage.Attack);
+            slider.Damage();
+            Debug.Log($"残りHP:{enemyStatus.HP}");
 
-            if (enemy.IsDead)
+            if (enemyStatus.IsDead)
             {
+                EnemySpawner.spawnedEnemies.Remove(gameObject);
                 Destroy(gameObject);
             }
         }
