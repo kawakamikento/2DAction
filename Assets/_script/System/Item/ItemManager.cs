@@ -15,12 +15,14 @@ public static class ItemManager
         {
             case Item.Heal:
                 player.ProcessHeal(Heal);
+                AudioManager.Instance.SEPlay("Heal");
                 break;
 
             case Item.AutoShot:
                 player.isAutoShooting = true;
                 player.autoShotEndTime = Time.time + AutoTime;
                 player.autoTime = AutoTime;
+                AudioManager.Instance.SEPlay("AutoShot");
                 break;
 
             case Item.Bomb:

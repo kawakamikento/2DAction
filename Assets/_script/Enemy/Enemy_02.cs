@@ -48,7 +48,7 @@ public class Enemy_02 : MonoBehaviour, IAttackable
         {
             var bulletDamage = collision.gameObject.GetComponent<IAttackable>();
             enemyStatus.TakeDamage(bulletDamage.Attack);
-            slider.Damage();
+            slider.UpdateHP();
 
             if (enemyStatus.IsDead)
             {

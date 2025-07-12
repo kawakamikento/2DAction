@@ -18,7 +18,7 @@ public class HPSlider : MonoBehaviour
         slider.value = targetStatus.HP;
     }
 
-    public void Damage()
+    public void UpdateHP()
     {
         if (targetStatus != null && slider != null)
         {

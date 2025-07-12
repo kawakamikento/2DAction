@@ -228,6 +228,7 @@ public class PlayerController : MonoBehaviour, IAttackable
         if (tag == "Items")
         {
             GetItems = true;
+            AudioManager.Instance.SEPlay("GetItem");
             ReturnItemID returnItemScript = collision.gameObject.GetComponent<ReturnItemID>();
             if (returnItemScript != null)
             {
@@ -250,6 +251,7 @@ public class PlayerController : MonoBehaviour, IAttackable
             if (!isDamage)
             {
                 isDamage = true;
+                AudioManager.Instance.SEPlay("Damage");
                 gameObject.layer = LayerMask.NameToLayer("PlayerDamage");
                 var enemyStatus = collision.gameObject.GetComponent<IAttackable>();
                 playerStatus.TakeDamage(enemyStatus.Attack);

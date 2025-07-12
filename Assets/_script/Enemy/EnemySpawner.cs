@@ -21,7 +21,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private Transform[] spawnPoint_Boss;
 
     private float timer = 5f;
-    private float spawnBossTimer = 30f;
+    private float spawnBossTimer = 6f;
 
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;

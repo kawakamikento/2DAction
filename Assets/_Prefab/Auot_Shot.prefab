@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 541399586980942153}
   - component: {fileID: 7341106932690387223}
   - component: {fileID: 7819239278099487509}
-  - component: {fileID: 2051908632058024536}
+  - component: {fileID: 1373842928015825337}
   m_Layer: 3
   m_Name: Auot_Shot
   m_TagString: Items
@@ -150,7 +150,7 @@ PolygonCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_CompositeOperation: 0
+  m_CompositeOperation: 4
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
@@ -246,7 +246,7 @@ SpriteMask:
   m_IsCustomRangeActive: 0
   m_SpriteSortPoint: 0
   m_MaskSource: 0
---- !u!114 &2051908632058024536
+--- !u!114 &1373842928015825337
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7878737257081966790}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb8f54d0420bb43b59347298f512b85f, type: 3}
+  m_Script: {fileID: 11500000, guid: 695760b5bdffed54ca5b778e06d09944, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemID: 1
+  ItemID: 1

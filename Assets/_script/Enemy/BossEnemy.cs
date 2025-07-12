@@ -6,8 +6,8 @@ using Characters;
 public enum BossState
 {
     Normal,
-    Charging,
-    Pausing
+    Dash,
+    FIre
 }
 
 public class BossEnemy : MonoBehaviour, IAttackable
@@ -32,7 +32,8 @@ public class BossEnemy : MonoBehaviour, IAttackable
         slider = GetComponentInChildren<HPSlider>();
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         gameManager = FindFirstObjectByType<GameManager>();
-        enemyStatus = new EnemyStatus("Boss", 100, 3, 5, EnemyType.Boss);
+        enemyStatus = new EnemyStatus("Boss", 10, 3, 5, EnemyType.Boss);
+        AudioManager.Instance.SEPlay("BossEnemy");
         slider.SetHpSlider(enemyStatus);
     }
 
@@ -40,7 +41,7 @@ public class BossEnemy : MonoBehaviour, IAttackable
     {
         if (playerTransform == null) return;
 
-        Vector3 moveDirection = (playerTransform.position - transform.position).normalized;
+        Vector2 moveDirection = (playerTransform.position - transform.position).normalized;
         rb2d.linearVelocity = moveDirection * enemyStatus.moveSpeed;
 
         if (moveDirection.x < 0 && transform.localScale.x > 0)
@@ -64,7 +65,7 @@ public class BossEnemy : MonoBehaviour, IAttackable
         {
             var bulletDamage = collision.gameObject.GetComponent<IAttackable>();
             enemyStatus.TakeDamage(bulletDamage.Attack);
-            slider.Damage();
+            slider.UpdateHP();
 
             if (enemyStatus.IsDead)
             {
