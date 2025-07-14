@@ -18,7 +18,7 @@ public class Enemy_02 : MonoBehaviour, IAttackable
         rb2d = GetComponent<Rigidbody2D>();
         slider = GetComponentInChildren<HPSlider>();
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
-        enemyStatus = new EnemyStatus("Dog", 8, 2, 4, EnemyType.Enemy_02);
+        enemyStatus = new EnemyStatus("Dog", 8, 2, 6, EnemyType.Enemy_02);
         slider.SetHpSlider(enemyStatus);
     }
 
@@ -32,14 +32,11 @@ public class Enemy_02 : MonoBehaviour, IAttackable
         moveDirection.x = directionX * enemyStatus.moveSpeed;
         rb2d.linearVelocity = moveDirection;
 
-        if (moveDirection.x < 0 && transform.localScale.x > 0)
-        {
-            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z); // 左を向く
-        }
-        else if (moveDirection.x > 0 && transform.localScale.x < 0)
-        {
-            transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y, transform.localScale.z); // 右を向く
-        }
+        float x = Mathf.Abs(transform.localScale.x);
+        if (moveDirection.x < 0)
+            x = -x;
+        transform.localScale = new Vector3(x, transform.localScale.y, transform.localScale.z);
+
     }
 
     void OnCollisionEnter2D(Collision2D collision)

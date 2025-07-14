@@ -28,14 +28,10 @@ public class Enemy_01 : MonoBehaviour,IAttackable
         Vector3 moveDirection = (playerTransform.position - transform.position).normalized;
         rb2d.linearVelocity = moveDirection * enemyStatus.moveSpeed;
 
-        if (moveDirection.x < 0 && transform.localScale.x > 0)
-        {
-            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z); // 左を向く
-        }
-        else if (moveDirection.x > 0 && transform.localScale.x < 0)
-        {
-            transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y, transform.localScale.z); // 右を向く
-        }
+        float x = Mathf.Abs(transform.localScale.x);
+        if (moveDirection.x < 0)
+            x = -x;
+        transform.localScale = new Vector3(x, transform.localScale.y, transform.localScale.z);
     }
 
 

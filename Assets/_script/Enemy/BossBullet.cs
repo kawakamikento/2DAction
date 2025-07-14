@@ -1,69 +1,36 @@
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-public class BossBullet : MonoBehaviour
+public class BossBullet : MonoBehaviour, IAttackable
 {
-    private Transform player;
-    private float xMin, xMax, yMin, yMax;
+    private Vector2 targetPosition;
     private Rigidbody2D rb;
-    private float speed;
+    private float shootSpeed = 10f;
+    public int Attack => attack;
+    private int attack;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-
-        // カメラの境界を取得
-        Camera cam = Camera.main;
-        Vector3 bottomLeft = cam.ViewportToWorldPoint(new Vector3(0, 0, cam.nearClipPlane));
-        Vector3 topRight = cam.ViewportToWorldPoint(new Vector3(1, 1, cam.nearClipPlane));
-
-        xMin = bottomLeft.x;
-        xMax = topRight.x;
-        yMin = bottomLeft.y;
-        yMax = topRight.y;
-
-        player = GameObject.FindGameObjectWithTag("Player").transform;
-
-        if (player != null)
-        {
-            Vector2 direction = (player.position - transform.position).normalized;
-            rb.linearVelocity = direction * speed;
-        }
+        Vector2 moveDirection = (targetPosition - (Vector2)transform.position).normalized;
+        rb.linearVelocity = moveDirection * shootSpeed;
     }
 
-    void Update()
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        Vector3 position = transform.position;
-
-        // オブジェクトが画面外に出たかどうかをチェック
-        if (position.x < xMin || position.x > xMax || position.y < yMin || position.y > yMax)
+        if (collision.gameObject.CompareTag("Player"))
         {
             Destroy(gameObject);
         }
-
-
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void SetTarget(Transform player)
     {
-        if (other.CompareTag("Player"))
-        {
-            Destroy(gameObject);
-        }
-
-        else if (other.CompareTag("Ground"))
-        {
-            Destroy(gameObject); // 地面に当たったら弾を消滅させる
-        }
+        targetPosition = player.position;
     }
 
-    public void SetDirection(Vector2 direction, float speed)
+    public void SetAttack(int enemyAttack)
     {
-        rb.linearVelocity = direction * speed; // 弾の速度を設定
+        attack = enemyAttack;
     }
-
-    public void SetSpeed(float bulletSpeed)
-    {
-        speed = bulletSpeed; // 弾の速度を設定
-    }
-
 }

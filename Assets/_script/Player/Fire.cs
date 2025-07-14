@@ -1,6 +1,4 @@
-using Characters;
 using UnityEngine;
-using UnityEngine.Timeline;
 
 public class Fire : MonoBehaviour, IAttackable
 {

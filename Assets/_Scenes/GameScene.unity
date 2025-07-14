@@ -598,11 +598,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f00e73959a01b4257bec703be29098be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameManager: {fileID: 1228067194}
   enemyprefab_01: {fileID: 1853758897185561229, guid: 03fb5c8f9b6b1412abba0a0e04dc2a68, type: 3}
   enemyprefab_02: {fileID: 7334953750662934438, guid: 164ef2292f29040368628721a0bb7bd1, type: 3}
   bossPrefab: {fileID: 6821848400850040823, guid: 901bc54d614b0a94f943f8fbc16a4604, type: 3}
-  spawnType: 0
   spawnPoints_Enemy01:
   - {fileID: 2146527098}
   - {fileID: 869261419}
@@ -1871,7 +1869,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1494369974}
-  - component: {fileID: 1494369972}
   m_Layer: 0
   m_Name: ItemSpawner (1)
   m_TagString: Untagged
@@ -1879,21 +1876,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1494369972
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494369971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b03d2d690c774592b913e6df16bd04a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ItemPrefab_01: {fileID: 1285181838148534498, guid: 67c4c40c673ef48a1b97a62afbecae78, type: 3}
-  ItemPrefab_02: {fileID: 7878737257081966790, guid: 991e653f64bf24e4b8aebdc6fca9004d, type: 3}
-  spawnInterval: 10
 --- !u!4 &1494369974
 Transform:
   m_ObjectHideFlags: 0
@@ -2082,7 +2064,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1555719051}
-  - component: {fileID: 1555719049}
   m_Layer: 0
   m_Name: ItemSpawner
   m_TagString: Untagged
@@ -2090,21 +2071,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1555719049
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1555719048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b03d2d690c774592b913e6df16bd04a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ItemPrefab_01: {fileID: 1285181838148534498, guid: 67c4c40c673ef48a1b97a62afbecae78, type: 3}
-  ItemPrefab_02: {fileID: 7878737257081966790, guid: 991e653f64bf24e4b8aebdc6fca9004d, type: 3}
-  spawnInterval: 10
 --- !u!4 &1555719051
 Transform:
   m_ObjectHideFlags: 0
@@ -2286,6 +2252,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1699742940}
+  - component: {fileID: 1699742941}
   m_Layer: 0
   m_Name: Item
   m_TagString: Untagged
@@ -2310,6 +2277,25 @@ Transform:
   - {fileID: 1494369974}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1699742941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699742939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b03d2d690c774592b913e6df16bd04a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ItemPrefabs:
+  - {fileID: 1285181838148534498, guid: 67c4c40c673ef48a1b97a62afbecae78, type: 3}
+  - {fileID: 7878737257081966790, guid: 991e653f64bf24e4b8aebdc6fca9004d, type: 3}
+  spawnTransform:
+  - {fileID: 1555719051}
+  - {fileID: 1494369974}
+  spawnInterval: 10
 --- !u!1 &1715621230
 GameObject:
   m_ObjectHideFlags: 0

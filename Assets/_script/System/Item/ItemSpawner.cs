@@ -1,23 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject ItemPrefab_01;
-    [SerializeField] GameObject ItemPrefab_02;
+    [SerializeField] GameObject[] ItemPrefabs;
+    [SerializeField] private Transform[] spawnTransform;
     [SerializeField] private float spawnInterval = 10f;
     private float spawnTime;
     void Start()
     {
-        if (ItemPrefab_01 == null)
+        if (ItemPrefabs == null)
         {
             Debug.LogError("Item1が存在していません");
-        }
-
-        if (ItemPrefab_02 == null)
-        {
-            Debug.LogError("Item2が存在していません");
         }
 
         spawnTime = Time.time;
@@ -34,7 +27,19 @@ public class ItemSpawner : MonoBehaviour
 
     void ItemSpawn()
     {
-        GameObject randomItem = Random.Range(0, 2) == 0 ? ItemPrefab_01 : ItemPrefab_02;
-        Instantiate(randomItem, transform.position, Quaternion.identity);
+        //スポーン地点の決定
+        int transformIndex = Random.Range(0, spawnTransform.Length);
+        Transform spawnPoint = spawnTransform[transformIndex];
+
+        //スポーンアイテムの決定
+        int itemIndex = Random.Range(0, ItemPrefabs.Length);
+        GameObject randomItem = ItemPrefabs[itemIndex];
+
+        if (spawnTransform == null)
+        {
+            Debug.LogWarning("SpawnTransformがnullです インスペクターを確認してください");
+            return;
+        }
+        Instantiate(randomItem, spawnPoint.position, Quaternion.identity);
     }
 }

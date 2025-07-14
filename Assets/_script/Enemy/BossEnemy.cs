@@ -2,12 +2,13 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using Characters;
+using System;
 
 public enum BossState
 {
     Normal,
     Dash,
-    FIre
+    Fire
 }
 
 public class BossEnemy : MonoBehaviour, IAttackable
@@ -17,14 +18,18 @@ public class BossEnemy : MonoBehaviour, IAttackable
     private Transform playerTransform;
     public EnemyStatus enemyStatus;
     public Player player;
-    private BossState currentState;
     private HPSlider slider;
+    private float normalStateTime = 5f;
+    private float dashStateTime = 3f;
+    private float fireInterval = 0.5f;
+    private bool isDash;
 
     public int HP => enemyStatus.HP;
     public int Attack => enemyStatus.Attack;
 
     [SerializeField] GameObject bulletPrefab;
-    [SerializeField] int bulletCount = 3;
+    [SerializeField] Transform fireTransfrom;
+    private int bulletCount = 6;
 
     void Start()
     {
@@ -32,7 +37,8 @@ public class BossEnemy : MonoBehaviour, IAttackable
         slider = GetComponentInChildren<HPSlider>();
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         gameManager = FindFirstObjectByType<GameManager>();
-        enemyStatus = new EnemyStatus("Boss", 10, 3, 5, EnemyType.Boss);
+        enemyStatus = new EnemyStatus("Boss", 85, 3, 3, EnemyType.Boss);
+        SetBossState(BossState.Normal);
         AudioManager.Instance.SEPlay("BossEnemy");
         slider.SetHpSlider(enemyStatus);
     }
@@ -42,21 +48,62 @@ public class BossEnemy : MonoBehaviour, IAttackable
         if (playerTransform == null) return;
 
         Vector2 moveDirection = (playerTransform.position - transform.position).normalized;
-        rb2d.linearVelocity = moveDirection * enemyStatus.moveSpeed;
 
-        if (moveDirection.x < 0 && transform.localScale.x > 0)
+        float x = Mathf.Abs(transform.localScale.x);
+        if (moveDirection.x < 0)
+            x = -x;
+        transform.localScale = new Vector3(x, transform.localScale.y, transform.localScale.z);
+
+        rb2d.linearVelocity = moveDirection * enemyStatus.moveSpeed;
+    }
+
+    private void SetBossState(BossState bossState)
+    {
+        switch (bossState)
         {
-            transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z); // 左を向く
-        }
-        else if (moveDirection.x > 0 && transform.localScale.x < 0)
-        {
-            transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y, transform.localScale.z); // 右を向く
+            case BossState.Normal:
+                StartCoroutine(NormalState());
+                break;
+            case BossState.Dash:
+                if (!isDash)
+                    StartCoroutine(DashState());
+                break;
+            case BossState.Fire:
+                StartCoroutine(FireState());
+                break;
         }
     }
 
-    private void OnDestroy()
+    private IEnumerator NormalState()
     {
-        gameManager.OnBossEnemyDestroyed();
+        yield return new WaitForSeconds(normalStateTime);
+        SetBossState(BossState.Dash);
+    }
+
+    private IEnumerator DashState()
+    {
+        isDash = true;
+        enemyStatus.ChangeDashSpeed(2f);
+        yield return new WaitForSeconds(dashStateTime);
+        enemyStatus.ChangeNormalSpeed(2f);
+        isDash = false;
+        SetBossState(BossState.Fire);
+    }
+
+    private IEnumerator FireState()
+    {
+        enemyStatus.ChangeFireSpeed();
+        for (int i = 0; i < bulletCount; i++)
+        {
+            yield return new WaitForSeconds(fireInterval);
+            GameObject bullet = Instantiate(bulletPrefab, fireTransfrom.position, Quaternion.identity);
+            BossBullet bossBulletScript = bullet.GetComponent<BossBullet>();
+            bossBulletScript.SetTarget(playerTransform);
+            bossBulletScript.SetAttack(enemyStatus.Attack);
+        }
+        yield return new WaitForSeconds(fireInterval);
+        enemyStatus.ChangeDefaultSpeed();
+        SetBossState(BossState.Normal);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -70,13 +117,10 @@ public class BossEnemy : MonoBehaviour, IAttackable
             if (enemyStatus.IsDead)
             {
                 EnemySpawner.spawnedEnemies.Remove(gameObject);
+                gameManager.OnBossEnemyDestroyed();
                 Destroy(gameObject);
             }
         }
     }
 
-    public void SetTarget(Transform target)
-    {
-        playerTransform = target;
-    }
 }

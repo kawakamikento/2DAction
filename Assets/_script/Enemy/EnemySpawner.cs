@@ -5,23 +5,19 @@ using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameManager gameManager;
 
     [Header("Enemy Prefabs")]
     [SerializeField] private GameObject enemyprefab_01;
     [SerializeField] private GameObject enemyprefab_02;
     [SerializeField] private GameObject bossPrefab;
 
-    [Header("Spawn Target")]
-    [SerializeField] private EnemyType spawnType = EnemyType.Enemy_01;
-
     [Header("Spawn Points")]
     [SerializeField] private Transform[] spawnPoints_Enemy01;
     [SerializeField] private Transform[] spawnPoints_Enemy02;
     [SerializeField] private Transform[] spawnPoint_Boss;
 
-    private float timer = 5f;
-    private float spawnBossTimer = 6f;
+    private float timer = 8f;
+    private float spawnBossTimer = 60f;
 
     private bool isEnemyTimer = true;
     private bool isBossEnemy = false;
@@ -30,8 +26,6 @@ public class EnemySpawner : MonoBehaviour
 
     private void Start()
     {
-        gameManager = FindFirstObjectByType<GameManager>();
-
         if (enemyprefab_01 == null) Debug.LogError("エネミー01のプレハブが未設定");
         if (enemyprefab_02 == null) Debug.LogError("エネミー02のプレハブが未設定");
         if (bossPrefab == null) Debug.LogError("ボスのプレハブが未設定");
@@ -134,12 +128,12 @@ public class EnemySpawner : MonoBehaviour
 
     private void DestroyAllEnemies()
     {
-        foreach (var enemy in FindObjectsOfType<Enemy_01>())
+        foreach (var enemy in FindObjectsByType<Enemy_01>(FindObjectsSortMode.None))
         {
             Destroy(enemy.gameObject);
         }
 
-        foreach (var enemy in FindObjectsOfType<Enemy_02>())
+        foreach (var enemy in FindObjectsByType<Enemy_02>(FindObjectsSortMode.None))
         {
             Destroy(enemy.gameObject);
         }

@@ -4,7 +4,7 @@ public class ReturnItemID : MonoBehaviour
 {
     public int ItemID;
 
-    void OnCollisionEnter(Collision collision)
+    void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {

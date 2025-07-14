@@ -23,7 +23,6 @@ public class PlayerController : MonoBehaviour, IAttackable
 
     //アイテム
     public int UseitemId;
-    private bool GetItems = false;
     public int Attack => playerStatus.Attack;
     private bool isDamage = false;
     public bool isAutoShooting;
@@ -34,7 +33,7 @@ public class PlayerController : MonoBehaviour, IAttackable
     {
         animator = GetComponent<Animator>();
         rb2D = GetComponent<Rigidbody2D>();
-        playerStatus = new Player(10, 1, 10, 13);
+        playerStatus = new Player(10, 1, 6, 13);
         slider.SetHpSlider(playerStatus);
         startDamageTime = Time.time;
 
@@ -225,7 +224,6 @@ public class PlayerController : MonoBehaviour, IAttackable
 
         if (tag == "Items")
         {
-            GetItems = true;
             AudioManager.Instance.SEPlay("GetItem");
             ReturnItemID returnItemScript = collision.gameObject.GetComponent<ReturnItemID>();
             if (returnItemScript != null)
@@ -235,16 +233,15 @@ public class PlayerController : MonoBehaviour, IAttackable
                 {
                     itemDisplay.ItemSet(UseitemId);
                 }
-                Debug.Log("Itemid:" + UseitemId);
-                Debug.Log("GetItems flag set to true");
+                Debug.Log($"ItemID => {UseitemId}");
             }
             else
             {
-                Debug.LogError("Items component not found on collided object!");
+                Debug.LogError("存在していないアイテムです！ ItemManagerを確認してください!");
             }
         }
 
-        if (tag == "Enemy" || tag == "Boss")
+        if (tag == "Enemy" || tag == "Boss" || tag == "BossBullet")
         {
             if (!isDamage)
             {
@@ -254,7 +251,7 @@ public class PlayerController : MonoBehaviour, IAttackable
                 var enemyStatus = collision.gameObject.GetComponent<IAttackable>();
                 playerStatus.TakeDamage(enemyStatus.Attack);
                 slider.UpdateHP();
-                Debug.Log($"残りHP:{playerStatus.HP}");
+                Debug.Log($"Player残りHP:{playerStatus.HP}");
             }
 
             if (playerStatus.IsDead)

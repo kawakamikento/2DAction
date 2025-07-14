@@ -28,7 +28,7 @@ public class SceneManagerScript : Singleton<SceneManagerScript>
                 break;
 
             default:
-                Debug.LogWarning($"未登録のシーン名: {SceneName} に対するBGMが設定されていません");
+                Debug.LogWarning($"シーン名が登録されていません");
                 break;
         }
 
