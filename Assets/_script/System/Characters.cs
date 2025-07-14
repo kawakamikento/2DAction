@@ -9,7 +9,7 @@ namespace Characters
         public float moveSpeed { get; private set; }
         public int jumpPower { get; private set; }
 
-        public Player(int startHp = 10, int startAtk = 1, float startSpd = 1.0f, int startJumpPower = 5)
+        public Player(int startHp, int startAtk, float startSpd, int startJumpPower)
         {
             HP = startHp;
             Attack = startAtk;
@@ -61,12 +61,7 @@ namespace Characters
         public int moveSpeed { get; private set; }
         public EnemyType Type { get; private set; }
 
-        public EnemyStatus(
-            string name = "Enemy",
-            int hp = 10,
-            int attack = 10,
-            int speed = 10,
-            EnemyType type = EnemyType.Enemy_01) //仮のステータス
+        public EnemyStatus(string name, int hp, int attack, int speed, EnemyType type)
         {
             Name = name;
             HP = hp;

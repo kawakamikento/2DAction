@@ -6,7 +6,6 @@ using System.Linq;
 
 public class PlayerController : MonoBehaviour, IAttackable
 {
-    private GameManager gameManager;
     private Rigidbody2D rb2D;
     private Animator animator;
     private Player playerStatus;
@@ -75,7 +74,6 @@ public class PlayerController : MonoBehaviour, IAttackable
 
     void Start()
     {
-        gameManager = FindFirstObjectByType<GameManager>(); //シングルトンパターンに直せ！！
         itemDisplay = FindFirstObjectByType<ItemDisplay>(); // ItemDisplayのインスタンスを取得
     }
 
@@ -261,8 +259,8 @@ public class PlayerController : MonoBehaviour, IAttackable
 
             if (playerStatus.IsDead)
             {
+                GameManager.Instance.OnPlayerDestroyed();
                 Destroy(gameObject);
-                gameManager.OnPlayerDestroyed();
             }
         }
     }
