@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using Characters;
 
 public class GameManager : Singleton<GameManager>
 {
@@ -8,6 +6,7 @@ public class GameManager : Singleton<GameManager>
 
     private void Start()
     {
+        Screen.SetResolution(1920, 1080, false);
         methodOf = GetComponent<MethodOfOperationController>();
     }
 
@@ -16,14 +15,19 @@ public class GameManager : Singleton<GameManager>
     {
         SceneManagerScript.Instance.SwitchScene("GameOverScene");
     }
-    
+
     public void OnBossEnemyDestroyed()
     {
         SceneManagerScript.Instance.SwitchScene("GameClearScene");
     }
 
-    public void OnGameStartDestroyed()
+    public void OnGameStart()
     {
         methodOf.MethodOfOprerationPause();
+    }
+
+    public void EndGame()
+    {
+        Application.Quit();
     }
 }

@@ -3,6 +3,7 @@ using Characters;
 using Items;
 using UnityEngine.InputSystem;
 using System.Linq;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour, IAttackable
 {
@@ -247,7 +248,7 @@ public class PlayerController : MonoBehaviour, IAttackable
             {
                 isDamage = true;
                 AudioManager.Instance.SEPlay("Damage");
-                gameObject.layer = LayerMask.NameToLayer("PlayerDamage");
+                StartCoroutine(InvisiblePlayer());     
                 var enemyStatus = collision.gameObject.GetComponent<IAttackable>();
                 playerStatus.TakeDamage(enemyStatus.Attack);
                 slider.UpdateHP();
@@ -260,5 +261,11 @@ public class PlayerController : MonoBehaviour, IAttackable
                 Destroy(gameObject);
             }
         }
+    }
+
+    private IEnumerator InvisiblePlayer()
+    {
+        yield return new WaitForFixedUpdate();
+        gameObject.layer = LayerMask.NameToLayer("PlayerDamage");
     }
 }

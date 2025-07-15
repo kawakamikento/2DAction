@@ -4,11 +4,6 @@ public class MethodOfOperationController : MonoBehaviour
 {
     private bool isMeOfOp = false;
 
-    void Start()
-    {
-        MethodOfOprerationPause();
-    }
-
     void Update()
     {
         if (isMeOfOp)
