@@ -2,10 +2,15 @@ using UnityEngine;
 
 public class ItemSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject[] ItemPrefabs;
+    // ===== 設定値 =====
+    [SerializeField] private GameObject[] ItemPrefabs;
     [SerializeField] private Transform[] spawnTransform;
     [SerializeField] private float spawnInterval = 10f;
+
+    // ===== 内部変数 =====
     private float spawnTime;
+
+    // ===== 初期化処理 =====
     void Start()
     {
         if (ItemPrefabs == null)
@@ -16,6 +21,7 @@ public class ItemSpawner : MonoBehaviour
         spawnTime = Time.time;
     }
 
+    // ===== 更新処理 =====
     void Update()
     {
         if (Time.time - spawnTime >= spawnInterval)
@@ -25,13 +31,12 @@ public class ItemSpawner : MonoBehaviour
         }
     }
 
+    // ===== アイテム生成処理 =====
     void ItemSpawn()
     {
-        //スポーン地点の決定
         int transformIndex = Random.Range(0, spawnTransform.Length);
         Transform spawnPoint = spawnTransform[transformIndex];
 
-        //スポーンアイテムの決定
         int itemIndex = Random.Range(0, ItemPrefabs.Length);
         GameObject randomItem = ItemPrefabs[itemIndex];
 
@@ -40,6 +45,7 @@ public class ItemSpawner : MonoBehaviour
             Debug.LogWarning("SpawnTransformがnullです インスペクターを確認してください");
             return;
         }
+
         Instantiate(randomItem, spawnPoint.position, Quaternion.identity);
     }
 }

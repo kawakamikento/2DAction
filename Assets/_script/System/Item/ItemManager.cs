@@ -1,12 +1,13 @@
 using UnityEngine;
-using static UnityEngine.Object;
 using Items;
 
 public static class ItemManager
 {
+    // ===== アイテム効果パラメータ =====
     private static int Heal = 3;
     private static float AutoTime = 5f;
 
+    // ===== アイテム使用処理 =====
     public static void ProcessItem(int itemId, PlayerController player)
     {
         Item itemType = (Item)itemId;
@@ -35,6 +36,7 @@ public static class ItemManager
         }
     }
 
+    // ===== ボム処理（仮） =====
     private static void ProcessBomb()
     {
         // Bomb処理

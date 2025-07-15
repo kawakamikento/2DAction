@@ -21,7 +21,7 @@ public class Enemy_01 : MonoBehaviour, IAttackable
         rb2d = GetComponent<Rigidbody2D>();
         slider = GetComponentInChildren<HPSlider>();
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
-        enemyStatus = new EnemyStatus("bat", 10, 1, 3, EnemyType.Enemy_01);
+        enemyStatus = new EnemyStatus("bat", 5, 1, 3, EnemyType.Enemy_01);
         slider.SetHpSlider(enemyStatus);
     }
 

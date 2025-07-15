@@ -1,17 +1,24 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 public class SceneManagerScript : Singleton<SceneManagerScript>
 {
+    // ===== タイマー設定 =====
     private float audioIntervel = 10f;
     private float nextTime;
+
+    // ===== コールバック管理 =====
     private Action onSceneLoad;
+
+    // ===== 初期化処理 =====
     private void Start()
     {
         Scene currentScene = SceneManager.GetActiveScene();
         SwitchScene(currentScene.name);
     }
 
+    // ===== 更新処理（StartScene用） =====
     private void Update()
     {
         Scene currentScene = SceneManager.GetActiveScene();
@@ -23,6 +30,8 @@ public class SceneManagerScript : Singleton<SceneManagerScript>
             nextTime = Time.time + audioIntervel;
         }
     }
+
+    // ===== シーン切り替え処理 =====
     public void SwitchScene(string SceneName)
     {
         switch (SceneName)
@@ -53,6 +62,7 @@ public class SceneManagerScript : Singleton<SceneManagerScript>
         SceneManager.LoadScene(SceneName);
     }
 
+    // ===== シーンロード後処理 =====
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         onSceneLoad?.Invoke();
@@ -66,6 +76,7 @@ public class SceneManagerScript : Singleton<SceneManagerScript>
         {
             GameManager.Instance.OnGameStart();
         }
+
         onSceneLoad = null;
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }

@@ -4,11 +4,13 @@ using System.Collections;
 
 public class Timer : MonoBehaviour
 {
-    public Text timerText; // UI テキストオブジェクト
-    private float timeRemaining = 60f; // 初期時間（1分）
+    // ===== タイマー設定 =====
+    public Text timerText;
+    private float timeRemaining = 60f;
     private bool isTimerActive = true;
     private bool isWarningActive = false;
 
+    // ===== 更新処理 =====
     void Update()
     {
         if (isTimerActive && !isWarningActive)
@@ -19,7 +21,6 @@ public class Timer : MonoBehaviour
             int seconds = Mathf.FloorToInt(timeRemaining % 60);
 
             string timerString = string.Format("{0:00}:{1:00}", minutes, seconds);
-
             timerText.text = timerString;
 
             if (timeRemaining <= 0f)
@@ -31,11 +32,12 @@ public class Timer : MonoBehaviour
         }
     }
 
+    // ===== 警告表示コルーチン =====
     IEnumerator ShowWarning()
     {
         isWarningActive = true;
         timerText.text = "Warning!!";
-        yield return new WaitForSeconds(3f); // 3秒間待つ
+        yield return new WaitForSeconds(3f);
         timerText.enabled = false;
         isTimerActive = false;
     }

@@ -4,10 +4,12 @@ using Characters;
 
 public class PlayerHpSlider : MonoBehaviour
 {
+    // ===== 内部変数 =====
     private Slider slider;
     private Player targetStatus;
     private int maxHP;
 
+    // ===== 初期設定処理 =====
     public void SetHpSlider(Player playerStatus)
     {
         slider = GetComponent<Slider>();
@@ -18,6 +20,7 @@ public class PlayerHpSlider : MonoBehaviour
         slider.value = targetStatus.HP;
     }
 
+    // ===== HP更新処理 =====
     public void UpdateHP()
     {
         if (targetStatus != null && slider != null)

@@ -2,11 +2,19 @@ using UnityEngine;
 using Characters;
 using Items;
 using UnityEngine.InputSystem;
-using System.Linq;
 using System.Collections;
 
 public class PlayerController : MonoBehaviour, IAttackable
 {
+    // ===== ステータス・攻撃関連 =====
+    [Header("弾のプレハブ")]
+    public GameObject bulletPrefab;
+    [Header("発射位置")]
+    [SerializeField] private Transform fireTransform;
+    [Header("HPスライダー")]
+    [SerializeField] private PlayerHpSlider slider;
+
+    // ===== 入力・アニメーション・内部状態 =====
     private Rigidbody2D rb2D;
     private Animator animator;
     private Player playerStatus;
@@ -14,22 +22,24 @@ public class PlayerController : MonoBehaviour, IAttackable
     private Vector2 moveInputValue;
     private Vector2 shootInputValue;
     private ItemDisplay itemDisplay;
-    public GameObject bulletPrefab;
     private bool isJump = false;
     private bool isFlip = false;
-    [SerializeField] private Transform fireTransform;
-    [SerializeField] private PlayerHpSlider slider;
+    private bool isDamage = false;
+
+    // ===== 無敵時間管理 =====
     private float startDamageTime;
     private float invincibilityTime = 2f;
 
-    //アイテム
+    // ===== アイテム管理 =====
     public int UseitemId;
-    public int Attack => playerStatus.Attack;
-    private bool isDamage = false;
     public bool isAutoShooting;
     public float autoShotEndTime = 0f;
     public float autoTime = 0f;
 
+    // ===== 攻撃プロパティ =====
+    public int Attack => playerStatus.Attack;
+
+    // ===== 初期化処理 =====
     private void Awake()
     {
         animator = GetComponent<Animator>();
@@ -41,44 +51,47 @@ public class PlayerController : MonoBehaviour, IAttackable
         GetMoveInput();
     }
 
+    // ===== 入力登録 =====
     private void GetMoveInput()
     {
         gameInput = new Game_Input();
 
-        // Move
         gameInput.Player.Move.performed += OnMove;
         gameInput.Player.Move.canceled += OnCancelMove;
-
         gameInput.Player.ShootDirection.performed += ctx => shootInputValue = ctx.ReadValue<Vector2>();
         gameInput.Player.ShootDirection.canceled += ctx => shootInputValue = Vector2.zero;
-
-        // Jump
         gameInput.Player.Jump.performed += OnJump;
-
-        // Attack
         gameInput.Player.Attack.performed += OnAttack;
-
-        // Dash
         gameInput.Player.Dash.performed += OnDash;
         gameInput.Player.Dash.canceled += OnDashCancel;
-
         gameInput.Player.Item.performed += UseItem;
 
         gameInput.Enable();
     }
 
+    // ===== 終了処理 =====
     private void OnDestroy()
     {
         gameInput.Disable();
     }
 
+    // ===== Start処理 =====
     void Start()
     {
-        itemDisplay = FindFirstObjectByType<ItemDisplay>(); // ItemDisplayのインスタンスを取得
+        itemDisplay = FindFirstObjectByType<ItemDisplay>();
     }
 
+    // ===== 更新処理 =====
     private void Update()
     {
+        // 画面外チェック
+        Vector3 viewPos = Camera.main.WorldToViewportPoint(transform.position);
+        if (viewPos.x < 0 || viewPos.x > 1 || viewPos.y < 0 || viewPos.y > 1)
+        {
+            GameManager.Instance.OnPlayerDestroyed();
+            Destroy(gameObject);
+        }
+
         if (isDamage && Time.time - startDamageTime >= invincibilityTime)
         {
             isDamage = false;
@@ -92,23 +105,15 @@ public class PlayerController : MonoBehaviour, IAttackable
             Debug.Log("AutoShot 終了");
         }
 
-        if (moveInputValue == Vector2.zero)
-        {
-            animator.SetFloat("Speed", 0.01f, 0.1f, Time.deltaTime);
-        }
-
-        else
-        {
-            animator.SetFloat("Speed", 1, 0.1f, Time.deltaTime);
-        }
+        animator.SetFloat("Speed", moveInputValue == Vector2.zero ? 0.01f : 1, 0.1f, Time.deltaTime);
     }
 
+    // ===== 移動処理 =====
     void FixedUpdate()
     {
         Vector2 moveDirection = rb2D.linearVelocity;
         moveDirection.x = moveInputValue.x * playerStatus.moveSpeed;
 
-        // 向きの反転
         if (moveInputValue.x < 0)
         {
             transform.localScale = new Vector3(-1, 1, 1);
@@ -120,7 +125,6 @@ public class PlayerController : MonoBehaviour, IAttackable
             isFlip = false;
         }
 
-        // ジャンプ処理
         if (isJump && gameInput.Player.Jump.ReadValue<float>() > 0)
         {
             moveDirection.y = playerStatus.jumpPower;
@@ -130,71 +134,39 @@ public class PlayerController : MonoBehaviour, IAttackable
         rb2D.linearVelocity = moveDirection;
     }
 
-
-
-
-    private void OnMove(InputAction.CallbackContext context)
-    {
-        moveInputValue = context.ReadValue<Vector2>();
-
-    }
-
-    private void OnCancelMove(InputAction.CallbackContext context)
-    {
-        moveInputValue = Vector2.zero;
-    }
+    // ===== 入力イベント =====
+    private void OnMove(InputAction.CallbackContext context) => moveInputValue = context.ReadValue<Vector2>();
+    private void OnCancelMove(InputAction.CallbackContext context) => moveInputValue = Vector2.zero;
 
     private void OnJump(InputAction.CallbackContext context)
     {
-        if (isJump)
-        {
-            animator.SetTrigger("Jump");
-        }
+        if (isJump) animator.SetTrigger("Jump");
     }
 
     private void OnAttack(InputAction.CallbackContext context)
     {
         if (isAutoShooting)
         {
-            GameObject AutoBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-            Fire firescript = AutoBullet.GetComponent<Fire>();
+            GameObject autoBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+            Fire firescript = autoBullet.GetComponent<Fire>();
             firescript.SetAttack(playerStatus.Attack);
             firescript.ProcessAutoShot(autoTime);
         }
         else
         {
-            Vector2 fireDirection;
-
-            if (shootInputValue != Vector2.zero)
-            {
-                fireDirection = shootInputValue.normalized;
-            }
-            else
-            {
-                fireDirection = isFlip ? Vector2.left : Vector2.right;
-            }
-
+            Vector2 fireDirection = shootInputValue != Vector2.zero ? shootInputValue.normalized : (isFlip ? Vector2.left : Vector2.right);
             float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
             Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.forward);
             GameObject bullet = Instantiate(bulletPrefab, fireTransform.position, rotation);
             Fire firescript = bullet.GetComponent<Fire>();
             firescript.SetAttack(playerStatus.Attack);
-
         }
 
         animator.SetTrigger("Attack");
     }
 
-
-    private void OnDash(InputAction.CallbackContext context)
-    {
-        playerStatus.ChangeDashSpeed(1.5f);
-    }
-
-    private void OnDashCancel(InputAction.CallbackContext context)
-    {
-        playerStatus.ChangeNormalSpeed(1.5f);
-    }
+    private void OnDash(InputAction.CallbackContext context) => playerStatus.ChangeDashSpeed(1.5f);
+    private void OnDashCancel(InputAction.CallbackContext context) => playerStatus.ChangeNormalSpeed(1.5f);
 
     private void UseItem(InputAction.CallbackContext context)
     {
@@ -206,6 +178,7 @@ public class PlayerController : MonoBehaviour, IAttackable
         }
     }
 
+    // ===== 回復処理 =====
     public void ProcessHeal(int Heal)
     {
         playerStatus.HealPlayer(Heal);
@@ -213,6 +186,7 @@ public class PlayerController : MonoBehaviour, IAttackable
         Debug.Log($"回復! 現在HP: {playerStatus.HP}");
     }
 
+    // ===== 衝突処理 =====
     void OnCollisionEnter2D(Collision2D collision)
     {
         string tag = collision.gameObject.tag;
@@ -222,7 +196,6 @@ public class PlayerController : MonoBehaviour, IAttackable
             isJump = true;
         }
 
-
         if (tag == "Items")
         {
             AudioManager.Instance.SEPlay("GetItem");
@@ -230,10 +203,7 @@ public class PlayerController : MonoBehaviour, IAttackable
             if (returnItemScript != null)
             {
                 UseitemId = returnItemScript.ItemID;
-                if (itemDisplay != null)
-                {
-                    itemDisplay.ItemSet(UseitemId);
-                }
+                itemDisplay?.ItemSet(UseitemId);
                 Debug.Log($"ItemID => {UseitemId}");
             }
             else
@@ -248,7 +218,7 @@ public class PlayerController : MonoBehaviour, IAttackable
             {
                 isDamage = true;
                 AudioManager.Instance.SEPlay("Damage");
-                StartCoroutine(InvisiblePlayer());     
+                StartCoroutine(InvisiblePlayer());
                 var enemyStatus = collision.gameObject.GetComponent<IAttackable>();
                 playerStatus.TakeDamage(enemyStatus.Attack);
                 slider.UpdateHP();
@@ -263,6 +233,7 @@ public class PlayerController : MonoBehaviour, IAttackable
         }
     }
 
+    // ===== 無敵切替処理 =====
     private IEnumerator InvisiblePlayer()
     {
         yield return new WaitForFixedUpdate();

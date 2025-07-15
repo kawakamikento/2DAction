@@ -2,22 +2,27 @@ using UnityEngine;
 
 public class Fire : MonoBehaviour, IAttackable
 {
+    // ===== 内部変数 =====
     private Rigidbody2D rb2d;
+
+    [Header("弾の速度")]
     public float shootSpeed = 5f;
 
     private GameObject target;
     private bool isAutoShot = false;
     private float autoEndTime = 0f;
-    public int Attack => attack;
-    private int attack;
 
+    private int attack;
+    public int Attack => attack;
+
+    // ===== 初期化処理 =====
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
-
         rb2d.linearVelocity = transform.right * shootSpeed;
     }
 
+    // ===== 自動追尾弾処理の開始 =====
     public void ProcessAutoShot(float autoTime)
     {
         target = GetNearestEnemy();
@@ -31,6 +36,7 @@ public class Fire : MonoBehaviour, IAttackable
         autoEndTime = Time.time + autoTime;
     }
 
+    // ===== 更新処理（自動追尾） =====
     private void Update()
     {
         if (!isAutoShot) return;
@@ -54,6 +60,7 @@ public class Fire : MonoBehaviour, IAttackable
         transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 
+    // ===== 最も近い敵を取得 =====
     private GameObject GetNearestEnemy()
     {
         float minDist = float.MaxValue;
@@ -74,6 +81,7 @@ public class Fire : MonoBehaviour, IAttackable
         return nearest;
     }
 
+    // ===== 衝突処理 =====
     private void OnCollisionEnter2D(Collision2D collision)
     {
         string tag = collision.gameObject.tag;
@@ -84,9 +92,9 @@ public class Fire : MonoBehaviour, IAttackable
         }
     }
 
+    // ===== 攻撃力の設定 =====
     public void SetAttack(int playerAttack)
     {
         attack = playerAttack;
     }
-
 }

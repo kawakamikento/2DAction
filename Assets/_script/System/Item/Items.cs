@@ -1,12 +1,13 @@
-using UnityEngine;
-
 namespace Items
 {
+    // ===== アイテムカテゴリ =====
     public enum ItemCategory
     {
         Help,
         Attack
     }
+
+    // ===== アイテム種類 =====
     public enum Item
     {
         // Help
@@ -20,6 +21,7 @@ namespace Items
         Thunder
     }
 
+    // ===== アイテムユーティリティ =====
     public static class ItemUtility
     {
         public static ItemCategory GetCategory(Item item)
